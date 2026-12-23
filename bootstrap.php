@@ -50,7 +50,7 @@ set_exception_handler(static function (Throwable $error): void {
 });
 
 $secure = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-if (!$secure) {
+if (!$secure && !isDirectLocalhostRequest($_SERVER)) {
   http_response_code(403);
   exit('HTTPSでアクセスしてください。');
 }

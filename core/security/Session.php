@@ -7,7 +7,9 @@ final class Session
   {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');
-    session_name('Abimple' . substr(hash('sha256', APP_ROOT), 0, 16));
+    // localhost の HTTP 試験では HTTPS のセッションCookieを上書きしない。
+    $name = 'Abimple' . substr(hash('sha256', APP_ROOT), 0, 16);
+    session_name($secure ? $name : $name . 'Local');
     session_set_cookie_params([
       'path' => siteUrl(''),
       'secure' => $secure,

@@ -10,13 +10,14 @@
 <body>
   <main class="page">
     <h1>Abimple 設置手順</h1>
-    <p>PHP 8.3、mbstring、DOM、選択したDBのPDOドライバー、HTTPS、Apache 2.4の .htaccess によるアクセス制御が必要です。</p>
+    <p>PHP 8.3、mbstring、DOM、選択したDBのPDOドライバー、Apache 2.4の .htaccess によるアクセス制御が必要です。</p>
+    <p>公開時やLAN内の別端末からの利用にはHTTPSが必要です。同じPCからプロキシを通さずに試す場合だけ、HTTPで localhost を指定できます（例 http://localhost/AbimpleNew/）。ポート番号も指定できます。IPアドレスでのHTTPアクセスは許可しません。</p>
     <ol>
       <li>新規設置用の空のディレクトリを用意します。旧サイトのHTMLログは先に別の場所に保存してください。</li>
       <li>本体の config.php でサイト名と SITE_ROOT（例 /AbimpleNew）を設定します。ドメイン直下は空文字を指定します。</li>
       <li>DB_DRIVER に sqlite または mysql を指定します。SQLite 3（pdo_sqlite）ではほかのDB設定は使いません。MySQL 8.0（pdo_mysql、InnoDB、utf8mb4）では事前にDBとアカウントを1つずつ用意し、接続先・ポート・DB名・ユーザー名・パスワード・接頭辞を指定します。</li>
       <li>.htaccess を含む一式をアップロードし、各 db ディレクトリと system_log にPHPから書き込めるようにします。使用中のDBと設置完了ファイルは配布物に含めません。</li>
-      <li>HTTPSでトップを開くと初期化します。core/db/installed.lock とDBは対応させて保管し、外部から直接取得できないことを確認してください。</li>
+      <li>トップを初めて開くと初期化します。core/db/installed.lock とDBは対応させて保管し、外部から直接取得できないことを確認してください。</li>
     </ol>
     <h2>ユーザーと名簿</h2>
     <p>管理者が自身のアカウントを登録した後、config.php の ADMIN_USERNAME に登録したユーザー名を指定します。空欄のままでは管理権限を付与しません。</p>
