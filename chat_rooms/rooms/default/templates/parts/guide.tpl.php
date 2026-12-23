@@ -1,0 +1,6 @@
+<span class="room-heading" tabindex="0">
+  <?= [0 => '', 1 => '【秘匿】', 2 => '【KEYWORD】'][$settings['secret_type'] ?? $exitType] ?><?= h($settings['title'] ?? '') ?>
+  <?php if (($canView ?? true) && ($settings['guide'] ?? '') !== ''): ?>
+    <span class="room-guide" role="tooltip"><?= nl2br(h($settings['guide'])) ?></span>
+  <?php endif; ?>
+</span>

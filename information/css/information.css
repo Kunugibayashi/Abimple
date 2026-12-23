@@ -1,0 +1,22 @@
+.information table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; }
+.information th, .information td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--line); }
+.information th { color: var(--accent); background: var(--tint); }
+.information td:nth-child(2) { width: 55%; }
+.information td:last-child a { display: inline-block; margin-right: .4rem; white-space: nowrap; }
+.information time, .information-news time { color: var(--muted); font-size: .9rem; }
+.information form { max-width: 42rem; }
+.information textarea { resize: vertical; }
+.information details { font-size: .92rem; margin: 1rem 0; }
+.information summary { color: var(--accent); cursor: pointer; }
+.information .delete { background: #92283a; }
+.information-message { padding: 1.3rem 0; border-block: 1px solid var(--line); }
+.information-latest { margin-top: 1.2rem; }
+.information-latest h2 { margin-top: 0; }
+.information-news { list-style: none; padding: 0; }
+.information-news li { display: flex; gap: .2rem 1.25rem; align-items: baseline; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding: .6rem 0; }
+@media (max-width: 36rem) {
+  .information th, .information td { padding: .6rem .25rem; font-size: .9rem; }
+  .information td:nth-child(2) { width: 42%; }
+  .information time { font-size: .8rem; }
+  .information td:nth-child(3) { min-width: 5rem; }
+}

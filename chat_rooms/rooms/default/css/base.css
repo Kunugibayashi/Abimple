@@ -1,0 +1,93 @@
+.room { color: var(--chat-color); background-color: var(--chat-background-color); background-image: var(--chat-background-image, none); }
+.chat-layout.room-top {
+  display: grid; grid-template-rows: auto minmax(0, 1fr); height: 99vh; height: 99dvh;
+  margin-block: 0; padding-block: .5rem;
+}
+.chat-controls { max-height: 62vh; max-height: 62dvh; overflow: auto; }
+.chat-layout #room-live, .chat-layout .chat-log { display: flex; flex-direction: column; min-height: 0; }
+.chat-layout .room-members { margin: .4rem 0; max-height: 12vh; overflow: auto; flex: none; }
+.chat-layout .chat-log { flex: 1; }
+.chat-layout .chat-log h2 { margin: 0; font-size: 1rem; }
+#log-settings { font-weight: normal; white-space: nowrap; }
+.chat-layout #log-records { overflow: auto; overscroll-behavior: contain; flex: 1; }
+.chat-controls .chat-form { gap: .3rem; margin: .3rem 0; }
+.chat-controls #viewers, .chat-controls .game-actions { margin: .2rem 0; }
+.room-top { margin: 1.5rem auto; max-width: 52rem; padding: 1.5rem; }
+.room-title h1 { margin: .3rem 0 0; }
+.room-title > span { font-size: .85rem; }
+.room-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.room-members { margin: 1.5rem 0; }
+.room a { color: inherit; }
+
+.room-links, .exit-form, .entry-colors { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.room .room-button, .room button {
+  display: inline-block; padding: .5rem 1.25rem; font: inherit; border: 0; border-radius: .4rem;
+  text-decoration: none; cursor: pointer; background: var(--chat-color); color: var(--chat-background-color);
+}
+.room .room-button:hover, .room button:hover { opacity: .82; }
+.room textarea, .room select, .room input { max-width: 100%; font: inherit; padding: .35rem; }
+.room input[type="color"] { vertical-align: middle; height: 2.5rem; width: 4rem; }
+.entry-form, .chat-form { display: grid; gap: 1rem; margin: 1.2rem 0; justify-items: start; }
+.entry-form label, .chat-form label { min-width: 0; }
+.entry-form input[type="text"], .chat-form label, .chat-form textarea { display: block; width: 100%; }
+.entry-form, .chat-form { grid-template-columns: minmax(0, 1fr); }
+.room-members h2, .room-members p { margin: .2rem 0; }
+.exit-form { justify-content: flex-end; }
+.chat-record { padding: .7rem 0; border-top: 1px solid currentColor; }
+.chat-record time { font-size: .8rem; margin-right: .6rem; }
+.chat-record div { padding: .4rem; }
+#id-log-error:not(:empty) { padding: .6rem; background: #fdf1f0; color: #92283a; }
+
+.chat-tools, #color-form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.chat-tools, .exit-form { margin: .6rem 0; }
+.room .chat-tools button, .room .exit-form button { font-size: .9rem; padding: .35rem .7rem; }
+.chat-tools label { width: auto; }
+.room button:disabled { cursor: wait; opacity: .55; }
+.chat-record { overflow-wrap: anywhere; }
+.chat-record.whisper { border-inline-start: .3rem solid currentColor; padding-inline-start: .75rem; }
+.whisper-to { font-weight: bold; }
+#id-result-mes, #id-log-error { margin: 0; overflow-wrap: anywhere; }
+#id-result-mes:not(:empty), .edit-message .error { color: #92283a; background: #fdf1f0; padding: .4rem; }
+.edit-message { padding: 1rem 0; border-top: 1px solid currentColor; }
+.edit-message textarea { display: block; width: 100%; margin: .6rem 0; }
+.edit-message [role="status"] { display: inline-block; overflow-wrap: anywhere; }
+
+.room.is-compact .chat-detail, .room.is-compact #color-form, .room.is-compact .game-actions { display: none; }
+.room.is-compact .chat-form { gap: .4rem; margin: .4rem 0; }
+.room.is-compact .room-top { margin-top: 0; padding-top: .5rem; }
+.room.is-compact .room-title h1 { font-size: 1.15rem; }
+.chat-memo { white-space: pre-wrap; }
+.room-heading, .speaker { display: inline-block; position: relative; }
+.room-heading .room-guide, .speaker .chat-memo {
+  display: none; position: absolute; top: 100%; left: 0; z-index: 10; width: max-content;
+  max-width: min(32rem, 65vw); max-height: 45vh; overflow: auto; overflow-wrap: anywhere;
+  font-size: .95rem; font-weight: normal; padding: .6rem; border: 1px solid;
+  background-color: var(--chat-background-color); color: var(--chat-color);
+}
+.room-heading:is(:hover, :focus-within) .room-guide, .speaker:is(:hover, :focus-within) .chat-memo { display: block; }
+.room .chat-tools select { max-width: 100%; }
+
+.game-actions, .game-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.game-actions { margin: 1rem 0; }
+.game-form, .dice-form label { min-width: 0; }
+.dice-form { flex: 1 1 18rem; }
+.dice-form label { display: flex; gap: .5rem; flex: 1; align-items: center; }
+.dice-form input { min-width: 4rem; flex: 1; width: 10rem; }
+.room .game-form button { padding: .35rem .7rem; font-size: .9rem; }
+.room .reset-deck-form button { background: transparent; color: inherit; border: 1px solid; }
+.dice-success, .game-player { font-weight: bold; }
+.dice-fail { text-decoration: underline; }
+.room .entry-form textarea { display: block; width: 100%; }
+.dice-help summary { cursor: pointer; }
+.dice-help[open] { flex-basis: 100%; }
+.room.is-compact .dice-help { display: none; }
+.room button.drawonly-button { border: 2px solid #3e463b; }
+.room-top:has(> .watch-logs) {
+  display: flex; flex-direction: column; height: 99vh; height: 99dvh;
+  box-sizing: border-box; margin-block: 0; padding-block: .5rem;
+}
+.room-top:has(> .watch-logs) > :is(.entrance-info, .watch-controls) {
+  max-height: 60vh; max-height: 60dvh; overflow: auto; flex: none;
+}
+.watch-logs { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.watch-logs > p { margin-block: .25rem; }

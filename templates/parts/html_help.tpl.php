@@ -1,0 +1,1 @@
+<a class="html-help" href="<?= h(siteUrl('manual/src/html_tag.php')) ?>" target="_blank" rel="noopener">使用可能なHTMLタグ<span role="tooltip">ルビ　&lt;ruby&gt;漢字&lt;rt&gt;かんじ&lt;/rt&gt;&lt;/ruby&gt;<br>装飾　&lt;span style="color:red;"&gt;赤字&lt;/span&gt;</span></a>

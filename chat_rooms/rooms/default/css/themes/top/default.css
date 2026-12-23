@@ -1,0 +1,4 @@
+.room-title { border-block-end: 2px solid currentColor; padding-bottom: 1rem; }
+.room-entrance { background-image: none; }
+.room-entrance .room-title h1 { font-size: 3rem; text-align: center; overflow-wrap: anywhere; }
+.entrance-details > .room-guide { margin: 1rem 0; height: 14rem; overflow: auto; overflow-wrap: anywhere; }

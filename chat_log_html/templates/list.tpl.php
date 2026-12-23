@@ -1,0 +1,32 @@
+<section class="panel">
+  <h1>ログ倉庫</h1>
+  <?php if (!$records): ?>
+    <p>データがありません。</p>
+  <?php else: ?>
+    <?php if ($user): ?>
+      <p><a href="download.php?mode=index">ローカル用IndexファイルDL</a>　<a href="download.php?mode=zip">一括DL</a></p>
+    <?php endif; ?>
+    <?php if ($pageCount > 1) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
+    <table class="archive-list">
+      <thead><tr><th scope="col">作成日</th><th scope="col">ルーム</th><th scope="col">参加者</th><th scope="col">DL</th>
+        <?php if ($admin): ?><th scope="col">id</th><th scope="col">操作</th><?php endif; ?>
+      </tr></thead>
+      <tbody>
+        <?php foreach ($records as $record): $exists = LogWarehouse::path($record); ?>
+          <tr>
+            <td><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?></td>
+            <td><?php if ($exists): ?><a href="download.php?id=<?= h($record['id']) ?>"><?= h($record['room_title']) ?></a>
+                <?php else: ?><?= h($record['room_title']) ?><?php endif; ?></td>
+            <td><?php Template::render('chat_log_html/templates/participants', ['stored' => $record['participants']]); ?></td>
+            <td><?php if ($exists): ?><a href="download.php?mode=file&amp;id=<?= h($record['id']) ?>">DL</a>
+                <?php else: ?>ファイル無し<?php endif; ?></td>
+            <?php if ($admin): ?>
+              <td><?= h($record['id']) ?></td><td><a href="delete.php?id=<?= h($record['id']) ?>">削除</a></td>
+            <?php endif; ?>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+    <?php Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
+  <?php endif; ?>
+</section>

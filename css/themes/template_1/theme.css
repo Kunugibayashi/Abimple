@@ -1,0 +1,12 @@
+:root {
+  --paper: #f4f6f1;
+  --surface: #fffefa;
+  --ink: #283a36;
+  --muted: #536961;
+  --line: #ccd9d0;
+  --accent: #226453;
+  --tint: #e1eee4;
+}
+.brand::before { content: "✧"; color: #ab7843; margin-right: .32em; }
+.panel { border-top: 3px solid var(--accent); }
+.intro { background: linear-gradient(115deg, var(--surface) 60%, var(--tint)); }

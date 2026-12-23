@@ -1,0 +1,25 @@
+.roster { padding: 0; list-style: none; }
+.roster li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.roster-heading, .roster-summary { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; }
+.roster small, .roster-summary dt { color: var(--muted); }
+.roster-summary { margin: .5rem 0; font-size: .94rem; }
+.roster-summary dt, .roster-summary dd { display: inline; margin: 0; }
+.roster-summary dt { margin-right: .4rem; }
+.character-name { font-weight: bold; }
+.search-fields { display: grid; gap: .5rem 1rem; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.search-fields label { margin: .25rem 0; }
+.profile { display: grid; grid-template-columns: minmax(5rem, 25%) 1fr; }
+.profile dt, .profile dd { margin: 0; padding: .7rem; border-bottom: 1px solid var(--line); }
+.profile dt { color: var(--accent); background: var(--tint); }
+.portrait { max-width: min(100%, 24rem); max-height: 20rem; }
+input[type="color"] { height: 2.6rem; width: 8rem; }
+.choices { min-width: 0; padding: .4rem 1rem; margin: 1rem 0; border: 1px solid var(--line); }
+.choices legend { font-weight: 600; }
+.choices label { display: inline-flex; align-items: center; gap: .4rem; margin: .3rem 1rem .3rem 0; font-weight: 400; }
+.choices input[type="radio"], label input[type="checkbox"] {
+  display: inline; width: 1.1rem; height: 1.1rem; margin: 0 .25rem 0 0; accent-color: var(--accent);
+}
+summary { cursor: pointer; color: var(--accent); }
+textarea { resize: vertical; }
+.roster-index { border-collapse: collapse; }
+.roster-index th, .roster-index td { padding: .4rem .65rem; border: 1px solid var(--line, #ccc); white-space: nowrap; }

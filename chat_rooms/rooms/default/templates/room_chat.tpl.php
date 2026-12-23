@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<?php require __DIR__ . '/parts/header.tpl.php'; ?>
+<body class="room">
+  <main class="room-top chat-layout">
+    <div class="chat-controls">
+      <header class="room-title">
+        <span><?= h($entry['full_name']) ?> で入室中</span>
+        <h1><?php require __DIR__ . '/parts/guide.tpl.php'; ?></h1>
+      </header>
+      <?php require __DIR__ . '/parts/chat_form.tpl.php'; ?>
+      <?php foreach ($extensions as $item): if (!isset($item['panel'])) continue; ?>
+        <section class="extension-panel" aria-label="<?= h($item['name']) ?>"><?= $item['html'] ?></section>
+      <?php endforeach; ?>
+      <section class="game-actions" aria-label="ダイスと抽選">
+        <?php require __DIR__ . '/parts/dice.tpl.php'; ?>
+        <?php require __DIR__ . '/parts/omikuji.tpl.php'; ?>
+        <?php require __DIR__ . '/parts/deck.tpl.php'; ?>
+        <?php foreach (Room::GAMES as $key => $label): ?>
+          <?php if ($settings[$key . '_enabled'] && $settings[$key . '_type'] === 1): ?>
+            <small>枠ありボタンはささやきで表示されます</small>
+            <?php break; ?>
+          <?php endif; ?>
+        <?php endforeach; ?>
+      </section>
+    </div>
+    <div id="room-live">
+      <?php require __DIR__ . '/parts/live.tpl.php'; ?>
+    </div>
+  </main>
+  <script src="<?= h(assetUrl('../js/chat_log.js')) ?>"></script>
+  <script src="<?= h(assetUrl('../js/heartbeat.js')) ?>"></script>
+  <script src="<?= h(assetUrl('../js/chat.js')) ?>"></script>
+  <script src="<?= h(assetUrl('../js/game.js')) ?>"></script>
+  <?php require __DIR__ . '/parts/extension_scripts.tpl.php'; ?>
+</body>
+</html>

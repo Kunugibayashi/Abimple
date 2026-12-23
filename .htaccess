@@ -1,1 +1,5 @@
 Options -Indexes
+DirectoryIndex index.php
+<FilesMatch "(?i)^(\.|config\.php$|bootstrap\.php$)|\.(tpl\.php|db(-.*)?|lock|log|sql|tmp|ini|bak)$">
+  Require all denied
+</FilesMatch>

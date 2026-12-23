@@ -1,0 +1,178 @@
+<?php
+declare(strict_types=1);
+
+final class RoomExtensions
+{
+  // 設置者のPHPだけを実行する。リクエストの値をファイル名に連結しない。
+  public static function file(string $root, string $relative, string $suffix): string
+  {
+    if (!preg_match('~\A[a-zA-Z0-9_.-]+(?:/[a-zA-Z0-9_.-]+)*\z~', $relative)
+        || !str_ends_with($relative, $suffix)) {
+      throw new RuntimeException();
+    }
+    $path = $root;
+    foreach (explode('/', $relative) as $part) {
+      $path .= '/' . $part;
+      if ($part[0] === '.' || is_link($path)) {
+        throw new RuntimeException();
+      }
+    }
+    if (!is_file($path) || !is_readable($path)) {
+      throw new RuntimeException();
+    }
+    return $path;
+  }
+
+  public static function load(string $file, ?RoomContext $context = null): array
+  {
+    ob_start();
+    try {
+      $result = require $file;
+      if (ob_get_length() || !is_array($result)) {
+        throw new RuntimeException();
+      }
+      return $result;
+    } finally {
+      ob_end_clean();
+    }
+  }
+
+  public static function discover(string $directory): array
+  {
+    $parent = APP_ROOT . '/chat_rooms/rooms/' . $directory . '/extensions';
+    if (!is_dir($parent) || is_link($parent)) {
+      return [];
+    }
+    $groups = [];
+    foreach (scandir($parent) ?: [] as $folder) {
+      $root = $parent . '/' . $folder;
+      if ($folder[0] === '.' || !is_dir($root) || is_link($root)) {
+        continue;
+      }
+      try {
+        $data = self::load(self::file($root, 'extension.php', '.php'));
+        $id = TableName::validate($data['id'] ?? '');
+        $groups[$id][] = [$folder, $data];
+      } catch (Throwable) {
+        continue;
+      }
+    }
+    ksort($groups, SORT_STRING);
+    $active = [];
+    foreach ($groups as $group) {
+      if (count($group) !== 1) {
+        continue;
+      }
+      [$folder, $data] = $group[0];
+      try {
+        $id = $data['id'];
+        $name = $data['name'] ?? null;
+        if (!is_string($name) || trim($name) === '' || preg_match('/[\x00-\x1f\x7f]/', $name)) {
+          continue;
+        }
+        $root = $parent . '/' . $folder;
+        $url = siteUrl('chat_rooms/rooms/' . rawurlencode($directory) . '/extensions/' . rawurlencode($folder) . '/');
+        $item = compact('id', 'name', 'root', 'url') + ['css' => [], 'js' => []];
+        // 同一の更新に参加するIDは、サーバー上の定義からのみ受け付ける。
+        $item['with'] = $data['with'] ?? [];
+        if (!is_array($item['with'])) {
+          continue;
+        }
+        foreach ($item['with'] as $participant) {
+          TableName::validate($participant);
+        }
+        foreach (['panel', 'panel_data'] as $key) {
+          if (array_key_exists($key, $data)) {
+            $item[$key] = self::file($root, $data[$key], '.php');
+          }
+        }
+        foreach (['css', 'js'] as $key) {
+          $assets = $data[$key] ?? [];
+          if (!is_array($assets)) {
+            throw new RuntimeException();
+          }
+          foreach ($assets as $relative) {
+            $item[$key][$url . $relative] = self::file($root, $relative, '.' . $key);
+          }
+        }
+        foreach (['page', 'action'] as $key) {
+          if (is_file($root . '/src/' . $key . '.php')) {
+            $item[$key] = self::file($root, 'src/' . $key . '.php', '.php');
+          }
+        }
+        $active[$id] = $item;
+      } catch (Throwable) {
+        continue;
+      }
+    }
+    return $active;
+  }
+
+  public static function token(RoomContext $context, string $id, int $visit): string
+  {
+    return RoomEntry::token($context, 'extension_' . $id, $visit);
+  }
+
+  public static function render(RoomContext $context, array $item, string $part): string
+  {
+    $panelData = $part === 'panel' && isset($item['panel_data'])
+      ? self::load($item['panel_data'], $context) : [];
+    $room = $context->getRoom();
+    $character = $context->getCharacter();
+    $members = $context->getMembers();
+    $extensionUrl = $item['url'];
+    $visit = $context->visitId();
+    $csrfToken = Csrf::token(self::token($context, $item['id'], $visit));
+    $extension = ['id' => $item['id'], 'name' => $item['name']];
+    $query = '&character_id=' . $character['id'] . '&visit_id=' . $visit . '&extension_id=' . $item['id'];
+    $extension['page_url'] = $context->url('extension') . $query;
+    $extension['action_url'] = siteUrl('chat_rooms/rooms/' . $context->directory . '/api/extension.php?room_id='
+      . $context->id . $query);
+    $extension['chat_url'] = $context->url('room_chat') . '&character_id=' . $character['id'] . '&visit_id=' . $visit;
+    ob_start();
+    try {
+      if ($part === 'panel') {
+        self::panel($item['panel'], $room, $character, $members, $extension, $extensionUrl, $csrfToken, $panelData);
+      } else {
+        require $item[$part];
+      }
+      return ob_get_contents();
+    } finally {
+      ob_end_clean();
+    }
+  }
+
+  private static function panel(string $template, array $room, array $character, array $members,
+    array $extension, string $extensionUrl, string $csrfToken, array $panelData): void
+  {
+    require $template;
+  }
+
+  public static function panels(RoomContext $room, array $user, int $character, int $visit): array
+  {
+    $panels = [];
+    foreach (self::discover($room->directory) as $item) {
+      if (!isset($item['panel']) && !$item['css'] && !$item['js']) {
+        continue;
+      }
+      try {
+        $item['html'] = RoomAccess::extension($room, $user, $character, $visit, $item['id'],
+          static fn(RoomContext $context) => isset($item['panel']) ? self::render($context, $item, 'panel') : '');
+        $panels[] = $item;
+      } catch (Throwable) {
+        self::failure($room, $item);
+      }
+    }
+    return $panels;
+  }
+
+  public static function failure(RoomContext $room, array $item, string $field = '', string $reason = '利用停止'): string
+  {
+    $time = date('Y-m-d H:i:s');
+    $record = ['time' => $time, 'room_id' => $room->id, 'extension_id' => $item['id'], 'name' => $item['name'],
+      'column' => $field, 'reason' => $reason, 'result' => '中止'];
+    error_log(json_encode($record, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . PHP_EOL,
+      3, APP_ROOT . '/system_log/errors.log');
+    return $time . ' ' . $item['name'] . ' ' . $field . ' ' . $reason . ' 発言本文の修正は不要です。管理者にお知らせください。';
+  }
+}

@@ -1,0 +1,9 @@
+<?php for ($number = 1; $number <= 3; $number++): ?>
+  <?php $key = 'omikuji_' . $number; ?>
+  <?php if (!$settings[$key . '_enabled']) continue; ?>
+<form class="game-form omikuji-form" method="post" action="../api/omikuji.php<?= h($query) ?>">
+  <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'omikuji', $visitId))) ?>">
+  <input type="hidden" name="omikuji_id" value="<?= h($number) ?>">
+  <button type="submit"<?= $settings[$key . '_type'] === 1 ? ' class="drawonly-button"' : '' ?>><?= h($settings[$key . '_name']) ?></button>
+</form>
+<?php endfor; ?>

@@ -1,0 +1,11 @@
+:root {
+  --paper: #f4f3fa;
+  --surface: #fff;
+  --ink: #312f48;
+  --muted: #62607b;
+  --line: #dcd8e9;
+  --accent: #584783;
+  --tint: #ebe7fa;
+}
+.panel { border-left: .35rem solid var(--accent); }
+.brand::before { content: "☽"; margin-right: .3em; }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<?php require __DIR__ . '/parts/header.tpl.php'; ?>
+<body class="room">
+  <main class="room-top">
+    <div class="watch-controls">
+      <h1><?php require __DIR__ . '/parts/guide.tpl.php'; ?>　入室</h1>
+      <?php if ($here): ?>
+        <p>すでに『<?= h(implode('』『', $here)) ?>』で入室しています。<br>
+          入室ナレーションを表示させたくない場合は、同じキャラクターを選んで入室してください。</p>
+      <?php endif; ?>
+      <?php if ($elsewhere): ?>
+        <p>他ルームに『<?= h(implode('』『', $elsewhere)) ?>』で入室しています。</p>
+      <?php endif; ?>
+      <?php Template::render('templates/parts/messages', ['errors' => $errors, 'success' => '']); ?>
+      <?php if (!$user): ?>
+        <p>入室する場合はログインし、名簿登録をしてください。</p>
+      <?php elseif (!$characters): ?>
+        <p>入室には名簿登録が必要です。<a href="<?= h(siteUrl('characters/src/signup.php')) ?>">名簿登録へ</a></p>
+      <?php else: ?>
+        <form method="post" class="entry-form">
+          <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
+          <label>キャラクター
+            <select name="character_id">
+              <?php foreach ($characters as $character): ?>
+                <option value="<?= h($character['id']) ?>" data-color="<?= h($character['color']) ?>"
+                  data-background="<?= h($character['background_color']) ?>"><?= h($character['full_name']) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+          <div class="entry-colors">
+            <label>文字色 <?php Template::render('templates/parts/color', [
+        'name' => 'color', 'value' => $characters[0]['color'], 'label' => '文字色',
+      ]); ?></label>
+            <label>背景色 <?php Template::render('templates/parts/color', [
+        'name' => 'background_color', 'value' => $characters[0]['background_color'], 'label' => '背景色',
+      ]); ?></label>
+          </div>
+          <label>備考<input type="text" name="memo" maxlength="200"></label>
+          <select name="announce" aria-label="入室メッセージ">
+            <option value="1">入室メッセージを表示する</option>
+            <option value="0">入室メッセージを表示しない</option>
+          </select>
+          <button type="submit">入室する</button>
+        </form>
+        <script src="<?= h(assetUrl(siteUrl('assets/js/color.js'))) ?>"></script>
+        <script src="<?= h(assetUrl('../js/room.js')) ?>"></script>
+      <?php endif; ?>
+    </div>
+    <?php require __DIR__ . '/parts/watch.tpl.php'; ?>
+    <a href="<?= h($context->url('room_top')) ?>">ルームトップへ</a>
+  </main>
+</body>
+</html>

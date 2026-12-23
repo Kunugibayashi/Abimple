@@ -1,0 +1,61 @@
+'use strict';
+
+const backup = document.getElementById('id-backup-mes');
+const draft = chatForm.elements.message;
+document.getElementById('restore-message').addEventListener('click', () => {
+  if (draft.value !== '') {
+    resultArea.textContent = '復元する場合は発言欄を空にしてください。';
+    return;
+  }
+  draft.value = backup.value;
+  resultArea.textContent = '';
+  draft.focus();
+});
+
+chatForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = chatForm.querySelector('button[type="submit"]');
+  if (button.disabled || stopped) return;
+  if (recipient?.value === '-1') {
+    resultArea.textContent = 'ささやき先を選び直してください。';
+    return;
+  }
+  const message = draft.value.trim();
+  if (!message) {
+    resultArea.textContent = '発言する場合は発言欄に文字を入力してください。';
+    return;
+  }
+  const data = new FormData(chatForm);
+  const colors = document.getElementById('color-form').elements;
+  data.set('color', colors.color.value);
+  data.set('background_color', colors.background_color.value);
+  backup.value = message;
+  draft.value = '';
+  button.disabled = true;
+  resultArea.textContent = '';
+  await communicate(chatForm.action, data, 'speak');
+  button.disabled = stopped;
+});
+
+document.getElementById('color-form').addEventListener('submit', event => {
+  event.preventDefault();
+  communicate(event.target.action, new FormData(event.target), 'color');
+});
+
+document.getElementById('update-recipients')?.addEventListener('click', event => {
+  const {url, token} = event.currentTarget.dataset;
+  communicate(url, new URLSearchParams({token}), 'recipients');
+});
+
+draft.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.isComposing) {
+    event.preventDefault();
+    chatForm.requestSubmit();
+  }
+});
+
+document.getElementById('display-mode').addEventListener('click', event => {
+  const compact = document.body.classList.toggle('is-compact');
+  event.currentTarget.setAttribute('aria-pressed', String(compact));
+  event.currentTarget.textContent = compact ? '通常表示' : '簡易表示';
+});

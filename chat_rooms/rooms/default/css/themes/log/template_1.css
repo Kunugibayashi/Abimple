@@ -1,0 +1,2 @@
+.chat-log { line-height: 1.6; border-left: 2px solid currentColor; padding-left: 1rem; }
+.chat-log { --message-background: transparent; }

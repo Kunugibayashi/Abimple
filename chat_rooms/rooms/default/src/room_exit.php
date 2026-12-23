@@ -1,0 +1,21 @@
+<?php
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/bootstrap.php';
+$user = $auth->requireUser();
+[$characterId, $visitId] = RoomEntry::visit();
+Csrf::verify(RoomEntry::token($context, 'exit', $visitId));
+$result = $entries->operate($user, $characterId, $visitId, 'exit', ['announce' => ($_POST['announce'] ?? '') === '1']);
+$exitType = (int) $result['exit_type'];
+unset($_SESSION['room_entries'][$characterId]);
+if (!array_filter($_SESSION['room_entries'], static fn(array $record) => $record['room_key'] === $context->key)) {
+  unset($_SESSION['room_keywords'][$context->key]);
+}
+$notice = $entries->notice();
+// 退室確定後の閲覧権限で取得する。最終処理の再試行待ちでも退室結果は表示する。
+try {
+  $top = $repository->top(true);
+} catch (DomainException $error) {
+  $top = null;
+}
+Room::render('room_exit', compact('exitType', 'context', 'notice', 'top'));

@@ -1,0 +1,128 @@
+<section class="panel">
+  <h1>ルーム管理　<?= h($context->directory) ?></h1>
+  <p>作成日　<?php Template::render('templates/parts/date', ['date' => $settings['created_at']]); ?>
+   　更新日　<?php Template::render('templates/parts/date', ['date' => $settings['updated_at']]); ?></p>
+  <?php require __DIR__ . '/extensions.tpl.php'; ?>
+  <p><a href="../download/admin_room_log.php?room_id=<?= $context->id ?>">ルームログ全出力</a>
+     <a href="../download/admin_whisper_log.php?room_id=<?= $context->id ?>">ささやきログ全出力</a></p>
+  <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
+  <nav class="actions">
+    <a href="<?= h($context->url('room_top')) ?>">トップへ</a>
+    <a href="<?= h(siteUrl('chat_rooms/src/list.php')) ?>">管理一覧へ</a>
+  </nav>
+  <h2>入室者一覧</h2>
+  <?php if (!$members): ?><p>なし</p><?php endif; ?>
+  <?php foreach ($members as $member): ?>
+    <form method="post" class="actions">
+      <strong><?= h($member['full_name']) ?></strong>
+      <span>最終通信日時　<?php Template::render('templates/parts/date', ['date' => $member['last_seen_at']]); ?></span>
+      <input type="hidden" name="operation" value="force_exit">
+      <input type="hidden" name="target" value="<?= h($member['id']) ?>">
+      <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName . '_force_exit_' . $member['id'])) ?>">
+      <button type="submit">強制退室</button>
+    </form>
+  <?php endforeach; ?>
+  <?php foreach ($failures as $failure): ?>
+    <form method="post" class="actions">
+      <span><?php Template::render('templates/parts/date', ['date' => $failure['ended_at']]); ?>
+        <?= $failure['secret_type'] === 1 ? 'ログ削除未完了・利用停止中' : 'ログ処理未完了' ?></span>
+      <input type="hidden" name="operation" value="retry">
+      <input type="hidden" name="target" value="<?= h($failure['entry_key']) ?>">
+      <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName . '_retry_' . $failure['entry_key'])) ?>">
+      <button type="submit"><?= $failure['secret_type'] === 0 ? '再保存' : '再実行' ?></button>
+    </form>
+  <?php endforeach; ?>
+  <h2>ルーム設定</h2>
+  <form method="post" class="room-settings">
+    <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
+    <label>ルームタイトル<input name="title" maxlength="100" value="<?= h($settings['title']) ?>"></label>
+    <label>説明<textarea name="guide" rows="4" maxlength="2000"><?= h($settings['guide']) ?></textarea></label>
+    <label>自由設定
+      <select name="allow_free_settings">
+        <option value="0"<?= !$settings['allow_free_settings'] ? ' selected' : '' ?>>許可しない</option>
+        <option value="1"<?= $settings['allow_free_settings'] ? ' selected' : '' ?>>空室時に利用者がタイトルと説明を変更できる</option>
+      </select>
+    </label>
+    <label>公開区分
+      <select name="secret_type">
+        <?php foreach ([0 => '公開', 2 => 'キーワード', 1 => 'シークレット'] as $value => $label): ?>
+          <option value="<?= h($value) ?>"<?= (int) $settings['secret_type'] === $value ? ' selected' : '' ?>><?= h($label) ?></option>
+        <?php endforeach; ?>
+      </select>
+    </label>
+    <p class="note">公開区分を変更しても過去のログやキーワードは削除されません。公開に変更すると、それまでの通常発言も公開対象になります。</p>
+    <label>自動退室までの時間（分）<small>0で無効</small>
+      <input name="auto_exit_minutes" inputmode="numeric" value="<?= h($settings['auto_exit_minutes']) ?>">
+    </label>
+    <div class="settings-pair">
+      <?php foreach (['top' => 'トップ用テーマ', 'log' => 'ログ用テーマ'] as $type => $label): ?>
+        <label><?= h($label) ?>
+          <select name="<?= h($type) ?>_theme">
+            <?php foreach (Room::themes($type) as $theme): ?>
+              <option<?= $settings[$type . '_theme'] === $theme ? ' selected' : '' ?>><?= h($theme) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+      <?php endforeach; ?>
+    </div>
+    <div class="settings-pair">
+      <label>文字色 <?php Template::render('templates/parts/color', [
+      'name' => 'color', 'value' => $settings['color'], 'label' => '文字色',
+    ]); ?></label>
+      <label>背景色 <?php Template::render('templates/parts/color', [
+      'name' => 'background_color', 'value' => $settings['background_color'], 'label' => '背景色',
+    ]); ?></label>
+    </div>
+    <label>背景画像のパスまたはHTTPSのURL
+      <input name="background_image" maxlength="1000" value="<?= h($settings['background_image']) ?>">
+      <small>例）<?= h(siteUrl('assets/images/sample.jpg')) ?></small>
+    </label>
+    <label>追加CSS<textarea name="room_css" rows="5" maxlength="10000"><?= h($settings['room_css']) ?></textarea></label>
+    <h2>おみくじ・山札</h2>
+    <p class="note">結果を本人だけに表示する場合も、引いたことは全員に伝わります。</p>
+    <input type="hidden" name="deck_snapshot" value="<?= h($deckSnapshot) ?>">
+    <?php foreach (Room::GAMES as $key => $label): ?>
+      <fieldset>
+        <legend><?= h($label) ?></legend>
+        <div class="settings-pair">
+          <label>ボタンの表示
+            <select name="<?= h($key) ?>_enabled">
+              <option value="0"<?= !$settings[$key . '_enabled'] ? ' selected' : '' ?>>表示しない</option>
+              <option value="1"<?= $settings[$key . '_enabled'] ? ' selected' : '' ?>>表示する</option>
+            </select>
+          </label>
+          <label>結果の公開範囲
+            <select name="<?= h($key) ?>_type">
+              <?php foreach ([2 => '全員', 1 => '本人のみ'] as $number => $type): ?>
+                <option value="<?= h($number) ?>"<?= (int) $settings[$key . '_type'] === $number ? ' selected' : '' ?>><?= h($type) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </label>
+        </div>
+        <label>ボタン名（10文字まで）
+          <input name="<?= h($key) ?>_name" value="<?= h($settings[$key . '_name']) ?>" maxlength="10">
+        </label>
+        <label>内容（10000文字まで）
+          <textarea name="<?= h($key) ?>_text" rows="4" maxlength="10000"><?= h($settings[$key . '_text']) ?></textarea>
+        </label>
+        <?php if ($key === 'deck'): ?>
+          <p class="note">カード名を半角カンマで区切ります。先頭の 0# は裏、1# は表です。省略したカードには 0# が付きます。カード名に # は使えません。</p>
+        <?php else: ?>
+          <p class="note">候補を半角カンマで区切ります。改行は候補の中に残ります。</p>
+        <?php endif; ?>
+        <button type="button" class="preview-button" data-game="<?= h($key) ?>">プレビュー</button>
+        <output class="game-preview" aria-live="polite"></output>
+      </fieldset>
+    <?php endforeach; ?>
+    <button type="submit">保存する</button>
+  </form>
+  <p class="note">管理者がささやきを閲覧できることを、利用者に事前にお知らせください。</p>
+  <h2>ルーム内のログ</h2>
+  <?php if ($members): ?>
+    <p>入室者がいるため、ログは削除できません。</p>
+  <?php else: ?>
+    <a href="<?= h($context->url('delete_logs')) ?>">ルーム内のログを全件削除</a>
+  <?php endif; ?>
+</section>
+<script src="<?= h(assetUrl('../js/admin.js')) ?>"></script>
+<script src="<?= h(assetUrl(siteUrl('assets/js/color.js'))) ?>"></script>

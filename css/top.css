@@ -1,0 +1,7 @@
+.latest { margin-top: 1.2rem; }
+.latest h2 { margin-top: 0; }
+.latest .news-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.2rem; border-bottom: 1px solid var(--line); padding: .65rem 0; }
+.latest .news-row time { color: var(--muted); font-size: .9rem; }
+.latest .news-row a { font-weight: 600; }
+.latest > a { display: inline-block; margin-top: 1rem; }
+.latest .room-list { margin-bottom: 0; }

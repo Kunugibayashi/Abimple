@@ -1,0 +1,10 @@
+.room-list, .history-list { list-style: none; padding: 0; }
+.room-list li, .history-list li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+.room-links, .history-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
+.room-type { background: var(--tint); color: var(--accent); border-radius: .25rem; padding: .15rem .55rem; font-size: .8rem; }
+.separate-window { margin-left: auto; font-size: .85rem; }
+.room-participants, .history-list time { color: var(--muted); font-size: .9rem; }
+.room-participants { margin-top: .45rem; }
+.room-actions { display: flex; flex-wrap: wrap; gap: .2rem .85rem; }
+.room-actions a { white-space: nowrap; }
+.history-list a { margin-left: auto; }
