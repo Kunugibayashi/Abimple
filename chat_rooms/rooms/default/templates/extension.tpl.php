@@ -7,6 +7,7 @@
     <p><a href="<?= h($context->visitUrl('room_chat', $entry)) ?>">通常チャットに戻る</a></p>
     <?php $screenId = $extensions[0]['id']; ?>
     <?php require __DIR__ . '/parts/chat_form.tpl.php'; ?>
+    <?php require __DIR__ . '/parts/exit_form.tpl.php'; ?>
     <section class="extension-panel"><?= $extensions[0]['html'] ?></section>
     <div id="room-live">
       <?php require __DIR__ . '/parts/live.tpl.php'; ?>

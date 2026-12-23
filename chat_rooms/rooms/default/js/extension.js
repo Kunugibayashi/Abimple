@@ -22,13 +22,13 @@ document.addEventListener('submit', async event => {
         form.closest('.extension-panel')?.remove();
         await refreshLogs();
       }
-      resultArea.textContent = result.errorMessage;
+      showChatError(resultArea, result.errorMessage);
       return;
     }
     form.dispatchEvent(new CustomEvent('extension-result', {detail: result.data}));
     await refreshLogs();
   } catch {
-    resultArea.textContent = '処理結果を確認できません。ログを確認してください。';
+    showChatError(resultArea, '処理結果を確認できません。ログを確認してください。');
   } finally {
     delete form.dataset.pending;
   }

@@ -1,1 +1,5 @@
 @media (max-width: 46rem) { .room-top { padding: 1rem; margin: 0; } .room-title h1 { font-size: 1.4rem; } }
+@media (max-width: 36rem) {
+  .chat-title > span { grid-column: 1 / -1; }
+  .chat-title .exit-form select { grid-area: 3 / 1 / auto / -1; }
+}

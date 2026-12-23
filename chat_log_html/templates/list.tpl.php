@@ -14,14 +14,14 @@
       <tbody>
         <?php foreach ($records as $record): $exists = LogWarehouse::path($record); ?>
           <tr>
-            <td><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?></td>
-            <td><?php if ($exists): ?><a href="download.php?id=<?= h($record['id']) ?>"><?= h($record['room_title']) ?></a>
+            <td class="archive-date"><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?></td>
+            <td class="archive-room"><?php if ($exists): ?><a href="download.php?id=<?= h($record['id']) ?>"><?= h($record['room_title']) ?></a>
                 <?php else: ?><?= h($record['room_title']) ?><?php endif; ?></td>
-            <td><?php Template::render('chat_log_html/templates/participants', ['stored' => $record['participants']]); ?></td>
-            <td><?php if ($exists): ?><a href="download.php?mode=file&amp;id=<?= h($record['id']) ?>">DL</a>
+            <td class="archive-members"><?php Template::render('chat_log_html/templates/participants', ['stored' => $record['participants']]); ?></td>
+            <td class="archive-download"><?php if ($exists): ?><a href="download.php?mode=file&amp;id=<?= h($record['id']) ?>">DL</a>
                 <?php else: ?>ファイル無し<?php endif; ?></td>
             <?php if ($admin): ?>
-              <td><?= h($record['id']) ?></td><td><a href="delete.php?id=<?= h($record['id']) ?>">削除</a></td>
+              <td class="archive-id"><?= h($record['id']) ?></td><td><a href="delete.php?id=<?= h($record['id']) ?>">削除</a></td>
             <?php endif; ?>
           </tr>
         <?php endforeach; ?>

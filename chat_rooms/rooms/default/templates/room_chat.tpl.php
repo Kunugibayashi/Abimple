@@ -3,10 +3,11 @@
 <?php require __DIR__ . '/parts/header.tpl.php'; ?>
 <body class="room">
   <main class="room-top chat-layout">
-    <div class="chat-controls">
-      <header class="room-title">
+    <div class="chat-controls" id="chat-controls">
+      <header class="room-title chat-title">
         <span><?= h($entry['full_name']) ?> で入室中</span>
         <h1><?php require __DIR__ . '/parts/guide.tpl.php'; ?></h1>
+        <?php require __DIR__ . '/parts/exit_form.tpl.php'; ?>
       </header>
       <?php require __DIR__ . '/parts/chat_form.tpl.php'; ?>
       <?php foreach ($extensions as $item): if (!isset($item['panel'])) continue; ?>
@@ -24,6 +25,9 @@
         <?php endforeach; ?>
       </section>
     </div>
+    <div id="chat-divider" class="chat-divider" role="separator" tabindex="0"
+         aria-orientation="horizontal" aria-controls="chat-controls" aria-label="発言欄の高さ"
+         title="上下にドラッグ、または上下キーで高さを変更"></div>
     <div id="room-live">
       <?php require __DIR__ . '/parts/live.tpl.php'; ?>
     </div>
@@ -31,6 +35,7 @@
   <script src="<?= h(assetUrl('../js/chat_log.js')) ?>"></script>
   <script src="<?= h(assetUrl('../js/heartbeat.js')) ?>"></script>
   <script src="<?= h(assetUrl('../js/chat.js')) ?>"></script>
+  <script src="<?= h(assetUrl('../js/chat_divider.js')) ?>"></script>
   <script src="<?= h(assetUrl('../js/game.js')) ?>"></script>
   <?php require __DIR__ . '/parts/extension_scripts.tpl.php'; ?>
 </body>

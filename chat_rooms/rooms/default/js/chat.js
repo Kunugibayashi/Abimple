@@ -4,7 +4,7 @@ const backup = document.getElementById('id-backup-mes');
 const draft = chatForm.elements.message;
 document.getElementById('restore-message').addEventListener('click', () => {
   if (draft.value !== '') {
-    resultArea.textContent = '復元する場合は発言欄を空にしてください。';
+    showChatError(resultArea, '復元する場合は発言欄を空にしてください。');
     return;
   }
   draft.value = backup.value;
@@ -17,12 +17,12 @@ chatForm.addEventListener('submit', async event => {
   const button = chatForm.querySelector('button[type="submit"]');
   if (button.disabled || stopped) return;
   if (recipient?.value === '-1') {
-    resultArea.textContent = 'ささやき先を選び直してください。';
+    showChatError(resultArea, 'ささやき先を選び直してください。');
     return;
   }
   const message = draft.value.trim();
   if (!message) {
-    resultArea.textContent = '発言する場合は発言欄に文字を入力してください。';
+    showChatError(resultArea, '発言する場合は発言欄に文字を入力してください。');
     return;
   }
   const data = new FormData(chatForm);

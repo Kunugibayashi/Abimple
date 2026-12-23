@@ -4,6 +4,22 @@ let stopped = false;
 let pending = Promise.resolve();
 const resultArea = document.getElementById('id-result-mes');
 
+// 操作エラーが見切れたときだけ、上部の操作欄内で表示位置を調整する。
+function showChatError(target, message) {
+  target.textContent = message;
+  const controls = target.closest('#chat-controls');
+  if (!controls || target !== resultArea || !message) return;
+
+  const bounds = target.getBoundingClientRect();
+  const top = controls.getBoundingClientRect().top + controls.clientTop;
+  const bottom = top + controls.clientHeight;
+  if (bounds.top < top || bounds.height > controls.clientHeight) {
+    controls.scrollTop += Math.floor(bounds.top - top);
+  } else if (bounds.bottom > bottom) {
+    controls.scrollTop += Math.ceil(bounds.bottom - bottom);
+  }
+}
+
 function disconnect() {
   stopped = true;
   clearInterval(timer);
@@ -41,7 +57,7 @@ function communicate(url, data, operation = 'logs') {
       const result = await response.json();
       if (!response.ok || result.code !== 0) {
         markPresenceUnavailable(operation);
-        target.textContent = result.errorMessage;
+        showChatError(target, result.errorMessage);
         return;
       }
       if (['speak', 'game', 'color'].includes(operation)) scheduleLogs();
@@ -59,9 +75,9 @@ function communicate(url, data, operation = 'logs') {
       }
     } catch {
       markPresenceUnavailable(operation);
-      target.textContent = ['speak', 'game'].includes(operation)
+      showChatError(target, ['speak', 'game'].includes(operation)
         ? '発言の送信結果を確認できません。ログを確認してください。'
-        : stopped ? 'ルームトップから開き直してください。' : '通信できません。再度お試しください。';
+        : stopped ? 'ルームトップから開き直してください。' : '通信できません。再度お試しください。');
     } finally {
       clearTimeout(timeout);
     }

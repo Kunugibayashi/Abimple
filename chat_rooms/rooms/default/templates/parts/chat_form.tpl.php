@@ -63,12 +63,4 @@
   <button type="button" id="display-mode" aria-pressed="false">簡易表示</button>
   <button type="button" id="refresh-logs">ログ更新</button>
 </div>
-<form class="exit-form" method="post" action="<?= h($context->visitUrl('room_exit', $entry)) ?>">
-  <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'exit', $visitId))) ?>">
-  <select name="announce" aria-label="退室メッセージ">
-    <option value="1">退室メッセージを表示する</option>
-    <option value="0">退室メッセージを表示しない</option>
-  </select>
-  <button type="submit">退室する</button>
-</form>
 <script src="<?= h(assetUrl(siteUrl('assets/js/color.js'))) ?>"></script>

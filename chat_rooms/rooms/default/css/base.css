@@ -1,9 +1,21 @@
 .room { color: var(--chat-color); background-color: var(--chat-background-color); background-image: var(--chat-background-image, none); }
 .chat-layout.room-top {
-  display: grid; grid-template-rows: auto minmax(0, 1fr); height: 99vh; height: 99dvh;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 99vh; height: 99dvh;
   margin-block: 0; padding-block: .5rem;
 }
-.chat-controls { max-height: 62vh; max-height: 62dvh; overflow: auto; }
+.chat-controls { max-height: 62vh; max-height: min(62dvh, var(--chat-controls-limit, 100dvh)); overflow: auto; }
+.chat-controls.is-resized { max-height: none; }
+.chat-divider {
+  display: grid; align-items: center; justify-items: center; height: 1.25rem;
+  cursor: row-resize; touch-action: none; user-select: none;
+}
+.chat-divider::before, .chat-divider::after {
+  content: ""; grid-area: 1 / 1; background: currentColor;
+}
+.chat-divider::before { width: 100%; height: 1px; opacity: .35; }
+.chat-divider::after { width: 3rem; height: .35rem; border-radius: 1rem; opacity: .75; }
+.chat-divider:is(:hover, :focus-visible, :active)::after { opacity: 1; }
+@media (pointer: coarse) { .chat-divider { height: 2rem; } }
 .chat-layout #room-live, .chat-layout .chat-log { display: flex; flex-direction: column; min-height: 0; }
 .chat-layout .room-members { margin: .4rem 0; max-height: 12vh; overflow: auto; flex: none; }
 .chat-layout .chat-log { flex: 1; }
@@ -29,6 +41,8 @@
 .room input[type="color"] { vertical-align: middle; height: 2.5rem; width: 4rem; }
 .entry-form, .chat-form { display: grid; gap: 1rem; margin: 1.2rem 0; justify-items: start; }
 .entry-form label, .chat-form label { min-width: 0; }
+/* 選択候補に長い名前が含まれても、欄をフォームの幅に収める。 */
+.entry-form > label, .chat-form > .chat-tools { max-width: 100%; }
 .entry-form input[type="text"], .chat-form label, .chat-form textarea { display: block; width: 100%; }
 .entry-form, .chat-form { grid-template-columns: minmax(0, 1fr); }
 .room-members h2, .room-members p { margin: .2rem 0; }
@@ -40,7 +54,22 @@
 
 .chat-tools, #color-form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .chat-tools, .exit-form { margin: .6rem 0; }
-.room .chat-tools button, .room .exit-form button { font-size: .9rem; padding: .35rem .7rem; }
+.room .chat-tools button { font-size: .9rem; padding: .35rem .7rem; }
+.room .exit-button {
+  padding: .4rem 1rem; border: 2px solid currentColor; border-radius: .4rem;
+  font-size: 1rem; font-weight: bold; white-space: nowrap;
+  color: var(--exit-button-color, #fff); background-color: var(--exit-button-background, #983635);
+}
+.chat-title {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: .35rem .75rem; align-items: center;
+}
+.chat-title h1 { grid-area: 1 / 1; margin: 0; min-width: 0; }
+.chat-title .room-heading { max-width: 100%; }
+.chat-title > span { grid-area: 2 / 1; }
+.chat-title .exit-form { display: contents; }
+.chat-title .exit-button { grid-area: 1 / 2; justify-self: end; align-self: start; }
+.chat-title .exit-form select { grid-area: 2 / 2; justify-self: end; font-size: .875rem; }
 .chat-tools label { width: auto; }
 .room button:disabled { cursor: wait; opacity: .55; }
 .chat-record { overflow-wrap: anywhere; }
