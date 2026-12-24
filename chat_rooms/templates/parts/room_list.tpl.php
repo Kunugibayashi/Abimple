@@ -1,5 +1,5 @@
 <?php if (!$rooms): ?>
-  <p class="note">掲載中のルームはありません。</p>
+  <p>掲載中のルームはありません。</p>
 <?php else: ?>
   <ul class="room-list">
     <?php foreach ($rooms as $room): ?>

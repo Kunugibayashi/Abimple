@@ -1,4 +1,4 @@
-<details class="roster-search" open>
+<details class="roster-search"<?= array_filter($criteria, 'strlen') ? ' open' : '' ?>>
   <summary>検索条件</summary>
   <form method="post" action="list.php">
     <input type="hidden" name="token" value="<?= h(Csrf::token('character_search')) ?>">

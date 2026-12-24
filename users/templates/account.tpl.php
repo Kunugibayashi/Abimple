@@ -8,7 +8,7 @@
     <a class="button" href="<?= h(siteUrl('users/src/login.php')) ?>">ログイン画面へ</a>
   <?php else: ?>
     <?php if ($register): ?>
-      <p class="note">ユーザー名とパスワードは変更・再発行できません。忘れないように保管してください。</p>
+      <p>ユーザー名とパスワードは変更・再発行できません。忘れないように保管してください。</p>
     <?php endif; ?>
     <form method="post" action="<?= h(siteUrl('users/src/' . $action . '.php')) ?>">
       <input type="hidden" name="token" value="<?= h(Csrf::token($action)) ?>">

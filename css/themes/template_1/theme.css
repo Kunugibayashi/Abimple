@@ -9,10 +9,12 @@
   .menu, .site footer { padding-left: 1.7rem; overflow: auto; }
   .menu-group { display: grid; grid-template-columns: 5rem minmax(0, 1fr); margin: 1rem 0; }
   .menu-group h2, .menu h2 button { height: 5rem; border-radius: 1rem; }
-  .menu h2 button { padding: 2rem 0 0 .5rem; }
+  .menu h2 button {
+    padding: 2rem .5rem;
+    white-space: nowrap;
+    overflow: hidden;
+  }
   .menu h2 button[aria-expanded="false"] { opacity: .7; }
-  .menu-roster h2 button { font-size: .75rem; padding-left: .25rem; }
-  .admin-site .menu h2 button { font-size: .875rem; }
   .site footer { padding-top: .5rem; }
   .footer-links { margin-bottom: 1rem; }
 }
