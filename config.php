@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 // サイトの共通設定。設置先のURLに合わせて変更してください。
 const SITE_TITLE = 'Abimple';
-const SITE_ROOT = '/AbimpleNew';
+const SITE_ROOT = '/Abimple';
 // CSS・JavaScript・ベル音の更新時に値を変更してください。
 const SITE_UPDATE = '202612230007';
 const CHAT_SOUND_FILE = 'pipipi.mp3'; // assets/sound/ 内のファイル名
