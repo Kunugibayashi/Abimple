@@ -1,8 +1,8 @@
 'use strict';
 
 {
-  const divider = document.getElementById('chat-divider');
-  const controls = document.getElementById('chat-controls');
+  const divider = document.getElementById('id-chat-divider');
+  const controls = document.getElementById('id-chat-controls');
   const layout = divider.parentElement;
   const style = getComputedStyle(layout);
   let ratio = null;

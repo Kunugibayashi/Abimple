@@ -5,7 +5,7 @@ declare(strict_types=1);
 const SITE_TITLE = 'Abimple';
 const SITE_ROOT = '/Abimple';
 // CSS・JavaScript・ベル音の更新時に値を変更してください。
-const SITE_UPDATE = '202612230007';
+const SITE_UPDATE = '202612240001';
 const CHAT_SOUND_FILE = 'pipipi.mp3'; // assets/sound/ 内のファイル名
 const CHAT_LOG_SYSTEM_NAME = 'システム';
 const PHP_MEMORY_LIMIT = '3072M'; // 管理用の全件出力とログ倉庫の一括出力

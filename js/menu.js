@@ -1,8 +1,8 @@
 'use strict';
 
-const menu = document.getElementById('site-menu');
+const menu = document.getElementById('id-site-menu');
 const menuButton = document.querySelector('.menu-button');
-const mainFrame = document.getElementById('index-top');
+const mainFrame = document.getElementById('id-index-top');
 
 function setMenuOpen(isOpen) {
   menuButton.setAttribute('aria-expanded', String(isOpen));

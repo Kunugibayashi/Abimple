@@ -11,9 +11,9 @@
   <h2>新着情報</h2>
   <div class="news-row">
     <?php Template::render('templates/parts/date', ['date' => gmdate('Y-m-d H:i:s')]); ?>
-    <a href="#sample-list">1　お知らせの例</a>
+    <a href="#id-sample-list">1　お知らせの例</a>
   </div>
-  <h2 id="sample-list">検索と一覧</h2>
+  <h2 id="id-sample-list">検索と一覧</h2>
   <div class="actions"><label>検索語<input type="search"></label><button type="button">検索</button></div>
   <table>
     <thead><tr><th>ID</th><th>名前</th><th>一言</th></tr></thead>

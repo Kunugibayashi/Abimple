@@ -5,7 +5,7 @@
   <?php Template::render('templates/parts/header', compact('user', 'isAdminPage')); ?>
   <div class="workspace">
     <?php Template::render($isAdminPage ? 'templates/parts/admin_menu' : 'templates/parts/menu', compact('user')); ?>
-    <iframe title="メインコンテンツ" id="index-top" name="indexTop" src="<?= h(siteUrl('index_top.php')) ?>"></iframe>
+    <iframe title="メインコンテンツ" id="id-index-top" name="indexTop" src="<?= h(siteUrl('index_top.php')) ?>"></iframe>
   </div>
   <?php Template::render('templates/parts/footer', compact('user', 'isAdminPage')); ?>
   <?php if ($isAdminPage): ?>

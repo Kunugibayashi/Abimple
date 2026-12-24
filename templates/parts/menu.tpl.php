@@ -1,4 +1,4 @@
-<nav aria-label="メインメニュー" class="menu" id="site-menu">
+<nav aria-label="メインメニュー" class="menu" id="id-site-menu">
   <div class="menu-group">
     <h2>World</h2>
     <div class="menu-items">

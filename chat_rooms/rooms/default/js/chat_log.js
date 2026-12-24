@@ -1,10 +1,10 @@
 'use strict';
 
-const chatForm = document.getElementById('chat-form');
-const live = document.getElementById('room-live');
+const chatForm = document.getElementById('id-chat-form');
+const live = document.getElementById('id-room-live');
 const logError = document.getElementById('id-log-error');
-const recipient = document.getElementById('recipient');
-const bell = document.getElementById('bell');
+const recipient = document.getElementById('id-recipient');
+const bell = document.getElementById('id-bell');
 const bellSound = bell ? new Audio(bell.dataset.sound) : null;
 
 if (bellSound) bellSound.volume = 0.5;
@@ -42,7 +42,7 @@ function updateRecipients(people) {
 }
 
 function revisions() {
-  const records = document.querySelectorAll('#log-records > article');
+  const records = document.querySelectorAll('#id-log-records > article');
   return Object.fromEntries(Array.from(records, row => [row.dataset.logId, Number(row.dataset.revision)]));
 }
 
@@ -50,7 +50,7 @@ function updateLogs(result) {
   if (result.canView === false) {
     document.querySelectorAll('.extension-panel, a[href*="download_current_log.php"]').forEach(node => node.remove());
   }
-  const viewers = document.getElementById('viewers');
+  const viewers = document.getElementById('id-viewers');
   if (viewers) {
     viewers.hidden = result.online === null;
     document.getElementById('id-onlinecount').textContent = result.online ?? '';
@@ -62,7 +62,7 @@ function updateLogs(result) {
     return;
   }
   live.querySelector('.room-members').outerHTML = result.membersHtml;
-  const records = document.getElementById('log-records');
+  const records = document.getElementById('id-log-records');
   const rows = new Map(Array.from(records.children, row => [Number(row.dataset.logId), row]));
   for (const change of [...result.added, ...result.updated]) {
     const template = document.createElement('template');
@@ -72,6 +72,6 @@ function updateLogs(result) {
   if (result.added.length || result.updated.length || records.children.length !== result.order.length) {
     records.replaceChildren(...result.order.map(id => rows.get(id)));
   }
-  document.getElementById('empty-log').hidden = result.order.length > 0;
+  document.getElementById('id-empty-log').hidden = result.order.length > 0;
   if (result.ringBell) ringBell();
 }

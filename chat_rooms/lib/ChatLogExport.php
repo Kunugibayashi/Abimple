@@ -71,7 +71,7 @@ final class ChatLogExport
     } finally {
       ob_end_clean();
     }
-    yield $header . '<section class="chat-log"><div id="log-records">';
+    yield $header . '<section class="chat-log"><div id="id-log-records">';
     foreach ($logs as $log) {
       ob_start();
       try {

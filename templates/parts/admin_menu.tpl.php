@@ -1,4 +1,4 @@
-<nav aria-label="管理メニュー" id="site-menu" class="menu">
+<nav aria-label="管理メニュー" id="id-site-menu" class="menu">
   <div class="menu-group">
     <h2>Manual</h2>
     <div class="menu-items">

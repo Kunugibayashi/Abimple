@@ -9,7 +9,7 @@
 }
 .admin-site { --menu-color: #2f3a46; }
 .workspace { display: contents; }
-#index-top {
+#id-index-top {
   grid-area: frame;
   min-height: 0;
   width: 100%;

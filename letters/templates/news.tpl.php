@@ -5,7 +5,7 @@
     <?php foreach ($letters as $letter): ?>
       <?php
       $url = $isPublic
-        ? 'public_view.php?to_character_id=' . $letter['to_character_id'] . '#letter-' . $letter['id']
+        ? 'public_view.php?to_character_id=' . $letter['to_character_id'] . '#id-letter-' . $letter['id']
         : 'inbox_view.php?id=' . $letter['id'];
       ?>
       <li>

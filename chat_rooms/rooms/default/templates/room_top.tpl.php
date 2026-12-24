@@ -13,9 +13,9 @@
         <p class="room-guide"><?= nl2br(h($settings['guide'])) ?></p>
         <p id="id-log-error" role="alert"></p>
         <?php if (CHAT_ROOM_SHOW_ONLINE === 1): ?>
-          <p id="viewers"<?= $online === null ? ' hidden' : '' ?>>閲覧者　<span id="id-onlinecount"><?= h($online) ?></span>人</p>
+          <p id="id-viewers"<?= $online === null ? ' hidden' : '' ?>>閲覧者　<span id="id-onlinecount"><?= h($online) ?></span>人</p>
         <?php endif; ?>
-        <div id="room-live" data-watch="guest" data-url="../api/chat_log_list.php?room_id=<?= h($context->id) ?>"
+        <div id="id-room-live" data-watch="guest" data-url="../api/chat_log_list.php?room_id=<?= h($context->id) ?>"
              data-token="<?= h(Csrf::token(RoomEntry::token($context, 'watch', 0))) ?>">
           <?php require __DIR__ . '/parts/members.tpl.php'; ?>
         </div>

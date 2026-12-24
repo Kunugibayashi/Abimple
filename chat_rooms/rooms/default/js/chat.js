@@ -2,7 +2,7 @@
 
 const backup = document.getElementById('id-backup-mes');
 const draft = chatForm.elements.message;
-document.getElementById('restore-message').addEventListener('click', () => {
+document.getElementById('id-restore-message').addEventListener('click', () => {
   if (draft.value !== '') {
     showChatError(resultArea, '復元する場合は発言欄を空にしてください。');
     return;
@@ -26,7 +26,7 @@ chatForm.addEventListener('submit', async event => {
     return;
   }
   const data = new FormData(chatForm);
-  const colors = document.getElementById('color-form').elements;
+  const colors = document.getElementById('id-color-form').elements;
   data.set('color', colors.color.value);
   data.set('background_color', colors.background_color.value);
   backup.value = message;
@@ -37,12 +37,12 @@ chatForm.addEventListener('submit', async event => {
   button.disabled = stopped;
 });
 
-document.getElementById('color-form').addEventListener('submit', event => {
+document.getElementById('id-color-form').addEventListener('submit', event => {
   event.preventDefault();
   communicate(event.target.action, new FormData(event.target), 'color');
 });
 
-document.getElementById('update-recipients')?.addEventListener('click', event => {
+document.getElementById('id-update-recipients')?.addEventListener('click', event => {
   const {url, token} = event.currentTarget.dataset;
   communicate(url, new URLSearchParams({token}), 'recipients');
 });
@@ -54,7 +54,7 @@ draft.addEventListener('keydown', event => {
   }
 });
 
-document.getElementById('display-mode').addEventListener('click', event => {
+document.getElementById('id-display-mode').addEventListener('click', event => {
   const compact = document.body.classList.toggle('is-compact');
   event.currentTarget.setAttribute('aria-pressed', String(compact));
   event.currentTarget.textContent = compact ? '通常表示' : '簡易表示';

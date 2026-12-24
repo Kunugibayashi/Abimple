@@ -1,7 +1,7 @@
 'use strict';
 
 async function loadInformationNews() {
-  const container = document.getElementById('information-contents');
+  const container = document.getElementById('id-information-contents');
   try {
     const response = await fetch(container.dataset.url);
     if (!response.ok) {

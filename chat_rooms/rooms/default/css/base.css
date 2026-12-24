@@ -16,14 +16,14 @@
 .chat-divider::after { width: 3rem; height: .35rem; border-radius: 1rem; opacity: .75; }
 .chat-divider:is(:hover, :focus-visible, :active)::after { opacity: 1; }
 @media (pointer: coarse) { .chat-divider { height: 2rem; } }
-.chat-layout #room-live, .chat-layout .chat-log { display: flex; flex-direction: column; min-height: 0; }
+.chat-layout #id-room-live, .chat-layout .chat-log { display: flex; flex-direction: column; min-height: 0; }
 .chat-layout .room-members { margin: .4rem .75rem; max-height: 12vh; overflow: auto; flex: none; }
 .chat-layout .chat-log { flex: 1; }
 .chat-layout .chat-log h2 { margin: 0 .75rem; font-size: 1rem; }
-#log-settings { font-weight: normal; white-space: nowrap; }
-.chat-layout #log-records { padding-inline: .5rem; overflow: auto; overscroll-behavior: contain; flex: 1; }
+#id-log-settings { font-weight: normal; white-space: nowrap; }
+.chat-layout #id-log-records { padding-inline: .5rem; overflow: auto; overscroll-behavior: contain; flex: 1; }
 .chat-controls .chat-form { gap: .3rem; margin: .3rem 0; }
-.chat-controls #viewers { margin: .2rem 0; }
+.chat-controls #id-viewers { margin: .2rem 0; }
 .room-top { margin: 1.5rem auto; padding: 1rem; }
 .room-title h1 { margin: .3rem 0 0; }
 .room-title > span { font-size: .85rem; }
@@ -50,7 +50,7 @@
 .chat-record .system-name { margin-right: .5rem; }
 #id-log-error:not(:empty) { padding: .6rem; background: #fdf1f0; color: #92283a; }
 
-.chat-tools, #color-form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
+.chat-tools, #id-color-form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .chat-tools, .exit-form { margin: .6rem 0; }
 .room .chat-tools button { font-size: .9rem; padding: .35rem .7rem; }
 .room .exit-button {
@@ -81,7 +81,7 @@
 .edit-message textarea { display: block; width: 100%; margin: .6rem 0; }
 .edit-message [role="status"] { display: inline-block; overflow-wrap: anywhere; }
 
-.room.is-compact .chat-detail, .room.is-compact #color-form, .room.is-compact .game-actions { display: none; }
+.room.is-compact .chat-detail, .room.is-compact #id-color-form, .room.is-compact .game-actions { display: none; }
 .room.is-compact .chat-form { gap: .4rem; margin: .4rem 0; }
 .room.is-compact .room-top { margin-top: 0; }
 .chat-memo { white-space: pre-wrap; }

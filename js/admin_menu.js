@@ -7,7 +7,7 @@ jQuery(function ($) {
   const site = $('.admin-site');
   function resetMenu() {
     site.removeClass('menu-collapsed');
-    $('#site-menu').removeClass('is-open');
+    $('#id-site-menu').removeClass('is-open');
     button.attr('aria-expanded', String(!mobile.matches));
   }
   mobile.addEventListener('change', resetMenu);

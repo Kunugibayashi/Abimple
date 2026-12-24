@@ -3,7 +3,7 @@
 <?php require __DIR__ . '/parts/header.tpl.php'; ?>
 <body class="room">
   <main class="room-top chat-layout">
-    <div class="chat-controls" id="chat-controls">
+    <div class="chat-controls" id="id-chat-controls">
       <header class="room-title chat-title">
         <span><?= h($entry['full_name']) ?> で入室中</span>
         <h1><?php require __DIR__ . '/parts/guide.tpl.php'; ?></h1>
@@ -27,10 +27,10 @@
         <?php endforeach; ?>
       </section>
     </div>
-    <div id="chat-divider" class="chat-divider" role="separator" tabindex="0"
-         aria-orientation="horizontal" aria-controls="chat-controls" aria-label="発言欄の高さ"
+    <div id="id-chat-divider" class="chat-divider" role="separator" tabindex="0"
+         aria-orientation="horizontal" aria-controls="id-chat-controls" aria-label="発言欄の高さ"
          title="上下にドラッグ、または上下キーで高さを変更"></div>
-    <div id="room-live">
+    <div id="id-room-live">
       <?php require __DIR__ . '/parts/live.tpl.php'; ?>
     </div>
   </main>

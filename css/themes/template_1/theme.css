@@ -5,7 +5,7 @@
     grid-template-columns: minmax(0, 1fr) 18rem;
     grid-template-rows: min(8rem, 20%) minmax(0, 1fr) min(8rem, 20%);
   }
-  #index-top { height: calc(100% - .45rem); }
+  #id-index-top { height: calc(100% - .45rem); }
   .menu, .site footer { padding-left: 1.7rem; overflow: auto; }
   .menu-group { display: grid; grid-template-columns: 5rem minmax(0, 1fr); margin: 1rem 0; }
   .menu-group h2, .menu h2 button { height: 5rem; border-radius: 1rem; }

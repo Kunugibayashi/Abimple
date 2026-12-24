@@ -7,7 +7,7 @@ const resultArea = document.getElementById('id-result-mes');
 // 操作エラーが見切れたときだけ、上部の操作欄内で表示位置を調整する。
 function showChatError(target, message) {
   target.textContent = message;
-  const controls = target.closest('#chat-controls');
+  const controls = target.closest('#id-chat-controls');
   if (!controls || target !== resultArea || !message) return;
 
   const bounds = target.getBoundingClientRect();
@@ -26,8 +26,8 @@ function disconnect() {
   clearInterval(logTimer);
   live.replaceChildren();
   document.querySelectorAll('.extension-panel').forEach(panel => panel.remove());
-  document.getElementById('log-records')?.replaceChildren();
-  document.getElementById('viewers')?.remove();
+  document.getElementById('id-log-records')?.replaceChildren();
+  document.getElementById('id-viewers')?.remove();
   updateRecipients([]);
   if (!chatForm) return;
   for (const button of document.querySelectorAll('button[type="submit"]')) button.disabled = true;
@@ -46,7 +46,7 @@ function communicate(url, data, operation = 'logs') {
     if (stopped) return;
     const refresh = ['logs', 'speak', 'game'].includes(operation);
     if (refresh && chatForm) data.set('limit', document.getElementById('id-lognum').value);
-    if (refresh && document.getElementById('log-records')) {
+    if (refresh && document.getElementById('id-log-records')) {
       data.set('known', JSON.stringify(revisions()));
     }
     const controller = new AbortController();
@@ -100,10 +100,10 @@ let logTimer;
 function showLogSettings() {
   const heading = live.querySelector('.chat-log h2');
   if (!heading) return;
-  let status = heading.querySelector('#log-settings');
+  let status = heading.querySelector('#id-log-settings');
   if (!status) {
     status = document.createElement('small');
-    status.id = 'log-settings';
+    status.id = 'id-log-settings';
     heading.append('　', status);
   }
   const seconds = document.getElementById('id-logsec').value;
@@ -119,7 +119,7 @@ function scheduleLogs() {
 
 const guest = live.dataset.watch === 'guest';
 const timer = setInterval(chatForm ? keepPresence : refreshLogs, guest ? 60000 : 15000);
-if (guest && document.getElementById('viewers')) {
+if (guest && document.getElementById('id-viewers')) {
   logTimer = setInterval(() => {
     const data = new URLSearchParams({token: live.dataset.token, presence_only: '1'});
     communicate(live.dataset.url, data, 'presence');
@@ -138,7 +138,7 @@ if (chatForm) {
     refreshLogs();
   });
 }
-document.getElementById('refresh-logs')?.addEventListener('click', () => {
+document.getElementById('id-refresh-logs')?.addEventListener('click', () => {
   refreshLogs();
   scheduleLogs();
 });
