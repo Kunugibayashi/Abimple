@@ -2,7 +2,10 @@
   <nav class="footer-links" aria-label="フッターメニュー">
     <?php if ($isAdminPage): ?>
       <a href="<?= h(siteUrl('index.php')) ?>">サイトトップ</a>
-    <?php elseif (Administrator::isAdmin($user)): ?>
+    <?php else: ?>
+      <a href="<?= h(siteUrl('index_top.php')) ?>" target="indexTop">サイトトップ</a>
+    <?php endif; ?>
+    <?php if (!$isAdminPage && Administrator::isAdmin($user)): ?>
       <a href="<?= h(siteUrl('admin.php')) ?>">管理画面</a>
     <?php endif; ?>
     <a href="<?= h(siteUrl('manual/index.html')) ?>" target="indexTop">設置マニュアル</a>

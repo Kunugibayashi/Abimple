@@ -1,20 +1,20 @@
-.letters form { max-width: 42rem; }
 .letters textarea { resize: vertical; }
 .letter-notice { padding: .85rem 1rem; border-left: .25rem solid var(--accent); background: var(--tint); }
 .letter-list { padding: 0; list-style: none; }
 .letter-list li { display: flex; gap: .2rem 1rem; flex-wrap: wrap; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-.letter-title { width: 100%; font-weight: 600; }
 .letter-list span, .letter-list time { font-size: .92rem; color: var(--muted); }
-.letter-message { padding: 1rem 0; margin-bottom: .8rem; border-bottom: 1px solid var(--line); }
-.letter-message h2 { margin: 0; }
+.letter-message { padding: 1rem; margin: 1rem 0; background: #f8f8ff; border: 1px dotted #746c74; }
+.letter-message h2 { padding: .5rem; background: #746c74; color: white; }
 .letter-message dl { display: grid; grid-template-columns: 5rem minmax(0, 1fr); font-size: .95rem; }
 .letter-message dt { color: var(--muted); }
 .letter-message dd { margin: 0; }
 .letter-body { white-space: normal; overflow-wrap: anywhere; }
-.letter-message:target, .letter-list li:target { background: var(--tint); }
-.letter-latest { margin-top: 1.2rem; }
-.letter-latest h2 { margin: 0; }
+.letter-message:target { background: var(--tint); }
 
 .letter-index { border-collapse: collapse; width: 100%; }
 .letter-index th, .letter-index td { padding: .45rem; text-align: left; border-bottom: 1px solid var(--line); }
-.letter-index th { background: var(--tint); }
+.letter-index th { background: #bccc9c; color: #61694d; }
+
+.letter-list th { background: #bccc9c; color: #61694d; }
+.letter-list[data-box="inbox"] th { background: #61694d; color: #e1ece1; }
+.letter-list[data-box="outbox"] th { background: #86854c; color: #e1ece1; }

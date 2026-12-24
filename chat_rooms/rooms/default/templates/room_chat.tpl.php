@@ -9,10 +9,12 @@
         <h1><?php require __DIR__ . '/parts/guide.tpl.php'; ?></h1>
         <?php require __DIR__ . '/parts/exit_form.tpl.php'; ?>
       </header>
-      <?php require __DIR__ . '/parts/chat_form.tpl.php'; ?>
-      <?php foreach ($extensions as $item): if (!isset($item['panel'])) continue; ?>
-        <section class="extension-panel" aria-label="<?= h($item['name']) ?>"><?= $item['html'] ?></section>
-      <?php endforeach; ?>
+      <div class="chat-input">
+        <?php require __DIR__ . '/parts/chat_form.tpl.php'; ?>
+        <?php foreach ($extensions as $item): if (!isset($item['panel'])) continue; ?>
+          <section class="extension-panel" aria-label="<?= h($item['name']) ?>"><?= $item['html'] ?></section>
+        <?php endforeach; ?>
+      </div>
       <section class="game-actions" aria-label="ダイスと抽選">
         <?php require __DIR__ . '/parts/dice.tpl.php'; ?>
         <?php require __DIR__ . '/parts/omikuji.tpl.php'; ?>

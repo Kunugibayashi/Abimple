@@ -1,12 +1,18 @@
-:root {
-  --paper: #f4f6f1;
-  --surface: #fffefa;
-  --ink: #283a36;
-  --muted: #536961;
-  --line: #ccd9d0;
-  --accent: #226453;
-  --tint: #e1eee4;
+/* 本文の右にメニューを置く。 */
+@media (min-width: 46.01rem) {
+  .site {
+    grid-template-areas: "frame header" "frame menu" "frame footer";
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-rows: min(8rem, 20%) minmax(0, 1fr) min(8rem, 20%);
+  }
+  #index-top { height: calc(100% - .45rem); }
+  .menu, .site footer { padding-left: 1.7rem; overflow: auto; }
+  .menu-group { display: grid; grid-template-columns: 5rem minmax(0, 1fr); margin: 1rem 0; }
+  .menu-group h2, .menu h2 button { height: 5rem; border-radius: 1rem; }
+  .menu h2 button { padding: 2rem 0 0 .5rem; }
+  .menu h2 button[aria-expanded="false"] { opacity: .7; }
+  .menu-roster h2 button { font-size: .75rem; padding-left: .25rem; }
+  .admin-site .menu h2 button { font-size: .875rem; }
+  .site footer { padding-top: .5rem; }
+  .footer-links { margin-bottom: 1rem; }
 }
-.brand::before { content: "✧"; color: #ab7843; margin-right: .32em; }
-.panel { border-top: 3px solid var(--accent); }
-.intro { background: linear-gradient(115deg, var(--surface) 60%, var(--tint)); }

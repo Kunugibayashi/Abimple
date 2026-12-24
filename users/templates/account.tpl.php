@@ -12,16 +12,16 @@
     <?php endif; ?>
     <form method="post" action="<?= h(siteUrl('users/src/' . $action . '.php')) ?>">
       <input type="hidden" name="token" value="<?= h(Csrf::token($action)) ?>">
-      <label>ユーザー名
+      <label>ユーザー名<span class="required">必須</span>
         <input name="user_name" autocomplete="username" value="<?= h($name) ?>" maxlength="20" autocapitalize="none">
         <small>半角英数字 4～20文字</small>
       </label>
-      <label>パスワード
+      <label>パスワード<span class="required">必須</span>
         <input name="password" type="password" maxlength="20" autocomplete="<?= $register ? 'new' : 'current' ?>-password">
         <small>4～20文字</small>
       </label>
       <?php if ($register): ?>
-        <label>パスワード確認
+        <label>パスワード確認<span class="required">必須</span>
           <input name="password_confirmation" type="password" maxlength="20" autocomplete="new-password">
         </label>
       <?php endif; ?>

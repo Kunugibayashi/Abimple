@@ -1,4 +1,3 @@
-.panel .room-settings { max-width: 42rem; }
 .settings-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0 1.5rem; }
 .settings-pair label { min-width: 0; }
 

@@ -1,7 +1,5 @@
-.room:not(.room-entrance) .room-title { padding: 1.2rem; color: var(--chat-background-color); background: var(--chat-color); border-radius: .6rem; }
 .room-entrance { background-image: none; }
-.room-entrance .room-top { max-width: 76rem; }
-.entrance-info { display: grid; gap: 1rem; align-items: center; }
+.entrance-info { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-items: center; }
 .entrance-info .room-title {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 2rem; border: 14px double; min-height: 24rem; letter-spacing: .2rem;

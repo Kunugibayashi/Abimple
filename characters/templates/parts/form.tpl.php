@@ -7,7 +7,7 @@
       ]); ?>
       <?php continue; ?>
     <?php endif; ?>
-    <label><?= h($label) ?><?= $key === 'full_name' ? '（必須）' : '' ?>
+    <label><?= h($label) ?><?php if ($key === 'full_name'): ?><span class="required">必須</span><?php endif; ?>
       <?php if ($limit === 10000): ?>
         <textarea name="<?= h($key) ?>" rows="5"><?= h($character[$key] ?? '') ?></textarea>
       <?php elseif (in_array($key, ['color', 'background_color'], true)): ?>

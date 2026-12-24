@@ -3,7 +3,8 @@
   <?php $url = siteUrl('characters/src/view.php?id=' . $entry['id']); ?>
   <div class="news-row">
     <?php Template::render('templates/parts/date', ['date' => $entry['updated_at']]); ?>
-    <a href="<?= h($url) ?>"><?= h($entry['id']) ?>　<?= h($entry['full_name']) ?></a>
+    <a class="news-id" href="<?= h($url) ?>"><?= h($entry['id']) ?></a>
+    <a href="<?= h($url) ?>"><?= h($entry['full_name']) ?></a>
     <?php if (isset($fields['comment']) && $entry['comment'] !== ''): ?>
       <a href="<?= h($url) ?>"><?= h($entry['comment']) ?></a>
     <?php endif; ?>

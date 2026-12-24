@@ -19,12 +19,32 @@
     <p>該当する名簿はありません。</p>
   <?php endif; ?>
   <?php if (!$personal && $pageCount > 1) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
-  <ul class="roster">
-    <?php foreach ($characters as $entry): ?>
-      <?php Template::render('characters/templates/parts/list_item', compact(
-        'entry', 'fields', 'ownerNames', 'personal', 'admin', 'user'
-      )); ?>
-    <?php endforeach; ?>
-  </ul>
+  <?php if ($characters): ?>
+    <?php
+    $canEdit = $personal || $admin;
+    $showOwner = $admin && !$personal;
+    $showLetter = !$personal && $user && Letter::isEnabled();
+    $columns = array_filter($fields, static fn($field) => $field[1] !== 10000);
+    ?>
+    <div class="table-wrap">
+      <table class="record-list roster<?= $personal ? ' personal-roster' : '' ?>">
+        <thead><tr>
+          <?php if ($canEdit): ?><th scope="col">操作</th><?php endif; ?>
+          <?php if ($showLetter): ?><th scope="col">私書</th><?php endif; ?>
+          <?php if ($showOwner): ?><th scope="col"><?= h(CHARACTER_ID_LABEL) ?></th><?php endif; ?>
+          <?php foreach ($columns as [$label]): ?><th scope="col"><?= h($label) ?></th><?php endforeach; ?>
+          <?php if ($showOwner): ?><th scope="col">ユーザーID</th><th scope="col">ユーザー名</th><?php endif; ?>
+          <th scope="col">登録日</th><th scope="col">更新日</th>
+        </tr></thead>
+        <tbody>
+          <?php foreach ($characters as $entry): ?>
+            <?php Template::render('characters/templates/parts/list_item', compact(
+              'entry', 'columns', 'ownerNames', 'canEdit', 'showOwner', 'showLetter'
+            )); ?>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+  <?php endif; ?>
   <?php if (!$personal) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
 </section>

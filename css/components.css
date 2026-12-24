@@ -1,69 +1,43 @@
-.brand { font: bold 2.25rem/1.1 var(--heading); text-decoration: none; letter-spacing: .04em; }
-.menu h2 { display: flex; gap: .6rem; align-items: center; margin: .9rem .65rem .25rem; font-size: .98rem; letter-spacing: .08em; color: var(--muted); }
-.menu h2:first-child { margin-top: 0; }
-.menu h2::after { content: ""; height: 1px; background: var(--line); flex: 1; }
-.menu a, .menu-nolink { display: block; padding: .25rem .7rem; font-size: .94rem; text-decoration: none; border-radius: .4rem; }
-.menu a:hover, .menu a[aria-current="page"] { background: var(--tint); }
-.menu a[aria-current="page"] { font-weight: bold; }
-.menu-nolink { color: var(--muted); opacity: .7; }
-.account-details { display: grid; grid-template-columns: minmax(6rem, 25%) 1fr; }
-.account-details dt, .account-details dd { margin: 0; padding: .7rem; border-bottom: 1px solid var(--line); }
-.account-details dt { background: var(--tint); }
-.archive-list { width: 100%; border-collapse: collapse; }
-.archive-list th, .archive-list td { padding: .65rem; border-bottom: 1px solid var(--line); text-align: left; }
-.archive-list th { background: var(--tint); }
-.panel { padding: clamp(1.25rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--line); border-radius: .7rem; }
-.panel form { max-width: 30rem; }
-label { display: block; font-weight: 600; margin: 1.15rem 0; }
-input:not([type="hidden"]), select, textarea {
-  display: block;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-weight: normal;
-  width: 100%;
-  margin: .3rem 0;
-  border: 1px solid var(--muted);
-  border-radius: .3rem;
-  padding: .38rem .65rem;
+.page h1, .page > .panel > h2 {
+  background: var(--bar);
+  color: var(--bar-text);
+  padding: .5rem;
 }
-small, .note { font-weight: normal; color: var(--muted); }
-button, .button {
-  display: inline-block;
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
-  border: 0;
-  border-radius: .4rem;
-  background: var(--accent);
-  color: white;
-  text-decoration: none;
-  padding: .55rem 1.4rem;
+.page h1 a, .page h2 a { color: inherit; }
+.page form {
+  padding: 2rem;
+  border-radius: 1rem;
+  background: var(--tint);
+  margin: 1rem auto;
 }
-button:hover, .button:hover { filter: brightness(1.13); }
-.actions { margin-top: 1.5rem; }
-.errors { color: #92283a; background: #fdf1f0; padding: .8rem 1rem .8rem 2rem; }
+.page label { display: block; font-weight: bold; margin: 1rem 0; }
+.page :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), textarea, select) {
+  display: block; width: 100%; margin-block: .25rem;
+}
+.page input[type="color"] { width: 8rem; height: 2.5rem; }
+.page :is(small, .note) { font-weight: normal; font-size: .8rem; color: var(--muted); }
+.required { margin-left: .5rem; padding: .1rem .25rem; border-radius: 5px; font-size: .5rem; background: #8b0000; color: white; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; margin: 1rem 0; }
+form .actions { margin-top: 2rem; }
+.errors { color: #8b0000; padding: .8rem 1rem .8rem 2rem; }
 .success { background: var(--tint); padding: 1rem; }
-
-.admin-site.menu-ready .menu-button { display: block; }
-.admin-site .account-status { margin-left: auto; }
-.admin-notes { font-size: .8rem; padding-inline: .65rem; }
-.admin-notes h2 { margin-inline: 0; }
-@media (min-width: 46.01rem) {
-  .admin-site.menu-collapsed .workspace { grid-template-columns: minmax(0, 1fr); }
-  .admin-site.menu-collapsed .menu { display: none; }
-}
-.admin-table { width: 100%; border-collapse: collapse; margin-block: 1rem; font-size: .93rem; }
-.admin-table th, .admin-table td { padding: .6rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
-.admin-table th { background: var(--tint); }
+.delete-account, .information .delete { background-color: #8b0000; color: white; }
+.account-details { display: grid; grid-template-columns: minmax(6rem, 25%) minmax(0, 1fr); }
+.account-details dt, .account-details dd { margin: 0; padding: .5rem; border-bottom: 1px solid var(--line); }
+.account-details dt { background: var(--muted); color: white; }
+.page table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+.page th, .page td { padding: .5rem; text-align: left; }
+.page th { background: var(--bar); color: var(--bar-text); }
+.page tbody tr:nth-child(odd) { background: var(--tint); }
+.page tbody tr:nth-child(even) { background: #eeebec; }
+.archive-list th { background: #bccc9c; color: #61694d; }
+.admin-table th { background: #dc995e; color: var(--ink); }
 .admin-table time { display: inline-block; max-width: 6rem; }
 .panel .user-search { display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; max-width: none; }
 .user-search label { margin: 0; flex: 1 1 10rem; }
 .user-search label:first-of-type { flex-basis: 5rem; }
 .user-search button, .user-search a { margin-top: 1.8rem; }
-.delete-account { background: #92283a; }
 @media (max-width: 40rem) {
-  .admin-site .account-status { margin-left: 0; }
   .admin-table, .admin-table tbody, .admin-table tr { display: block; }
   .admin-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .admin-table tr { margin: 1rem 0; border: 1px solid var(--line); }
@@ -73,7 +47,11 @@ button:hover, .button:hover { filter: brightness(1.13); }
   .user-search button, .user-search a { margin-top: .3rem; }
 }
 
-.menu > [hidden] { display: none; }
-.menu > h2 { cursor: pointer; }
-.menu > h2 button { font: inherit; color: inherit; letter-spacing: inherit; background: transparent; border: none; padding: 0; }
-.menu > h2 button[aria-expanded="false"]::after { content: " ＋"; }
+.table-wrap { overflow-x: auto; }
+@media (max-width: 46rem) {
+  .record-list, .record-list tbody, .record-list tr { display: block; }
+  .record-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .record-list tr { margin-bottom: 1rem; }
+  .record-list td { display: block; padding: .3rem .5rem; }
+  .record-list td::before { content: attr(data-label); display: inline-block; font-weight: bold; min-width: 6rem; margin-right: .5rem; }
+}

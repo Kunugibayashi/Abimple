@@ -1,11 +1,28 @@
-:root {
-  --paper: #f4f3fa;
-  --surface: #fff;
-  --ink: #312f48;
-  --muted: #62607b;
-  --line: #dcd8e9;
-  --accent: #584783;
-  --tint: #ebe7fa;
+/* 上部の見出しから各メニューを開く。 */
+@media (min-width: 46.01rem) {
+  .site {
+    grid-template-areas: "header" "footer" "menu" "frame";
+    grid-template-rows: min(8rem, 20%) auto auto minmax(0, 1fr);
+  }
+  .site footer {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2rem; min-height: 3rem; padding-bottom: .75rem;
+  }
+  .menu {
+    --dropdown: 1;
+    display: flex; justify-content: center;
+    color: var(--bar-text); background: #232523;
+  }
+  .menu-group { position: relative; flex: 0 1 15rem; }
+  .menu h2 button { height: 3rem; padding: 1rem .5rem 0; line-height: 1; }
+  .menu-items, .menu-items a, .menu-items a::marker { color: inherit; }
+  .menu-items { padding-block: .5rem; background: #232523; }
+  .menu-ready .menu-items {
+    position: absolute; top: 100%; inset-inline: 0; z-index: 1;
+    max-height: 50vh; overflow: auto;
+  }
+  .admin-site .masthead { position: relative; }
+  .admin-site:not(.menu-collapsed) .menu-button { position: absolute; right: 1rem; top: .5rem; }
+  .admin-notes { flex: 0 1 15rem; height: 3rem; overflow: auto; }
+  #index-top { height: calc(100% - .45rem); }
 }
-.panel { border-left: .35rem solid var(--accent); }
-.brand::before { content: "☽"; margin-right: .3em; }
