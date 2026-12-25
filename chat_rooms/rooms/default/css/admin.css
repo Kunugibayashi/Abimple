@@ -3,5 +3,4 @@
 
 .room-settings fieldset { min-width: 0; padding: 1rem; margin: 1rem 0; border: 1px solid var(--line); }
 .room-settings legend { padding: 0 .5rem; font-weight: bold; }
-.room-settings select { max-width: 100%; }
 .game-preview:not(:empty) { display: block; margin-top: .5rem; padding: .6rem; background: var(--tint); white-space: pre-wrap; overflow-wrap: anywhere; }

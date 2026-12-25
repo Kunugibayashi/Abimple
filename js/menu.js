@@ -2,7 +2,6 @@
 
 const menu = document.getElementById('id-site-menu');
 const menuButton = document.querySelector('.menu-button');
-const mainFrame = document.getElementById('id-index-top');
 
 function setMenuOpen(isOpen) {
   menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -67,13 +66,3 @@ document.addEventListener('click', event => {
 window.addEventListener('blur', () => {
   if (dropdown) closeMenu();
 });
-
-function markCurrentPage() {
-  const path = mainFrame.contentDocument?.location.pathname;
-  for (const link of menu.querySelectorAll('a')) {
-    if (link.pathname === path) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-}
-mainFrame.addEventListener('load', markCurrentPage);
-markCurrentPage();

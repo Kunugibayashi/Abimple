@@ -81,7 +81,7 @@
 .edit-message textarea { display: block; width: 100%; margin: .6rem 0; }
 .edit-message [role="status"] { display: inline-block; overflow-wrap: anywhere; }
 
-.room.is-compact .chat-detail, .room.is-compact #id-color-form, .room.is-compact .game-actions { display: none; }
+.room.is-compact .chat-detail, .room.is-compact .game-actions { display: none; }
 .room.is-compact .chat-form { gap: .4rem; margin: .4rem 0; }
 .room.is-compact .room-top { margin-top: 0; }
 .chat-memo { white-space: pre-wrap; }
@@ -93,7 +93,6 @@
   background-color: var(--chat-background-color); color: var(--chat-color);
 }
 .room-heading:is(:hover, :focus-within) .room-guide, .speaker:is(:hover, :focus-within) .chat-memo { display: block; }
-.room .chat-tools select { max-width: 100%; }
 
 .game-actions, .game-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
 .game-actions { margin: 1rem 0; }
@@ -105,7 +104,6 @@
 .dice-fail { text-decoration: underline; }
 .room .entry-form textarea { display: block; width: 100%; }
 .dice-help summary { cursor: pointer; }
-.room.is-compact .dice-help { display: none; }
 .room button.drawonly-button { border: 2px solid #3e463b; }
 .room-top:has(> .watch-logs) {
   display: flex; flex-direction: column; height: 99vh; height: 99dvh;

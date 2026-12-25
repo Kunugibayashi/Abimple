@@ -3,7 +3,7 @@
   color: var(--bar-text);
   padding: .5rem;
 }
-.page h1 a, .page h2 a { color: inherit; }
+.page h2 a { color: inherit; }
 .page form {
   padding: 2rem;
   border-radius: 1rem;
