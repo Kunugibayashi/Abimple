@@ -1,6 +1,6 @@
 Options -Indexes
 DirectoryIndex index.php
 AddCharset UTF-8 .css .js
-<FilesMatch "(?i)^(\.|config\.php$|bootstrap\.php$)|\.(tpl\.php|db(-.*)?|lock|log|sql|tmp|ini|bak)$">
+<FilesMatch "(?i)^(\.|config\.php$|init\.php$)|\.(tpl\.php|db(-.*)?|lock|log|sql|tmp|ini|bak)$">
   Require all denied
 </FilesMatch>

@@ -76,10 +76,6 @@ final class RoomsRepository
       if (!RoomDirectory::isValid($directory)) {
         continue;
       }
-      $path = 'chat_rooms/rooms/' . $directory;
-      if (!is_file(APP_ROOT . '/' . $path . '/src/room_top.php') || is_link(APP_ROOT . '/' . $path)) {
-        continue;
-      }
       try {
         $room = RoomLock::shared($id, function () use ($id, $directory) {
           $current = $this->find($id);
@@ -91,7 +87,7 @@ final class RoomsRepository
           return $lifecycle->run([], fn() => $this->getSummary($id, $directory), true);
         });
         if ($room !== null) {
-          $room['url'] = siteUrl($path . '/src/room_top.php?room_id=' . $id);
+          $room['url'] = RoomContext::endpoint($id, 'room_top');
           $rooms[] = $room;
         }
       } catch (RuntimeException $error) {

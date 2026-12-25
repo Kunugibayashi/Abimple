@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require dirname(__DIR__, 2) . '/bootstrap.php';
+require_once dirname(__DIR__, 2) . '/init.php';
 $user = $auth->requireUser();
 if (!in_array($_SERVER['REQUEST_METHOD'], ['GET', 'POST'], true)) {
   header('Allow: GET, POST');

@@ -47,9 +47,9 @@ final class RoomManager
       $moved = false;
       try {
         RoomFactory::copy(RoomFactory::ROOT . 'default', $temporary);
-        if (!is_file($temporary . '/src/room_top.php') || !is_file($temporary . '/db/.htaccess')
-            || file_put_contents($temporary . '/db/room.lock', $key, LOCK_EX) !== 32) {
-          throw new DomainException('ひな形の入口とDB保存先を確認してください。');
+        RoomFactory::checkLayout($temporary);
+        if (file_put_contents($temporary . '/db/room.lock', $key, LOCK_EX) !== 32) {
+          throw new DomainException('DB保存先を確認してください。');
         }
         $storage->create($temporary, 'チャットルームタイトル');
         $initialized = true;

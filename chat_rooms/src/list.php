@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require dirname(__DIR__, 2) . '/bootstrap.php';
+require_once dirname(__DIR__) . '/init.php';
 $auth->requireAdmin();
 if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
   header('Allow: GET');

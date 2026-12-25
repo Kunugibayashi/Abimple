@@ -16,7 +16,7 @@ final class RoomAccess
   {
     $saved = $_SESSION['room_entries'][$characterId] ?? null;
     if (!$entry || !$saved || $saved['room_id'] !== $context->id || $saved['room_key'] !== $context->key
-        || $saved['room_directory'] !== $context->directory || $saved['id'] !== $visitId
+        || $saved['id'] !== $visitId
         || $visitId !== (int) $entry['id'] || $user['id'] !== (int) $entry['user_id']
         || $characterId !== (int) $entry['character_id'] || $saved['entry_key'] !== $entry['entry_key']
         || !hash_equals($saved['visit_key'], $entry['visit_key'])) {
@@ -28,7 +28,30 @@ final class RoomAccess
   public static function canView(RoomContext $context, array $settings, array $secret): bool
   {
     return (int) $settings['room_id'] === $context->id && in_array($settings['secret_type'], [0, 1, 2], true)
-      && RoomRules::canView($settings, $secret, $context);
+      && ($settings['secret_type'] === 0 || ($secret['keyword_hash'] !== ''
+        && ($_SESSION['room_keywords'][$context->key] ?? null) === (int) $secret['revision']))
+      && $context->implementation('RoomRules')->canView($settings, $secret, $context);
+  }
+
+  public static function canSetKeyword(RoomContext $context, int $type, ?array $user): bool
+  {
+    return ($type === 1 || ($type === 2 && Administrator::isAdmin($user)))
+      && $context->implementation('RoomRules')->canSetKeyword($type, $user);
+  }
+
+  public static function canEnter(RoomContext $context, array $character, array $settings): bool
+  {
+    return $context->implementation('RoomRules')->canEnter($character, $settings);
+  }
+
+  public static function canSpeak(RoomContext $context, array $character, array $settings): bool
+  {
+    return $context->implementation('RoomRules')->canSpeak($character, $settings);
+  }
+
+  public static function canUseExtension(RoomContext $context, string $id, array $character, array $settings): bool
+  {
+    return $context->implementation('RoomRules')->canUseExtension($id, $character, $settings);
   }
 
   private static function checkExtension(RoomContext $room, PDO $connection, array $tables, array $settings,
@@ -43,7 +66,7 @@ final class RoomAccess
       throw new DomainException('閲覧には入室キーワードの確認が必要です。');
     }
     foreach ($items as $item) {
-      if (!RoomRules::canUseExtension($item['id'], $owner, $settings)) {
+      if (!self::canUseExtension($room, $item['id'], $owner, $settings)) {
         throw new DomainException('この拡張機能は利用できません。');
       }
     }
@@ -51,33 +74,21 @@ final class RoomAccess
     return [$entry, $owner];
   }
 
-  // 本体のbootstrap.phpを読み込んだ外部の入口でも、キャラクター別の入室記録から解決する。
+  // 本体のinit.phpを読み込んだ外部の入口でも、キャラクター別の入室記録から解決する。
   public static function forVisit(DatabaseInterface $database, Auth $auth, int $characterId, int $visitId,
     string $extensionId, callable $operation, bool $update = false, ?RoomContext $target = null): mixed
   {
     $user = $auth->currentUser();
     $saved = $_SESSION['room_entries'][$characterId] ?? null;
-    if (!$user || !$saved || $saved['id'] !== $visitId || !RoomDirectory::isValid($saved['room_directory'])) {
+    if (!$user || !$saved || $saved['id'] !== $visitId) {
       throw new DomainException('現在の入室情報を確認できません。');
     }
-    $directory = $saved['room_directory'];
-    $room = $target ?? RoomContext::open($database, RoomFactory::ROOT . $directory);
-    if ($room->directory !== $directory || $room->id !== $saved['room_id'] || $room->key !== $saved['room_key']) {
+    $room = $target ?? RoomContext::open($database, (string) $saved['room_id']);
+    if ((isset($_GET['room_id']) && $_GET['room_id'] !== (string) $room->id)
+        || $room->id !== $saved['room_id'] || $room->key !== $saved['room_key']) {
       throw new DomainException('対象ルームを確認できません。');
     }
     self::character($room, $user, $characterId);
-    if (!$target) {
-      $base = RoomFactory::ROOT . $directory . '/';
-      foreach (['lib/RoomRules', 'lib/RoomEntry', 'repository/RoomRepository',
-        'repository/ChatLogRepository', 'repository/OnlineRepository'] as $source) {
-        $file = $base . $source . '.php';
-        $class = basename($source);
-        if (class_exists($class, false) && realpath((new ReflectionClass($class))->getFileName()) !== realpath($file)) {
-          throw new DomainException('異なるルームの処理を同時に読み込めません。');
-        }
-        require_once $file;
-      }
-    }
     if ($update && !Csrf::matches(RoomExtensions::token($room, $extensionId, $visitId))) {
       throw new DomainException('画面を開き直してから操作してください。');
     }
@@ -117,7 +128,7 @@ final class RoomAccess
       $room, $items, $names, $check, $operation, $id, $update
     ) {
       [$entry, $owner] = $check($pdo, $tables, $settings);
-      if ($update && !RoomRules::canSpeak($owner, $settings)) {
+      if ($update && !self::canSpeak($room, $owner, $settings)) {
         throw new DomainException('このルームでは発言できません。');
       }
       $context = $room->forExtension($pdo, $tables, $entry, $owner, $settings, $items, $names, $id, $update);

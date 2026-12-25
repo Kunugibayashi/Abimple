@@ -124,11 +124,11 @@ final class RoomExtensions
     $visit = $context->visitId();
     $csrfToken = Csrf::token(self::token($context, $item['id'], $visit));
     $extension = ['id' => $item['id'], 'name' => $item['name']];
-    $query = '&character_id=' . $character['id'] . '&visit_id=' . $visit . '&extension_id=' . $item['id'];
+    $entry = ['character_id' => $character['id'], 'id' => $visit];
+    $query = $context->visitQuery($entry, $item['id']);
     $extension['page_url'] = $context->url('extension') . $query;
-    $extension['action_url'] = siteUrl('chat_rooms/rooms/' . $context->directory . '/api/extension.php?room_id='
-      . $context->id . $query);
-    $extension['chat_url'] = $context->url('room_chat') . '&character_id=' . $character['id'] . '&visit_id=' . $visit;
+    $extension['action_url'] = $context->url('extension', 'api') . $query;
+    $extension['chat_url'] = $context->visitUrl('room_chat', $entry);
     ob_start();
     try {
       if ($part === 'panel') {

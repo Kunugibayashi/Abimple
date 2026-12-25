@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 
-require dirname(__DIR__, 2) . '/bootstrap.php';
+require_once dirname(__DIR__) . '/init.php';
 $auth->requireAdmin();
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $history = new HistoryRepository($database);

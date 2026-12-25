@@ -31,19 +31,20 @@ final class RoomContext
     return $room['state'] === 'active' && self::ownsDirectory($room);
   }
 
-  public static function open(DatabaseInterface $database, string $path): self
+  public static function open(DatabaseInterface $database, string $roomId): self
   {
-    $directory = basename($path);
-    $rooms = new RoomsRepository($database);
-    $room = $rooms->findDirectory($directory);
-    if ($room && realpath(RoomFactory::ROOT . $directory) === realpath($path)) {
-      $id = (int) $room['id'];
-      $guard = RoomLock::acquire($id, false);
-      clearstatcache();
-      $current = $rooms->find($id);
-      if ($current && $current['room_directory'] === $directory && self::matches($current)
-          && (!isset($_GET['room_id']) || $_GET['room_id'] === (string) $id)) {
-        return new self($id, $directory, $current['room_key'], new RoomStorage($database, $id), $database, $guard);
+    $id = filter_var($roomId, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    if ($id && (string) $id === $roomId) {
+      $rooms = new RoomsRepository($database);
+      if ($rooms->find($id)) {
+        // 改名・削除と競合した場合はロック取得後の登録内容で判定する。
+        $guard = RoomLock::acquire($id, false);
+        clearstatcache();
+        $room = $rooms->find($id);
+        if ($room && self::matches($room)) {
+          return new self($id, $room['room_directory'], $room['room_key'],
+            new RoomStorage($database, $id), $database, $guard);
+        }
       }
     }
     http_response_code(404);
@@ -54,18 +55,46 @@ final class RoomContext
   public function remember(array $entry): void
   {
     $_SESSION['room_entries'][$entry['character_id']] = [
-      'room_id' => $this->id, 'room_key' => $this->key, 'room_directory' => $this->directory,
+      'room_id' => $this->id, 'room_key' => $this->key,
       'entry_key' => $entry['entry_key'], 'visit_key' => $entry['visit_key'], 'id' => (int) $entry['id'],
     ];
   }
 
-  public function visitUrl(string $page, array $entry): string
+  public function visitQuery(array $entry, ?string $extensionId = null): string
   {
-    return $this->url($page) . '&character_id=' . (int) $entry['character_id'] . '&visit_id=' . (int) $entry['id'];
+    return '&character_id=' . (int) $entry['character_id'] . '&visit_id=' . (int) $entry['id']
+      . ($extensionId === null ? '' : '&extension_id=' . rawurlencode($extensionId));
   }
 
-  public function url(string $page): string
+  public function visitUrl(string $page, array $entry): string
   {
-    return siteUrl('chat_rooms/rooms/' . $this->directory . '/src/' . $page . '.php?room_id=' . $this->id);
+    return $this->url($page) . $this->visitQuery($entry);
+  }
+
+  public static function endpoint(int $id, string $page, string $area = 'src'): string
+  {
+    return siteUrl('chat_rooms/' . $area . '/' . $page . '.php?room_id=' . $id);
+  }
+
+  public function url(string $page, string $area = 'src'): string
+  {
+    return self::endpoint($this->id, $page, $area);
+  }
+
+  public function asset(string $path): string
+  {
+    return siteUrl('chat_rooms/rooms/' . $this->directory . '/' . $path);
+  }
+
+  public function part(string $name): string
+  {
+    return APP_ROOT . '/' . Room::template($this->directory, 'parts/' . $name) . '.tpl.php';
+  }
+
+  private array $implementations = [];
+
+  public function implementation(string $name): object
+  {
+    return $this->implementations[$name] ??= Room::implementation($this->directory, $name);
   }
 }

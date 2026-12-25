@@ -13,6 +13,34 @@ final class RoomFactory
     return APP_ROOT . '/chat_rooms/tmp/room_' . $key;
   }
 
+  public static function checkLayout(string $directory): void
+  {
+    foreach (['lib', 'templates', 'css', 'images', 'extensions', 'db', 'db/extensions'] as $name) {
+      if (!is_dir($directory . '/' . $name)) {
+        throw new DomainException('ルームのひな形の構成を確認してください。');
+      }
+    }
+    foreach (['src', 'api', 'download', 'repository', 'js', 'init.php'] as $name) {
+      if (file_exists($directory . '/' . $name)) {
+        throw new DomainException('ひな形にチャット共通のファイルを置くことはできません。');
+      }
+    }
+    foreach (['init.php', 'src/room_top.php', 'api/chat.php', 'download/download_current_log.php'] as $file) {
+      if (!is_readable(dirname(__DIR__) . '/' . $file)) {
+        throw new DomainException('チャットの共通ファイルを確認してください。');
+      }
+    }
+    if (!is_file($directory . '/db/extensions/.htaccess')) {
+      throw new DomainException('拡張機能のDB保存先を確認してください。');
+    }
+    foreach (['lib', 'templates', 'extensions', 'db'] as $name) {
+      $file = $directory . '/' . $name . '/.htaccess';
+      if (!is_file($file) || !preg_match('/^\s*Require\s+all\s+denied\s*$/mi', (string) file_get_contents($file))) {
+        throw new DomainException('ひな形の保護設定を確認してください。');
+      }
+    }
+  }
+
   public static function copy(string $source, string $destination): void
   {
     if (!is_dir($source) || is_link($source) || !mkdir($destination, 0755)) {

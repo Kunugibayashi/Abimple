@@ -56,33 +56,29 @@ final class ChatLogExport
       || preg_match('~@import|url\s*\(|image-set|image\s*\(|image\s*:|--[\w-]*image|(?:https?:|data:|//)|\.(png|gif|jpe?g|webp|svg|avif|bmp)\b~i', $value);
   }
 
-  public static function html(string $directory, array $settings, string $title, iterable $logs, array $participants = []): Generator
+  private static function fragment(string $template, array $data): string
   {
-    yield '<!doctype html><html lang="ja"><head><meta charset="utf-8">'
-      . '<meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\';base-uri \'none\'">'
-      . '<meta name="viewport" content="width=device-width,initial-scale=1"><title>' . h($title)
-      . '</title><style>' . self::styles($directory, $settings) . '</style></head>'
-      . '<body class="room"><main class="room-top">';
-    $guide = $settings['guide'];
     ob_start();
     try {
-      Template::render('chat_rooms/templates/parts/log_header', compact('title', 'guide', 'participants'));
-      $header = ob_get_contents();
+      Template::render($template, $data);
+      return ob_get_contents();
     } finally {
       ob_end_clean();
     }
-    yield $header . '<section class="chat-log"><div id="id-log-records">';
+  }
+
+  public static function html(string $directory, array $settings, string $title, iterable $logs, array $participants = []): Generator
+  {
+    $styles = self::styles($directory, $settings);
+    $guide = $settings['guide'];
+    yield self::fragment(Room::template($directory, 'export/log_start'), compact('title', 'styles'));
+    yield self::fragment(Room::template($directory, 'parts/log_header'), compact('directory', 'title', 'guide', 'participants'));
+    yield '<section class="chat-log"><div id="id-log-records">';
+    $message = Room::template($directory, 'parts/message');
     foreach ($logs as $log) {
-      ob_start();
-      try {
-        Template::render('chat_rooms/rooms/' . $directory . '/templates/parts/message', compact('log'));
-        $record = ob_get_contents();
-      } finally {
-        ob_end_clean();
-      }
-      yield $record;
+      yield self::fragment($message, compact('log'));
     }
-    yield '</div></section></main></body></html>';
+    yield self::fragment(Room::template($directory, 'export/log_end'), []);
   }
 
   public static function download(RoomContext $context, array $settings, iterable $logs, string $prefix,

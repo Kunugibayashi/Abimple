@@ -21,9 +21,8 @@
               <div class="room-actions">
                 <?php if ($room['state'] === 'active'): ?>
                   <a href="edit.php?id=<?= h($room['id']) ?>">編集</a>
-                  <?php $base = siteUrl('chat_rooms/rooms/' . $room['room_directory'] . '/src/'); ?>
-                  <a href="<?= h($base) ?>room_top.php?room_id=<?= h($room['id']) ?>">トップへ</a>
-                  <a href="<?= h($base) ?>admin.php?room_id=<?= h($room['id']) ?>">管理画面へ</a>
+                  <a href="<?= h(RoomContext::endpoint((int) $room['id'], 'room_top')) ?>">トップへ</a>
+                  <a href="<?= h(RoomContext::endpoint((int) $room['id'], 'admin')) ?>">管理画面へ</a>
                 <?php else: ?>
                   <strong><?= $room['state'] === 'creating' ? '作成未完了' : '削除未完了' ?></strong>
                 <?php endif; ?>
