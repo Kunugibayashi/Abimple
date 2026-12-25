@@ -40,7 +40,7 @@ function markPresenceUnavailable(operation) {
 }
 
 // 先行する送信・更新を反映してから、次の差分を問い合わせる。
-function communicate(url, data, operation = 'logs') {
+function communicate(url, data, operation = 'logs', {refreshOnError = false} = {}) {
   const target = ['logs', 'presence'].includes(operation) ? logError : resultArea;
   pending = pending.then(async () => {
     if (stopped) return;
@@ -58,6 +58,8 @@ function communicate(url, data, operation = 'logs') {
       if (!response.ok || result.code !== 0) {
         markPresenceUnavailable(operation);
         showChatError(target, result.errorMessage);
+        // 山札の操作は再送せず、エラーを残したままログだけを更新する。
+        if (refreshOnError && !stopped) reloadLogs();
         return;
       }
       if (['speak', 'game', 'color'].includes(operation)) scheduleLogs();
@@ -68,6 +70,7 @@ function communicate(url, data, operation = 'logs') {
         document.getElementById('id-onlinecount').textContent = result.online;
       } else if (operation === 'recipients') {
         updateRecipients(result.recipients);
+        target.textContent = '';
       }
       if (operation === 'color') {
         target.textContent = '文字色を変更しました。';
@@ -138,10 +141,13 @@ if (chatForm) {
     refreshLogs();
   });
 }
-document.getElementById('id-refresh-logs')?.addEventListener('click', () => {
+
+function reloadLogs() {
   refreshLogs();
   scheduleLogs();
-});
+}
+
+document.getElementById('id-refresh-logs')?.addEventListener('click', reloadLogs);
 window.addEventListener('pageshow', event => {
   if (event.persisted) refreshLogs();
 });

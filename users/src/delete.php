@@ -21,18 +21,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $repository = new UserRepository($database);
 $account = $repository->getProfile($id);
-if (!$account || !AccountDeletion::canDelete($user, $account)) {
-  http_response_code($account ? 403 : 404);
-  Template::render('templates/pages/error', [
-    'message' => $account ? '管理ユーザーは削除できません。' : 'ユーザーが存在しません。',
-  ]);
-  exit;
-}
 $page = max(1, filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT) ?: 1);
 $back = $isAdmin ? 'list.php?page=' . $page : 'my_list.php';
 $success = '';
 $errors = [];
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if (!$account || !AccountDeletion::canDelete($user, $account)) {
+  http_response_code($account ? 403 : 404);
+  $errors[] = $account ? '管理ユーザーは削除できません。' : 'ユーザーが存在しません。';
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
   try {
     AccountDeletion::execute($repository, $user, $id);
     if (!$isAdmin) {

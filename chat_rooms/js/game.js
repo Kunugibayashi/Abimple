@@ -8,6 +8,7 @@ document.querySelector('.game-actions').addEventListener('submit', async event =
   const data = new FormData(form);
   button.disabled = true;
   resultArea.textContent = '';
-  await communicate(form.action, data, 'game');
+  const refreshOnError = form.matches('.deck-form, .reset-deck-form');
+  await communicate(form.action, data, 'game', {refreshOnError});
   button.disabled = stopped;
 });

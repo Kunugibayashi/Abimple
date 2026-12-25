@@ -32,4 +32,7 @@
     <button type="button" disabled>登録</button>
     <button type="button" class="delete-account" disabled>削除</button>
   </div>
+  <nav class="actions">
+    <a class="button" href="<?= h(siteUrl('index.php')) ?>" target="_top">サイトトップへ</a>
+  </nav>
 </article>
