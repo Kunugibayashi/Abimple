@@ -3,9 +3,22 @@
 const menu = document.getElementById('id-site-menu');
 const menuButton = document.querySelector('.menu-button');
 
-function setMenuOpen(isOpen) {
+function setMenuOpen(isOpen, animate = false) {
+  const panel = jQuery(menu).stop(true, true);
   menuButton.setAttribute('aria-expanded', String(isOpen));
-  menu.classList.toggle('is-open', isOpen);
+  if (animate) {
+    // 開閉中だけjQueryで表示を制御し、完了後は画面幅に応じたCSSに戻す。
+    if (isOpen) {
+      menu.classList.add('is-open');
+      panel.hide();
+    }
+    panel.toggle('slow', () => {
+      menu.classList.toggle('is-open', isOpen);
+      menu.style.removeProperty('display');
+    });
+  } else {
+    menu.classList.toggle('is-open', isOpen);
+  }
   if (isOpen) menu.querySelector('button')?.focus();
 }
 
@@ -13,13 +26,16 @@ const mobile = window.matchMedia('(max-width: 46rem)');
 const groups = [...menu.querySelectorAll('.menu-group')];
 let dropdown;
 
-function expandGroup(group, open) {
+function expandGroup(group, open, animate = false) {
   group.querySelector('button').setAttribute('aria-expanded', String(open));
-  group.querySelector('.menu-items').hidden = !open;
+  const items = jQuery(group.querySelector('.menu-items')).stop(true, true);
+  if (animate) items.toggle('slow');
+  else items.toggle(open);
 }
 
 function resetGroups() {
   dropdown = getComputedStyle(menu).getPropertyValue('--dropdown').trim() === '1';
+  jQuery(menu).stop(true, true);
   menu.classList.remove('is-open');
   menuButton.setAttribute('aria-expanded', String(!mobile.matches));
   for (const group of groups) expandGroup(group, !dropdown);
@@ -34,9 +50,9 @@ for (const group of groups) {
   button.addEventListener('click', () => {
     const open = button.getAttribute('aria-expanded') !== 'true';
     if (dropdown) {
-      for (const other of groups) expandGroup(other, false);
+      for (const other of groups) if (other !== group) expandGroup(other, false);
     }
-    expandGroup(group, open);
+    expandGroup(group, open, true);
   });
 }
 
@@ -44,7 +60,7 @@ document.body.classList.add('menu-ready');
 resetGroups();
 mobile.addEventListener('change', resetGroups);
 menuButton.addEventListener('click', () => {
-  if (mobile.matches) setMenuOpen(!menu.classList.contains('is-open'));
+  if (mobile.matches) setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true', true);
 });
 function closeMenu() {
   if (dropdown) {
