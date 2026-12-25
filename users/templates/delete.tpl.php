@@ -1,3 +1,11 @@
+<?php
+/** @var array $account */
+/** @var string $tokenName */
+/** @var string $back */
+/** @var bool $isAdmin */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel">
   <h1>ユーザー削除確認</h1>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>

@@ -1,3 +1,12 @@
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var array|null $top */
+/** @var array $values */
+/** @var string $tokenName */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <!doctype html>
 <html lang="ja">
 <?php require __DIR__ . '/parts/header.tpl.php'; ?>

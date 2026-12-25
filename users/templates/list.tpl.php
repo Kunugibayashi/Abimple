@@ -1,3 +1,12 @@
+<?php
+/** @var array $user */
+/** @var array[] $accounts */
+/** @var string $id */
+/** @var string $name */
+/** @var int $total */
+/** @var int $page */
+/** @var int $pageCount */
+?>
 <section class="panel">
   <h1>ユーザー一覧</h1>
   <p>管理ユーザー以外のアカウントを削除できます。</p>

@@ -1,3 +1,6 @@
+<?php
+/** @var array|null $user */
+?>
 <nav aria-label="メインメニュー" class="menu" id="id-site-menu">
   <div class="menu-group">
     <h2>World</h2>

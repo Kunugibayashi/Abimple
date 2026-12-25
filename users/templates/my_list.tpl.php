@@ -1,3 +1,6 @@
+<?php
+/** @var array|null $account */
+?>
 <section class="panel">
   <h1>ユーザー管理</h1>
   <?php if ($account): ?>

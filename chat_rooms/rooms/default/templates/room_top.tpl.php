@@ -1,3 +1,11 @@
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var int|null $online */
+/** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
+/** @var array[] $logs */
+/** @var bool $isAdmin */
+?>
 <!doctype html>
 <html lang="ja">
 <?php require __DIR__ . '/parts/header.tpl.php'; ?>

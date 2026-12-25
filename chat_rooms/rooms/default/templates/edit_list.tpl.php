@@ -1,3 +1,11 @@
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var array $entry */
+/** @var int $characterId */
+/** @var int $visitId */
+/** @var array[] $logs */
+?>
 <!doctype html>
 <html lang="ja">
 <?php require __DIR__ . '/parts/header.tpl.php'; ?>

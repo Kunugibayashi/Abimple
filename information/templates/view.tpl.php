@@ -1,3 +1,7 @@
+<?php
+/** @var array $post */
+/** @var bool $isAdmin */
+?>
 <article class="panel information">
   <h1><?= h($post['title']) ?></h1>
   <p class="note">作成日　<?php Template::render('information/templates/parts/date', compact('post')); ?></p>

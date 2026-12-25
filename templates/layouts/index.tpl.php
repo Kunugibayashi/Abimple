@@ -1,3 +1,7 @@
+<?php
+/** @var array|null $user */
+/** @var bool $isAdminPage */
+?>
 <!doctype html>
 <html lang="ja">
 <?php Template::render('templates/parts/head', ['title' => $isAdminPage ? SITE_TITLE . '管理画面' : SITE_TITLE]); ?>

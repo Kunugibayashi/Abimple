@@ -1,3 +1,17 @@
+<?php
+/** @var string $title */
+/** @var bool $admin */
+/** @var bool $personal */
+/** @var array|null $user */
+/** @var array[] $characters */
+/** @var array<string, array{string, int, bool}> $fields */
+/** @var array<string, string> $criteria */
+/** @var array<string, array> $searchFields */
+/** @var array<int, string> $ownerNames */
+/** @var int $page */
+/** @var int $pageCount */
+/** @var int $total */
+?>
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php if ($admin): ?>

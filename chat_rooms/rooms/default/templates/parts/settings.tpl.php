@@ -1,3 +1,13 @@
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var array<int, array{id: int, full_name: string, last_seen_at: string}> $members */
+/** @var array<int, array{entry_key: string, secret_type: int, ended_at: string}> $failures */
+/** @var string $tokenName */
+/** @var string $deckSnapshot */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel">
   <h1>ルーム管理　<?= h($context->directory) ?></h1>
   <p>作成日　<?php Template::render('templates/parts/date', ['date' => $settings['created_at']]); ?>

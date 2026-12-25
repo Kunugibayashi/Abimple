@@ -1,3 +1,7 @@
+<?php
+/** @var array<string, string> $criteria */
+/** @var array<string, array> $searchFields */
+?>
 <details class="roster-search"<?= array_filter($criteria, 'strlen') ? ' open' : '' ?>>
   <summary>検索条件</summary>
   <form method="post" action="list.php">

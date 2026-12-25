@@ -1,4 +1,7 @@
-<?php if ($top): ?>
+<?php
+/** @var RoomContext $context */
+/** @var array|null $top */
+if ($top): ?>
   <?php [, $participants, $logs, $online] = $top; ?>
   <div class="watch-logs">
     <p>ログ表示　100行　ログ更新　60秒</p>

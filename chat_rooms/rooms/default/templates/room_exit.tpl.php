@@ -1,3 +1,9 @@
+<?php
+/** @var RoomContext $context */
+/** @var int $exitType */
+/** @var string $notice */
+/** @var array|null $top */
+?>
 <!doctype html>
 <html lang="ja">
 <?php if ($top): ?>

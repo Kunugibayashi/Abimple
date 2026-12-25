@@ -1,3 +1,6 @@
+<?php
+/** @var array $letter */
+?>
 <article class="letter-message" id="id-letter-<?= h($letter['id']) ?>">
   <h2><?= h($letter['title']) ?></h2>
   <dl>

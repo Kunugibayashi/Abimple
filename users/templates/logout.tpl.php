@@ -1,3 +1,6 @@
+<?php
+/** @var array|null $user */
+?>
 <section class="panel">
   <h1>ログアウト</h1>
   <?php if ($user): ?>

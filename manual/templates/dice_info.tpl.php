@@ -1,3 +1,6 @@
+<?php
+/** @var string[] $variables */
+?>
 <article class="panel">
   <h1>ダイス記載</h1>
   <p><code>2d6</code> は6面ダイスを2個振り、出た目を合計する書き方です。</p>

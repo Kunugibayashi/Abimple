@@ -1,3 +1,11 @@
+<?php
+/** @var string $title */
+/** @var string $action */
+/** @var array $values */
+/** @var string $tokenName */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>

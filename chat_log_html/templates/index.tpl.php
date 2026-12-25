@@ -1,3 +1,7 @@
+<?php
+/** @var array[] $records */
+/** @var array<int, string> $names */
+?>
 <!doctype html>
 <html lang="ja">
 <head><meta charset="utf-8"><title><?= h(SITE_TITLE) ?>　ログ倉庫</title>

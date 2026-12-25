@@ -1,3 +1,7 @@
+<?php
+/** @var array $character */
+/** @var array<string, array{string, int, bool}> $fields */
+?>
 <dl class="profile">
   <dt><?= h(CHARACTER_ID_LABEL) ?></dt>
   <dd><?= h($character['id']) ?></dd>

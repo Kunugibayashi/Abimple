@@ -1,4 +1,7 @@
-<?php if (!$letters): ?>
+<?php
+/** @var array[] $letters */
+/** @var bool $isPublic */
+if (!$letters): ?>
   <p>データがありません。</p>
 <?php else: ?>
   <ul class="letter-list">

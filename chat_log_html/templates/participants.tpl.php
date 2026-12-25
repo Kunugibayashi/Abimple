@@ -1,4 +1,5 @@
 <?php
+/** @var string $stored */
 // 旧版の倉庫には名前を連結した文字列だけがある。
 $members = json_decode($stored, true)['members'] ?? null;
 $valid = is_array($members) && array_is_list($members);

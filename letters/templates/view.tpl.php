@@ -1,3 +1,13 @@
+<?php
+/** @var string $heading */
+/** @var array $letter */
+/** @var string $box */
+/** @var bool $isInbox */
+/** @var bool $isDelete */
+/** @var bool $canReply */
+/** @var string $tokenName */
+/** @var string $success */
+?>
 <section class="panel letters">
   <h1><?= h($heading) ?><?= $isDelete ? 'から削除' : '' ?></h1>
   <?php if ($success !== ''): ?>

@@ -1,3 +1,9 @@
+<?php
+/** @var array $record */
+/** @var string $tokenName */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel">
   <h1>入退室履歴の削除確認</h1>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>

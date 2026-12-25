@@ -1,4 +1,7 @@
-<?php if (!$letters): ?>
+<?php
+/** @var array[] $letters */
+/** @var string $box */
+if (!$letters): ?>
   <p>データがありません。</p>
 <?php else: ?>
   <?php $showStatus = $box === 'outbox'; ?>

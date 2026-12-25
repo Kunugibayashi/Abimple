@@ -1,4 +1,7 @@
 <?php
+/** @var string $key */
+/** @var string $label */
+/** @var string $value */
 [$type, $choices] = CHARACTER_CHOICES[$key];
 $options = ['' => $type === 'radio' ? '指定なし' : '--------'];
 foreach ($choices as $caption => $stored) {

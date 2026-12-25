@@ -1,3 +1,6 @@
+<?php
+/** @var string $heading */
+?>
 <!doctype html>
 <html lang="ja">
 <head>

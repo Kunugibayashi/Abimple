@@ -1,3 +1,11 @@
+<?php
+/** @var array $entry */
+/** @var array<string, array{string, int, bool}> $columns */
+/** @var array<int, string> $ownerNames */
+/** @var bool $canEdit */
+/** @var bool $showOwner */
+/** @var bool $showLetter */
+?>
 <tr>
   <?php if ($canEdit): ?>
     <td data-label="操作">

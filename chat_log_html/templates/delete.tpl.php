@@ -1,3 +1,8 @@
+<?php
+/** @var string $message */
+/** @var array|null $record */
+/** @var string $action */
+?>
 <section class="panel">
   <h1>ログ削除</h1>
   <?php if ($message !== ''): ?>

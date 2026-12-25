@@ -1,3 +1,6 @@
+<?php
+/** @var array|null $user */
+?>
 <section class="panel information-latest" aria-labelledby="id-information-heading">
   <h2 id="id-information-heading"><a href="<?= h(siteUrl('information/src/list.php')) ?>" title="お知らせ一覧">お知らせ</a></h2>
   <div id="id-information-contents" data-url="<?= h(siteUrl('information/src/news.php')) ?>" aria-live="polite"></div>

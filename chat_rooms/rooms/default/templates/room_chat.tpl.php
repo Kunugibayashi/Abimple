@@ -1,3 +1,16 @@
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var array $entry */
+/** @var int $characterId */
+/** @var int $visitId */
+/** @var array[] $extensions */
+/** @var bool $canView */
+/** @var int|null $online */
+/** @var array<int, array{character_id: int, full_name: string}> $recipients */
+/** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
+/** @var array[] $logs */
+?>
 <!doctype html>
 <html lang="ja">
 <?php require __DIR__ . '/parts/header.tpl.php'; ?>

@@ -1,4 +1,6 @@
 <?php
+/** @var array $settings */
+/** @var array[]|null $extensions */
 $styles = ['base'];
 foreach (['top', 'log'] as $type) {
   $theme = $settings[$type . '_theme'];

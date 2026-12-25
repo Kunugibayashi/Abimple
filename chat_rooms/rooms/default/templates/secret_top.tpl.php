@@ -1,3 +1,11 @@
+<?php
+/** @var array $settings */
+/** @var int $participantCount */
+/** @var bool $canSet */
+/** @var string $tokenName */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <!doctype html>
 <html lang="ja">
 <?php Template::render('templates/parts/head', ['title' => '入室キーワード確認']); ?>

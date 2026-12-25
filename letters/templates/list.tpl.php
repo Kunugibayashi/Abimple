@@ -1,3 +1,9 @@
+<?php
+/** @var string $heading */
+/** @var bool $isInbox */
+/** @var array[] $letters */
+/** @var string $box */
+?>
 <section class="panel letters">
   <h1><?= h($heading) ?></h1>
   <?php Template::render('letters/templates/parts/notice'); ?>

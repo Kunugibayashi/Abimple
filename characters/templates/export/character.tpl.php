@@ -1,3 +1,7 @@
+<?php
+/** @var array $character */
+/** @var array<string, array{string, int, bool}> $fields */
+?>
 <!doctype html>
 <html lang="ja">
 <head>

@@ -1,4 +1,6 @@
-<?php if (!$rooms): ?>
+<?php
+/** @var array[] $rooms */
+if (!$rooms): ?>
   <p>掲載中のルームはありません。</p>
 <?php else: ?>
   <ul class="room-list">

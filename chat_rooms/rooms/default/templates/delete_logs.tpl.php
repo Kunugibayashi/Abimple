@@ -1,3 +1,9 @@
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var bool $confirmed */
+/** @var string $tokenName */
+?>
 <section class="panel">
   <h1>ルーム内のログを全件削除</h1>
   <p>対象ルーム　<strong><?= h($settings['title']) ?></strong>（<?= h($context->directory) ?>）</p>

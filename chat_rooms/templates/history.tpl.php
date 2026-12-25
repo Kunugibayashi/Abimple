@@ -1,3 +1,7 @@
+<?php
+/** @var array[] $records */
+/** @var bool $isAdmin */
+?>
 <section class="panel">
   <h1>チャットルーム入退室履歴</h1>
   <p>最新100件を表示しています。</p>

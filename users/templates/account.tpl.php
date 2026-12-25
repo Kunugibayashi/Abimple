@@ -1,3 +1,13 @@
+<?php
+/** @var string $title */
+/** @var array|null $user */
+/** @var bool $register */
+/** @var bool $canRegister */
+/** @var string $action */
+/** @var string $name */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>

@@ -1,3 +1,6 @@
+<?php
+/** @var array[] $rooms */
+?>
 <section class="panel">
   <h1>ルーム管理</h1>
   <nav class="actions"><a class="button" href="signup.php">ルーム作成</a><a href="entry_exit_history_list.php">入退室履歴</a></nav>

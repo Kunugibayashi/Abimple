@@ -1,4 +1,13 @@
-<?php $query = '?room_id=' . $context->id . '&character_id=' . $characterId . '&visit_id=' . $visitId
+<?php
+/** @var RoomContext $context */
+/** @var array $entry */
+/** @var int $characterId */
+/** @var int $visitId */
+/** @var string|null $screenId */
+/** @var int|null $online */
+/** @var array<int, array{character_id: int, full_name: string}> $recipients */
+/** @var bool $canView */
+$query = '?room_id=' . $context->id . '&character_id=' . $characterId . '&visit_id=' . $visitId
   . (isset($screenId) ? '&extension_id=' . $screenId : ''); ?>
 <p id="id-log-error" role="alert"></p>
 <?php if (CHAT_ROOM_SHOW_ONLINE === 1): ?>

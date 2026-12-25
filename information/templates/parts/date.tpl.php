@@ -1,4 +1,5 @@
 <?php
+/** @var array $post */
 $created = new DateTimeImmutable($post['created_at'], new DateTimeZone('UTC'));
 $local = $created->setTimezone(new DateTimeZone(date_default_timezone_get()));
 ?>

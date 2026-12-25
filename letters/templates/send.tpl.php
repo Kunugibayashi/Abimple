@@ -1,3 +1,13 @@
+<?php
+/** @var array $recipient */
+/** @var array<int, string> $senders */
+/** @var int $senderId */
+/** @var string $title */
+/** @var string $message */
+/** @var string $tokenName */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel letters">
   <h1>私書送信</h1>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>

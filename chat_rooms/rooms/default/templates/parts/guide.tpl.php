@@ -1,3 +1,8 @@
+<?php
+/** @var array|null $settings */
+/** @var int|null $exitType */
+/** @var bool|null $canView */
+?>
 <span class="room-heading" tabindex="0">
   <?= [0 => '', 1 => '【秘匿】', 2 => '【KEYWORD】'][$settings['secret_type'] ?? $exitType] ?><?= h($settings['title'] ?? '') ?>
   <?php if (($canView ?? true) && ($settings['guide'] ?? '') !== ''): ?>

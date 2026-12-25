@@ -1,4 +1,7 @@
-<?php if (!$characters): ?><p class="note">データがありません。</p><?php endif; ?>
+<?php
+/** @var array[] $characters */
+/** @var array<string, array{string, int, bool}> $fields */
+if (!$characters): ?><p class="note">データがありません。</p><?php endif; ?>
 <?php foreach ($characters as $entry): ?>
   <?php $url = siteUrl('characters/src/view.php?id=' . $entry['id']); ?>
   <div class="news-row">

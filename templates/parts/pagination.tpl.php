@@ -1,4 +1,8 @@
-<?php if (!empty($total)): ?>
+<?php
+/** @var int $page */
+/** @var int $pageCount */
+/** @var int|null $total */
+if (!empty($total)): ?>
   <p class="page-summary">合計 <?= h($total) ?> 件　<?= h($page) ?> / <?= h($pageCount) ?> ページを表示</p>
 <?php endif; ?>
 <?php if ($pageCount > 1): ?>

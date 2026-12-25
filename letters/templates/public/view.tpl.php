@@ -1,3 +1,7 @@
+<?php
+/** @var array[] $letters */
+/** @var bool $isAdmin */
+?>
 <section class="panel letters">
   <h1>公開私書詳細</h1>
   <?php if (!$letters): ?><p>データがありません。</p><?php endif; ?>

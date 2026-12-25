@@ -1,3 +1,7 @@
+<?php
+/** @var array|null $user */
+/** @var bool $isAdminPage */
+?>
 <footer>
   <nav class="footer-links" aria-label="フッターメニュー">
     <?php if ($isAdminPage): ?>

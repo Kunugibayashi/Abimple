@@ -1,3 +1,11 @@
+<?php
+/** @var array|null $user */
+/** @var bool $admin */
+/** @var array[] $records */
+/** @var int $page */
+/** @var int $pageCount */
+/** @var int $total */
+?>
 <section class="panel">
   <h1>ログ倉庫</h1>
   <?php if (!$records): ?>

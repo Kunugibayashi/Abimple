@@ -1,4 +1,9 @@
-<?php if ($settings['deck_enabled']): ?>
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var string $query */
+/** @var int $visitId */
+if ($settings['deck_enabled']): ?>
 <form class="game-form deck-form" method="post" action="../api/deck.php<?= h($query) ?>">
   <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'deck', $visitId))) ?>">
   <button type="submit"<?= $settings['deck_type'] === 1 ? ' class="drawonly-button"' : '' ?>><?= h($settings['deck_name']) ?></button>

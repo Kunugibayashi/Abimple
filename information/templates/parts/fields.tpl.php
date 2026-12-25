@@ -1,3 +1,6 @@
+<?php
+/** @var array $post */
+?>
 <label>タイトル <small>必須・最大100文字</small>
   <input type="text" name="title" maxlength="100" value="<?= h($post['title']) ?>">
 </label>

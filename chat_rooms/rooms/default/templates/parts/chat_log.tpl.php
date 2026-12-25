@@ -1,3 +1,6 @@
+<?php
+/** @var array[] $logs */
+?>
 <section class="chat-log">
   <h2>チャットログ</h2>
   <p id="id-empty-log"<?= $logs ? ' hidden' : '' ?>>発言はありません。</p>

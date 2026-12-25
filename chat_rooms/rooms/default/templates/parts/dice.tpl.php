@@ -1,3 +1,8 @@
+<?php
+/** @var RoomContext $context */
+/** @var string $query */
+/** @var int $visitId */
+?>
 <form class="game-form dice-form" method="post" action="../api/dice.php<?= h($query) ?>">
   <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'dice', $visitId))) ?>">
   <label>ダイス <input type="text" name="dice" placeholder="例　2d6&gt;=7 判定" maxlength="200" autocomplete="off"></label>

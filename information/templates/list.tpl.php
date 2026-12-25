@@ -1,3 +1,7 @@
+<?php
+/** @var array[] $posts */
+/** @var bool $isAdmin */
+?>
 <section class="panel information">
   <h1>お知らせ一覧</h1>
   <?php if ($isAdmin): ?>

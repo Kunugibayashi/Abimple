@@ -1,3 +1,15 @@
+<?php
+/** @var string $title */
+/** @var array|null $user */
+/** @var string $action */
+/** @var int $id */
+/** @var array $character */
+/** @var array<string, array{string, int, bool}> $fields */
+/** @var bool $imageEnabled */
+/** @var string $tokenName */
+/** @var string[] $errors */
+/** @var string $success */
+?>
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php if (Administrator::isAdmin($user)): ?>

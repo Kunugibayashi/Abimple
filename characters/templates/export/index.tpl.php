@@ -1,3 +1,7 @@
+<?php
+/** @var array<string, array{string, int, bool}> $columns */
+/** @var array<int, array> $rows */
+?>
 <!doctype html>
 <html lang="ja">
 <head>

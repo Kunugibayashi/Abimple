@@ -1,3 +1,7 @@
+<?php
+/** @var string $title */
+/** @var string[]|null $styles */
+?>
 <head>
   <meta charset="utf-8">
   <link rel="icon" type="image/x-icon" href="<?= h(assetUrl(siteUrl('favicon.ico'))) ?>">

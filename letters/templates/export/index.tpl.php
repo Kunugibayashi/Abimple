@@ -1,4 +1,9 @@
-<?php Template::render('letters/templates/export/header', compact('heading')); ?>
+<?php
+/** @var string $heading */
+/** @var array[] $rows */
+/** @var bool $isInbox */
+/** @var string $messageFile */
+Template::render('letters/templates/export/header', compact('heading')); ?>
 <?php if (!$rows): ?>
   <p>データがありません。</p>
 <?php else: ?>

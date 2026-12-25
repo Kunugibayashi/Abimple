@@ -1,4 +1,6 @@
-<?php if (!$posts): ?>
+<?php
+/** @var array[] $posts */
+if (!$posts): ?>
   <p>データがありません。</p>
 <?php else: ?>
   <ul class="information-news">

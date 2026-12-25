@@ -1,4 +1,5 @@
 <?php
+/** @var array $letter */
 $date = new DateTimeImmutable($letter['created_at'], new DateTimeZone('UTC'));
 $date = $date->setTimezone(new DateTimeZone(date_default_timezone_get()));
 ?>

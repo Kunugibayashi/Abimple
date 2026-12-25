@@ -1,4 +1,7 @@
-<?php if (!$participants): ?>なし<?php endif; ?>
+<?php
+/** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
+/** @var bool $link */
+if (!$participants): ?>なし<?php endif; ?>
 <?php foreach (array_values($participants) as $index => $person):
   $style = '';
   foreach (['color' => 'color', 'background_color' => 'background-color'] as $key => $property) {

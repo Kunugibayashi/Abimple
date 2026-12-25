@@ -1,4 +1,5 @@
 <?php
+/** @var string $date */
 $instant = new DateTimeImmutable($date, new DateTimeZone('UTC'));
 $local = $instant->setTimezone(new DateTimeZone(date_default_timezone_get()));
 ?>

@@ -1,4 +1,9 @@
-<?php for ($number = 1; $number <= 3; $number++): ?>
+<?php
+/** @var RoomContext $context */
+/** @var array $settings */
+/** @var string $query */
+/** @var int $visitId */
+for ($number = 1; $number <= 3; $number++): ?>
   <?php $key = 'omikuji_' . $number; ?>
   <?php if (!$settings[$key . '_enabled']) continue; ?>
 <form class="game-form omikuji-form" method="post" action="../api/omikuji.php<?= h($query) ?>">

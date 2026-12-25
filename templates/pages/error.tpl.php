@@ -1,3 +1,6 @@
+<?php
+/** @var string $message */
+?>
 <!doctype html>
 <html lang="ja">
 <head>

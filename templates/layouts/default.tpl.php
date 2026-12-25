@@ -1,3 +1,9 @@
+<?php
+/** @var string $title */
+/** @var string[] $styles */
+/** @var string $templatePath */
+/** @var array $pageData */
+?>
 <!doctype html>
 <html lang="ja">
 <?php Template::render('templates/parts/head', compact('title', 'styles')); ?>

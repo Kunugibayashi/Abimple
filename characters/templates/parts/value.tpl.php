@@ -1,4 +1,8 @@
-<?php if (($inList ?? false) && $key === 'url' && $value !== ''
+<?php
+/** @var string $key */
+/** @var string $value */
+/** @var bool|null $inList */
+if (($inList ?? false) && $key === 'url' && $value !== ''
     && !preg_match('/[\x00-\x1f\x7f]/', $value)
     && preg_match('~^(?:https?://|[^:/?#]*[/?#]|[^:/?#]+$)~iD', trim($value))): ?>
   <a href="<?= h($value) ?>" rel="noreferrer noopener" target="_blank">Link</a>

@@ -1,3 +1,6 @@
+<?php
+/** @var array $log */
+?>
 <article class="chat-record<?= $log['recipient_id'] ? ' whisper' : '' ?>"
          <?php if ($log['kind'] === 'message'): ?>
     style="color:<?= h($log['color']) ?>;background-color:var(--message-background, <?= h($log['background_color']) ?>)"
