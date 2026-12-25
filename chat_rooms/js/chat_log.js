@@ -33,11 +33,12 @@ function updateRecipients(people) {
     options.push(new Option('ささやき　' + person.full_name, String(person.character_id)));
   }
   // 選択中の相手が退室しても、全員向けの送信に切り替えない。
-  if (!options.some(option => option.value === current)) {
+  const hasRecipient = options.some(option => option.value === current);
+  if (!hasRecipient) {
     options.push(new Option('宛先を選び直してください', '-1'));
   }
   recipient.replaceChildren(...options);
-  recipient.value = options.some(option => option.value === current) ? current : '-1';
+  recipient.value = hasRecipient ? current : '-1';
   updateSpeakLabel();
 }
 
