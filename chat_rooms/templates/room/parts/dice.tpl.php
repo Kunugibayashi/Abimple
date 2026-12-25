@@ -13,9 +13,7 @@
   <summary>ダイスの書き方</summary>
   <p>個数と面数を d でつなぎます。1回の指定は 1d1 ～ 10d100 です。例　2d6+1</p>
   <p>四則演算と括弧を使用できます。比較は &gt;、&gt;=、=、&lt;=、&lt; のいずれか1つです。空白の後にコメントを書けます。例　2d6&gt;=7 行動判定</p>
-  <?php foreach (CHARACTER_DICE_FIELDS as $field): ?>
-    <?php if (preg_match('/^free_[1-9]$/D', $field) && isset(CHARACTER_FIELDS[$field])): ?>
-      <p>名簿の値を使う例　2d6+{<?= h(CHARACTER_FIELDS[$field][0]) ?>}</p>
-    <?php endif; ?>
+  <?php foreach (Character::diceFields() as $label): ?>
+    <p>名簿の値を使う例　2d6+{<?= h($label) ?>}</p>
   <?php endforeach; ?>
 </details>

@@ -25,7 +25,7 @@ final class CharacterExport
       $rows = [];
       $columns = array_filter(Character::fields(null), static fn(string $key) =>
         in_array($key, ['full_name', 'color', 'background_color', 'gender', 'species', 'team', 'job'], true)
-        || preg_match('/^free_[1-9]$/D', $key), ARRAY_FILTER_USE_KEY);
+        || in_array($key, Character::SHORT_FREE_FIELDS, true), ARRAY_FILTER_USE_KEY);
       // 持ち出すHTMLは、管理者の出力でも公開設定に従う。
       $fields = Character::fields(null);
       unset($fields['url']);

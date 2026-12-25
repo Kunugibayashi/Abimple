@@ -20,10 +20,10 @@ final class CharacterValidator
         $values[$key] = $value;
         continue;
       }
-      $long = $limit === 10000;
+      $long = Character::isLongText($key);
       $value = inputParam($key, $long ? $limit + 1 : $limit);
       if ($long && mb_strlen($value) > $limit) {
-        $errors[] = $label . 'は最大 10000 文字です。';
+        $errors[] = $label . "は最大 $limit 文字です。";
       }
       if ($key === 'full_name' && $value === '') {
         $errors[] = '名前を入力してください。';

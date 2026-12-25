@@ -7,10 +7,8 @@ return new class
   private function variables(array $character): array
   {
     $variables = [];
-    foreach (CHARACTER_DICE_FIELDS as $field) {
-      if (preg_match('/^free_[1-9]$/D', $field) && isset(CHARACTER_FIELDS[$field])) {
-        $variables['{' . CHARACTER_FIELDS[$field][0] . '}'] = (int) ($character[$field] ?? 0);
-      }
+    foreach (Character::diceFields() as $field => $label) {
+      $variables['{' . $label . '}'] = (int) ($character[$field] ?? 0);
     }
     return $variables;
   }

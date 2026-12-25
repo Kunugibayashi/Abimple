@@ -48,17 +48,20 @@ const CHARACTER_FIELDS = [
   'free_1' => ['自由設定1', 20, true],
   'free_2' => ['自由設定2', 20, false],
   'free_3' => ['自由設定3', 20, false],
-  'free_4' => ['自由設定4', 20, true],
-  'free_5' => ['自由設定5', 20, false],
+  'free_4' => ['自由設定4', 20, false],
+  'free_5' => ['自由設定5', 20, true],
   'free_6' => ['自由設定6', 20, false],
-  'free_7' => ['自由設定7', 20, true],
+  'free_7' => ['自由設定7', 20, false],
   'free_8' => ['自由設定8', 20, false],
-  'free_9' => ['自由設定9', 20, false],
+  'free_9' => ['自由設定9', 20, true],
+  'free_10' => ['自由設定10', 20, false],
+  'free_11' => ['自由設定11', 20, false],
+  'free_12' => ['自由設定12', 20, false],
   'comment' => ['コメント', 100, true],
   'url' => ['URL', 1000, true],
-  'free_10' => ['自由設定10', 10000, true],
-  'free_11' => ['自由設定11', 10000, false],
-  'free_12' => ['自由設定12', 10000, false],
+  'free_13' => ['自由設定13', 10000, true],
+  'free_14' => ['自由設定14', 10000, false],
+  'free_15' => ['自由設定15', 10000, false],
   'detail' => ['詳細', 10000, true],
 ];
 
@@ -95,7 +98,7 @@ const CHARACTER_CHOICES = [
     '自由設定3選択B' => '自由設定3選択B',
     '自由設定3選択C' => '自由設定3選択C',
   ]],
-  'free_4' => ['select', [
+  'free_4' => ['radio', [
     '自由設定4選択A' => '自由設定4選択A',
     '自由設定4選択B' => '自由設定4選択B',
     '自由設定4選択C' => '自由設定4選択C',
@@ -110,10 +113,20 @@ const CHARACTER_CHOICES = [
     '自由設定6選択B' => '自由設定6選択B',
     '自由設定6選択C' => '自由設定6選択C',
   ]],
+  'free_7' => ['select', [
+    '自由設定7選択A' => '自由設定7選択A',
+    '自由設定7選択B' => '自由設定7選択B',
+    '自由設定7選択C' => '自由設定7選択C',
+  ]],
+  'free_8' => ['select', [
+    '自由設定8選択A' => '自由設定8選択A',
+    '自由設定8選択B' => '自由設定8選択B',
+    '自由設定8選択C' => '自由設定8選択C',
+  ]],
 ];
 
 const CHARACTER_IMAGE_ENABLED = true;
 const CHARACTER_IMAGE_LIMIT = 2097152;
 
-// ダイスで使用できる名簿の自由設定。例 ['free_9']（free_1 ～ free_9）
+// ダイスで使用できる名簿の自由設定。例 ['free_12']（free_1 ～ free_12）
 const CHARACTER_DICE_FIELDS = [];

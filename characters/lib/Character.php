@@ -3,6 +3,31 @@ declare(strict_types=1);
 
 final class Character
 {
+  // 非表示の項目もDBに用意し、表示名と公開範囲はconfig.phpで設定します。
+  public const SHORT_FREE_FIELDS = [
+    'free_1', 'free_2', 'free_3', 'free_4',
+    'free_5', 'free_6', 'free_7', 'free_8',
+    'free_9', 'free_10', 'free_11', 'free_12',
+  ];
+  public const LONG_FREE_FIELDS = ['free_13', 'free_14', 'free_15'];
+
+  public static function isLongText(string $key): bool
+  {
+    return $key === 'detail' || in_array($key, self::LONG_FREE_FIELDS, true);
+  }
+
+  /** @return array<string, string> ダイスで使用する項目名と表示名 */
+  public static function diceFields(): array
+  {
+    $labels = [];
+    foreach (CHARACTER_DICE_FIELDS as $key) {
+      if (in_array($key, self::SHORT_FREE_FIELDS, true) && isset(CHARACTER_FIELDS[$key])) {
+        $labels[$key] = CHARACTER_FIELDS[$key][0];
+      }
+    }
+    return $labels;
+  }
+
   public static function fields(?array $user): array
   {
     if (Administrator::isAdmin($user)) {

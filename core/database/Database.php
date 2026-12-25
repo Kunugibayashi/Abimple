@@ -35,8 +35,11 @@ abstract class Database implements DatabaseInterface
       from_user_id BIGINT NOT NULL, from_character_id BIGINT NOT NULL, from_full_name VARCHAR(20) NOT NULL,
       title VARCHAR(100) NOT NULL, message TEXT NOT NULL, created_at DATETIME NOT NULL";
     $profileFields = [];
-    for ($number = 1; $number <= 12; $number++) {
-      $profileFields[] = 'free_' . $number . ($number <= 9 ? ' VARCHAR(20)' : ' TEXT') . ' NOT NULL';
+    foreach (Character::SHORT_FREE_FIELDS as $field) {
+      $profileFields[] = $field . ' VARCHAR(20) NOT NULL';
+    }
+    foreach (Character::LONG_FREE_FIELDS as $field) {
+      $profileFields[] = $field . ' TEXT NOT NULL';
     }
     return [
       'system_settings' => 'setting_name VARCHAR(64) PRIMARY KEY, setting_value VARCHAR(255) NOT NULL',
