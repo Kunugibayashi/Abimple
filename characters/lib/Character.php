@@ -20,8 +20,8 @@ final class Character
   public static function diceFields(): array
   {
     $labels = [];
-    foreach (CHARACTER_DICE_FIELDS as $key) {
-      if (in_array($key, self::SHORT_FREE_FIELDS, true) && isset(CHARACTER_FIELDS[$key])) {
+    foreach (CHARACTER_DICE_FIELDS as $key => $enabled) {
+      if ($enabled === true && in_array($key, self::SHORT_FREE_FIELDS, true) && isset(CHARACTER_FIELDS[$key])) {
         $labels[$key] = CHARACTER_FIELDS[$key][0];
       }
     }

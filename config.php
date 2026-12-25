@@ -21,7 +21,11 @@ const DB_PORT = 3306;
 const DB_NAME = '';
 const DB_USER = '';
 const DB_PASSWORD = '';
-const DB_TABLE_PREFIX = 'abimple';
+// MySQLのテーブル名に付ける接頭辞です。通常は変更不要です。
+// 初期値では abimple_system__ で始まるテーブル名をこのサイト専用とします。
+// 同じDBに複数設置する場合は、新規設置時にサイトごとに異なる接頭辞を指定してください。
+// 区切りの __ は自動で付きます。設置後は接頭辞を変更しないでください。
+const DB_TABLE_PREFIX = 'abimple_system';
 
 // 管理者本人がアカウントを作成した後、そのユーザー名を指定します。空欄では管理権限を付与しません。
 const ADMIN_USERNAME = '';
@@ -125,8 +129,24 @@ const CHARACTER_CHOICES = [
   ]],
 ];
 
+// 名簿のプロフィール画像は true で有効、false で管理ユーザーのみ登録・表示できます。
 const CHARACTER_IMAGE_ENABLED = true;
+// プロフィール画像1枚あたりのアップロード上限をバイト単位で指定します（初期値は2 MiB）。
 const CHARACTER_IMAGE_LIMIT = 2097152;
 
-// ダイスで使用できる名簿の自由設定。例 ['free_12']（free_1 ～ free_12）
-const CHARACTER_DICE_FIELDS = [];
+// 名簿の自由設定をダイスの計算式で使う場合は、使いたい項目の false を true に変更してください。
+// 例　free_12 の表示名が「攻撃力」の場合、true にすると 2d6+{攻撃力} と入力できます。
+const CHARACTER_DICE_FIELDS = [
+  'free_1' => false,
+  'free_2' => false,
+  'free_3' => false,
+  'free_4' => false,
+  'free_5' => false,
+  'free_6' => false,
+  'free_7' => false,
+  'free_8' => false,
+  'free_9' => false,
+  'free_10' => false,
+  'free_11' => false,
+  'free_12' => false,
+];
