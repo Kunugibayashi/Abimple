@@ -152,7 +152,7 @@ final class RoomStorage
         }
         if ($name === 'chat_rooms') {
           $connection = new PDO('sqlite:' . $path . 'chat_rooms.db', null, null, [
-            PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READWRITE,
+            SQLiteDatabase::ATTR_OPEN_FLAGS => SQLiteDatabase::OPEN_READWRITE,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_TIMEOUT => 5,
           ]);

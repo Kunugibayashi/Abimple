@@ -3,6 +3,12 @@ declare(strict_types=1);
 
 final class SQLiteDatabase extends Database
 {
+  // PHP 8.4以降はドライバー固有の定数を使い、8.3では従来のPDO定数を使います。
+  public const ATTR_OPEN_FLAGS = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::ATTR_OPEN_FLAGS : PDO::SQLITE_ATTR_OPEN_FLAGS;
+  public const OPEN_READWRITE = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::OPEN_READWRITE : PDO::SQLITE_OPEN_READWRITE;
+  private const OPEN_READONLY = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::OPEN_READONLY : PDO::SQLITE_OPEN_READONLY;
+  private const OPEN_CREATE = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::OPEN_CREATE : PDO::SQLITE_OPEN_CREATE;
+
   private array $connections = [];
 
   public function __construct(private readonly string $root)
@@ -29,7 +35,7 @@ final class SQLiteDatabase extends Database
       throw new RuntimeException('ルームの保存先を確認してください。');
     }
     $connection = new PDO('sqlite:' . $path, null, null, [
-      PDO::SQLITE_ATTR_OPEN_FLAGS => PDO::SQLITE_OPEN_READONLY,
+      self::ATTR_OPEN_FLAGS => self::OPEN_READONLY,
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
       PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_TIMEOUT => 5,
@@ -61,14 +67,14 @@ final class SQLiteDatabase extends Database
   private function open(string $name, bool $create): PDO
   {
     $path = $this->path($name);
-    $flags = PDO::SQLITE_OPEN_READWRITE;
+    $flags = self::OPEN_READWRITE;
     if ($create) {
-      $flags |= PDO::SQLITE_OPEN_CREATE;
+      $flags |= self::OPEN_CREATE;
     } elseif (!is_file($path)) {
       throw new InstallationException('SQLiteの必須DBファイルがありません。設置先を確認してください。');
     }
     $connection = new PDO('sqlite:' . $path, null, null, [
-      PDO::SQLITE_ATTR_OPEN_FLAGS => $flags,
+      self::ATTR_OPEN_FLAGS => $flags,
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
       PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_TIMEOUT => 5,

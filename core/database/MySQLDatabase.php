@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 final class MySQLDatabase extends Database
 {
+  // PHP 8.4以降はドライバー固有の定数を使い、8.3では従来のPDO定数を使います。
+  private const ATTR_MULTI_STATEMENTS = PHP_VERSION_ID >= 80400
+    ? Pdo\Mysql::ATTR_MULTI_STATEMENTS : PDO::MYSQL_ATTR_MULTI_STATEMENTS;
+
   private PDO $connection;
 
   public function __construct()
@@ -19,7 +23,7 @@ final class MySQLDatabase extends Database
       PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
       PDO::ATTR_EMULATE_PREPARES => false,
-      PDO::MYSQL_ATTR_MULTI_STATEMENTS => false,
+      self::ATTR_MULTI_STATEMENTS => false,
     ]);
     $this->connection->exec("SET time_zone = '+00:00'");
   }

@@ -11,7 +11,8 @@ function inputParam(string $key, int $maxLength, bool $normalizeNewlines = false
     // フォーム送信時のCRLFを、入力欄と同じ1文字の改行にそろえる。
     $value = str_replace(["\r\n", "\r"], "\n", $value);
   }
-  return trim(mb_substr($value, 0, $maxLength, 'UTF-8'));
+  // PHP 8.6以降も従来どおり、入力の前後にある改ページ文字（\f）は残します。
+  return trim(mb_substr($value, 0, $maxLength, 'UTF-8'), " \t\n\r\0\x0B");
 }
 
 // HTTPは同じPCから localhost を直接開いた場合だけ許可する。
