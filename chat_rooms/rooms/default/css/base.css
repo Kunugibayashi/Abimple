@@ -192,6 +192,15 @@
 .chat-form small { font-size: .8rem; opacity: .75; }
 .chat-input .html-help { font-size: .8rem; }
 .chat-form textarea { height: 4rem; resize: vertical; }
+
+/* 返信待ちの警告。入力欄の大きさやフォーカスを変えない。 */
+.chat-form textarea.is-reply-overdue { border-color: #d97706; box-shadow: inset 0 0 0 2px #d97706; }
+.chat-form #id-reply-warning {
+  justify-self: start; padding: .125rem .375rem; background: #fff4de; color: #914000;
+  font-size: .875rem; font-weight: bold; opacity: 1; overflow-wrap: anywhere;
+}
+.chat-form #id-reply-warning:not([hidden]) { display: block; }
+
 .chat-form input[name="memo"] { width: 100%; }
 .chat-form .chat-tools { width: 100%; }
 .chat-controls .game-actions {

@@ -120,7 +120,8 @@ final class EntryRepository
         return RoomLifecycle::remove($connection, $tables, $settings, $entry) + ['exit_type' => $settings['secret_type']];
       }
       $entry['full_name'] = $character['full_name'];
-      $chat = new ChatLogRepository($connection, $tables, $this->context->database);
+      $warningMinutes = (int) $settings['reply_warning_minutes'];
+      $chat = new ChatLogRepository($connection, $tables, $this->context->database, $warningMinutes > 0);
       $secret = (new RoomRepository($this->context))->secret($connection, $tables);
       $canView = RoomAccess::canView($this->context, $settings, $secret);
       if ($action === 'download') {
@@ -173,6 +174,9 @@ final class EntryRepository
         }
         $entry['user_name'] = $user['user_name'];
         $chat->speak($entry, $values['message'], $values['recipient_id']);
+        if ($values['recipient_id'] === 0) {
+          $entry['reply_wait_started_at'] = null;
+        }
       }
       if (GameRepository::handles($action)) {
         (new GameRepository($connection, $tables, $this->context))->play($action, $values, $settings, $entry, $character);
@@ -181,14 +185,21 @@ final class EntryRepository
         $connection->prepare("UPDATE {$tables['chat_entries']} SET last_seen_at = CURRENT_TIMESTAMP WHERE id = ?")
           ->execute([$visitId]);
       }
+      // 端末の時計とのずれを避けるため、本人にだけ経過秒数を返す。
+      $replyWarning = null;
+      if ($canView && $warningMinutes > 0 && $entry['reply_wait_started_at'] !== null) {
+        $started = strtotime($entry['reply_wait_started_at'] . ' UTC');
+        $replyWarning = ['minutes' => $warningMinutes, 'elapsed' => max(0, time() - $started)];
+      }
       if ($action === 'presence' && $canView) {
-        return ['canView' => true, 'online' => OnlineRepository::observe($connection, $tables, $this->context)];
+        return ['canView' => true, 'replyWarning' => $replyWarning,
+          'online' => OnlineRepository::observe($connection, $tables, $this->context)];
       }
       $logs = $canView ? $chat->visible($entry, $values['limit'] ?? 25) : [];
       $recipients = $canView ? $chat->recipients($characterId) : [];
       $online = $canView ? OnlineRepository::observe($connection, $tables, $this->context) : null;
       $participants = $canView ? ChatParticipants::current($connection, $tables['chat_entries']) : [];
-      return compact('entry', 'settings', 'canView', 'participants', 'logs', 'recipients', 'online');
+      return compact('entry', 'settings', 'canView', 'participants', 'logs', 'recipients', 'online', 'replyWarning');
     });
   }
 

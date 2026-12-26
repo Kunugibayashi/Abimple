@@ -118,6 +118,9 @@ final class Chat
       'canView' => $data['canView'], 'online' => $data['online'], 'recipients' => $data['recipients'],
       'participants' => array_column($data['participants'], 'full_name'), 'ringBell' => false,
     ];
+    if ($characterId) {
+      $result['replyWarning'] = $data['replyWarning'];
+    }
     if (!isset($_POST['known']) || !$data['canView']) {
       $result['html'] = self::fragment('live', $data + compact('context'));
       return $result;

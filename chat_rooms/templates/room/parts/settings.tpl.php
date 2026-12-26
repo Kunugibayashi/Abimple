@@ -103,6 +103,11 @@
     <label>自動退室までの時間（分）<small>0で無効</small>
       <input name="auto_exit_minutes" inputmode="numeric" value="<?= h($settings['auto_exit_minutes']) ?>">
     </label>
+    <label>発言警告までの時間（分）<small>0で無効</small>
+      <input name="reply_warning_minutes" inputmode="numeric" maxlength="10" value="<?= h($settings['reply_warning_minutes']) ?>">
+    </label>
+    <p class="note">入室後または自分の通常発言後、最初に他の参加者が通常発言をしてからの時間を計ります。<br>
+      指定時間を過ぎると本人の発言欄に警告し、通常発言を送ると解除します。ささやきやダイスなどは対象外です。</p>
     <div class="settings-pair">
       <label>文字色 <span class="color-fields"><?php Template::render('templates/parts/color', [
         'name' => 'color', 'value' => $settings['color'], 'label' => '文字色',

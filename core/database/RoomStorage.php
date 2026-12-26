@@ -17,6 +17,7 @@ final class RoomStorage
     return [
       'chat_rooms' => "room_id BIGINT PRIMARY KEY, title VARCHAR(100) NOT NULL, guide TEXT NOT NULL,
         secret_type INTEGER NOT NULL DEFAULT 0, auto_exit_minutes INTEGER NOT NULL DEFAULT 0,
+        reply_warning_minutes INTEGER NOT NULL DEFAULT 0,
         top_theme VARCHAR(80) NOT NULL DEFAULT 'default', log_theme VARCHAR(80) NOT NULL DEFAULT 'default',
         room_css TEXT NOT NULL, color VARCHAR(7) NOT NULL DEFAULT '#696969',
         background_color VARCHAR(7) NOT NULL DEFAULT '#f5f5f5',
@@ -33,7 +34,8 @@ final class RoomStorage
       'chat_entries' => "id $primary, entry_key CHAR(32) NOT NULL, visit_key CHAR(32) NOT NULL UNIQUE,
         color VARCHAR(7) NOT NULL, background_color VARCHAR(7) NOT NULL, memo VARCHAR(200) NOT NULL, user_id BIGINT NOT NULL,
         character_id BIGINT NOT NULL UNIQUE, full_name VARCHAR(20) NOT NULL,
-        entered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, last_seen_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP",
+        entered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, last_seen_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        reply_wait_started_at DATETIME NULL DEFAULT NULL",
       'chat_logs' => "id $primary, entry_key CHAR(32) NOT NULL, character_id BIGINT NOT NULL DEFAULT 0,
         user_id BIGINT NOT NULL DEFAULT 0, user_name VARCHAR(20) NOT NULL DEFAULT '',
         kind VARCHAR(16) NOT NULL DEFAULT 'system', recipient_id BIGINT NOT NULL DEFAULT 0,

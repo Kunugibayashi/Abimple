@@ -6,7 +6,8 @@ final class ChatLogRepository
   public function __construct(
     private readonly PDO $connection,
     private readonly array $tables,
-    private readonly DatabaseInterface $database
+    private readonly DatabaseInterface $database,
+    private readonly bool $trackReplies = false
   ) {
   }
 
@@ -68,6 +69,15 @@ final class ChatLogRepository
     $query->execute([$entry['entry_key'], $entry['character_id'], $entry['user_id'], $entry['user_name'],
       $entry['full_name'], $entry['color'],
       $entry['background_color'], $recipientId, $recipientName, $entry['memo'], $before, $message, $after]);
+
+    // 通常発言と同じトランザクションで、送信者だけ解除し、他の人は最初の時刻を保つ。
+    // ささやきや拡張機能の装飾だけのログは対象外。
+    if ($this->trackReplies && $recipientId === 0 && $message !== '') {
+      $this->connection->prepare("UPDATE {$this->tables['chat_entries']}
+        SET reply_wait_started_at = CASE WHEN id = ? THEN NULL ELSE CURRENT_TIMESTAMP END
+        WHERE entry_key = ? AND (id = ? OR reply_wait_started_at IS NULL)")
+        ->execute([$entry['id'], $entry['entry_key'], $entry['id']]);
+    }
   }
 
   // 一覧と保存に同じ条件を使う。管理者も送信者以外のささやきは編集できない。

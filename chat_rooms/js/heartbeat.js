@@ -4,6 +4,30 @@ let stopped = false;
 let pending = Promise.resolve();
 const resultArea = document.getElementById('id-result-mes');
 
+const replyWarning = document.getElementById('id-reply-warning');
+let replyWarningTimer;
+
+// 入室時・通信成功時に本人の計測時間を同期する。手動更新でも入室維持の通信で受け取れる。
+function syncReplyWarning(state) {
+  if (!replyWarning || !chatForm) return;
+  clearTimeout(replyWarningTimer);
+  const started = state ? Date.now() - state.elapsed * 1000 : null;
+
+  // 期限までは警告を隠し、期限後は経過した分数だけを更新する。
+  function showElapsedMinutes() {
+    const elapsed = state ? Math.max(0, Date.now() - started) : 0;
+    const minutes = Math.floor(elapsed / 60000);
+    const visible = state !== null && minutes >= state.minutes;
+    chatForm.elements.message.classList.toggle('is-reply-overdue', visible);
+    replyWarning.hidden = !visible;
+    const message = visible ? '■ 相手の発言から' + minutes + '分が経過しています。' : '';
+    if (replyWarning.textContent !== message) replyWarning.textContent = message;
+    if (state) replyWarningTimer = setTimeout(showElapsedMinutes, 60000 - elapsed % 60000);
+  }
+
+  showElapsedMinutes();
+}
+
 // 操作エラーが見切れたときだけ、上部の操作欄内で表示位置を調整する。
 function showChatError(target, message) {
   target.textContent = message;
@@ -23,6 +47,7 @@ function showChatError(target, message) {
 // ルームが利用できなくなったら、定期更新を止めてログを消し、送信を無効にする。
 function disconnect() {
   stopped = true;
+  syncReplyWarning(null);
   clearInterval(timer);
   clearInterval(logTimer);
   live.replaceChildren();
@@ -69,6 +94,7 @@ function communicate(url, data, operation = 'logs', {refreshOnError = false} = {
         if (refreshOnError && !stopped) reloadLogs();
         return;
       }
+      if ('replyWarning' in result) syncReplyWarning(result.replyWarning);
       if (['speak', 'game', 'color'].includes(operation)) scheduleLogs();
       if (refresh || (operation === 'presence' && !result.canView)) {
         updateLogs(result);
@@ -146,6 +172,7 @@ if (guest && document.getElementById('id-viewers')) {
   }, 30000);
 }
 if (chatForm) {
+  if (replyWarning) syncReplyWarning(JSON.parse(replyWarning.dataset.warning));
   showLogSettings();
   scheduleLogs();
 

@@ -167,9 +167,9 @@ trait ExtensionSession
     foreach ($html as $value) {
       ChatMessage::format($value, true);
     }
-    (new ChatLogRepository($this->connection, $this->tables, $this->database))->insert(
-      $this->entry, $text, $recipientId, $html['message_before'], $html['message_after']
-    );
+    $chat = new ChatLogRepository($this->connection, $this->tables, $this->database,
+      (int) $this->settings['reply_warning_minutes'] > 0);
+    $chat->insert($this->entry, $text, $recipientId, $html['message_before'], $html['message_after']);
     $this->failed = false;
   }
 }

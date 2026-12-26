@@ -19,7 +19,7 @@ final class RoomRepository
 
   public function save(array $values, string $originalDeck): void
   {
-    $this->run([], static function (PDO $connection, array $tables, array $settings) use ($values, $originalDeck) {
+    $this->run(['chat_entries'], static function (PDO $connection, array $tables, array $settings) use ($values, $originalDeck) {
       // 管理画面を開いた後に誰かが引いたカードを、他の設定の保存で裏に戻さない。
       if (!hash_equals(hash('sha256', $settings['deck_text']), $originalDeck)) {
         if (!hash_equals(hash('sha256', $values['deck_text']), $originalDeck) && $values['deck_text'] !== $settings['deck_text']) {
@@ -32,6 +32,10 @@ final class RoomRepository
       $parameters = array_map(static fn(string $column) => $values[$column], $columns);
       $statement = $connection->prepare("UPDATE {$tables['chat_rooms']} SET $assignments, updated_at = CURRENT_TIMESTAMP WHERE room_id = ?");
       $statement->execute([...$parameters, $settings['room_id']]);
+      // 無効にした後、以前の返信待ちを再開しない。
+      if ((int) $values['reply_warning_minutes'] === 0 && (int) $settings['reply_warning_minutes'] > 0) {
+        $connection->exec("UPDATE {$tables['chat_entries']} SET reply_wait_started_at = NULL");
+      }
     }, true);
   }
 

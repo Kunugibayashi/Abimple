@@ -21,6 +21,7 @@ final class Room
   public static function fields(): array
   {
     $fields = ['title' => 100, 'guide' => 2000, 'secret_type' => 1, 'auto_exit_minutes' => 10,
+      'reply_warning_minutes' => 10,
       'top_theme' => 80, 'log_theme' => 80, 'room_css' => 10000, 'color' => 7, 'background_color' => 7,
       'background_image' => 1000, 'allow_free_settings' => 1];
     foreach (self::GAMES as $key => $label) {
@@ -146,6 +147,10 @@ final class Room
     }
     if (!ctype_digit($values['auto_exit_minutes']) || (int) $values['auto_exit_minutes'] > 2147483647) {
       $errors[] = '自動退室までの時間は0以上の整数で入力してください。';
+    }
+    if (!ctype_digit($values['reply_warning_minutes']) || strlen($values['reply_warning_minutes']) > 10
+        || (int) $values['reply_warning_minutes'] > 2147483647) {
+      $errors[] = '発言警告までの時間は0以上の整数で入力してください。';
     }
     foreach (['color', 'background_color'] as $key) {
       if (!preg_match('/^#[0-9a-f]{6}$/iD', $values[$key])) {

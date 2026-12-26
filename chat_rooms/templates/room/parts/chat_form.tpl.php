@@ -4,6 +4,7 @@
 /** @var int $characterId */
 /** @var int $visitId */
 /** @var string $query */
+/** @var array{minutes: int, elapsed: int}|null $replyWarning */
 /** @var array<int, array{character_id: int, full_name: string}> $recipients */
 ?>
 <p id="id-log-error" role="alert"></p>
@@ -33,7 +34,9 @@
       data-heartbeat="<?= h($context->url('chat_heartbeat', 'api') . $query) ?>"
       data-token="<?= h(Csrf::token(RoomEntry::token($context, 'heartbeat', $visitId))) ?>">
   <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'speak', $visitId))) ?>">
-  <label><span>発言</span><textarea name="message" id="id-message" rows="3" maxlength="3000" placeholder="Ctrl+Enterで発言可能" title="Ctrl／Command＋Enterで送信"></textarea>
+  <label><span>発言</span><textarea name="message" id="id-message" aria-describedby="id-reply-warning" rows="3" maxlength="3000" placeholder="Ctrl+Enterで発言可能" title="Ctrl／Command＋Enterで送信"></textarea>
+    <small id="id-reply-warning" role="status" hidden
+           data-warning="<?= h(json_encode($replyWarning, JSON_THROW_ON_ERROR)) ?>"></small>
     <small>最大 3000 文字。<?php Template::render('templates/parts/html_help'); ?></small>
   </label>
   <label class="chat-detail"><span>備考</span><input name="memo" maxlength="200" value="<?= h($entry['memo']) ?>"><small>最大 200 文字。</small></label>
