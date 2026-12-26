@@ -22,7 +22,7 @@
     <div class="message-body"><?= ChatMessage::render($log) ?></div>
   <?php else: ?>
     <?php if ($log['recipient_id']): ?>
-      <strong class="system-name whisper-to">（システム→<?= h($log['recipient_name']) ?>）</strong>
+      <strong class="system-name whisper-to">（<?= h(CHAT_LOG_SYSTEM_NAME) ?>→<?= h($log['recipient_name']) ?>）</strong>
     <?php else: ?>
       <strong class="system-name"><?= h($log['full_name'] !== '' ? $log['full_name'] : CHAT_LOG_SYSTEM_NAME) ?></strong>
     <?php endif; ?>

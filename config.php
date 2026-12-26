@@ -1,44 +1,99 @@
 <?php
 declare(strict_types=1);
 
+// ============================================================
+// サイト
+// ============================================================
 // サイトの共通設定。設置先のURLに合わせて変更してください。
 const SITE_TITLE = 'Abimple';
 const SITE_ROOT = '/Abimple';
+
+// 管理者本人がアカウントとなるユーザー名を指定します。空欄では管理権限を付与しません。
+const ADMIN_USERNAME = '';
+
 // CSS・JavaScript・ベル音の更新時に値を変更してください。
 const SITE_UPDATE = '202612240001';
-const CHAT_SOUND_FILE = 'pipipi.mp3'; // assets/sound/ 内のファイル名
-const CHAT_LOG_SYSTEM_NAME = 'システム';
-const PHP_MEMORY_LIMIT = '3072M'; // 管理用の全件出力とログ倉庫の一括出力
+
+// サイト本体のデザインテーマ（css/themes/ 内のフォルダ名を指定。例：template_1、template_2）
 const SITE_TEMPLATE = 'template_1';
-const CHAT_WHISPER_MODE = 1; // 1 はささやき可、0 は送信不可
-const CHAT_ROOM_SHOW_ONLINE = 1; // 1 は閲覧者数を表示、0 は非表示
-const CHAT_MULTI_ENTRY_MODE = 1; // 1 は管理者のみ複数入室可、0 は全員可
 
-// SQLiteでは DB_DRIVER 以外のDB設定は使いません。
-const DB_DRIVER = 'sqlite'; // sqlite または mysql
-const DB_HOST = 'localhost';
-const DB_PORT = 3306;
-const DB_NAME = '';
-const DB_USER = '';
-const DB_PASSWORD = '';
-// MySQLのテーブル名に付ける接頭辞です。通常は変更不要です。
-// 初期値では abimple_system__ で始まるテーブル名をこのサイト専用とします。
-// 同じDBに複数設置する場合は、新規設置時にサイトごとに異なる接頭辞を指定してください。
-// 区切りの __ は自動で付きます。設置後は接頭辞を変更しないでください。
-const DB_TABLE_PREFIX = 'abimple_system';
+// ページングの上限表示件数
+const PAGING_LIMIT = 25;
+// ページングで現在のページの前後にそれぞれ表示するページ番号の件数
+const PAGING_LINK_COUNT = 6;
 
-// 管理者本人がアカウントを作成した後、そのユーザー名を指定します。空欄では管理権限を付与しません。
-const ADMIN_USERNAME = '';
+// 検索キーワードの上限入力文字数
+const SEARCH_KEY_LIMIT = 20;
 
 // 私書の設定。0 は停止、1 は受信箱の全私書を公開、2 は個別のみ。
 // 1 に切り替えると、以前の受信分も公開されます。
 const SITE_LETTER_OPEN = 1;
 
-const PAGING_LIMIT = 25;
-const PAGING_LINK_COUNT = 6;
-const SEARCH_KEY_LIMIT = 20;
+
+// ============================================================
+// データベース
+// ============================================================
+// sqlite または mysql
+const DB_DRIVER = 'sqlite';
+
+// SQLiteでは DB_DRIVER 以外のDB設定は使いません。
+// 上記で mysql を指定した時のみ設定してください。
+const DB_HOST = 'localhost';
+const DB_PORT = 3306;
+const DB_NAME = '';
+const DB_USER = '';
+const DB_PASSWORD = '';
+
+
+// ============================================================
+// チャットルーム
+// ============================================================
+// 入退室の通知やダイスの結果など、チャットログに表示するシステムの発言者名
+const CHAT_LOG_SYSTEM_NAME = 'システム';
+
+// チャット更新時音声（assets/sound/ 内のファイル名を指定）
+const CHAT_SOUND_FILE = 'pipipi.mp3';
+
+// 1 はささやき可、0 は送信不可
+const CHAT_WHISPER_MODE = 1;
+// 1 は閲覧者数を表示、0 は非表示
+const CHAT_ROOM_SHOW_ONLINE = 1;
+
+// 異なるキャラクターを使用した同時入室の設定。
+// 1 は管理者のみ複数入室可、0 は全員可。
+// 同一キャラクターによる複数ルームへの同時入室はできません。
+const CHAT_MULTI_ENTRY_MODE = 1;
+
+// 名簿の自由設定をダイスの計算式で使う場合は、使いたい項目の false を true に変更してください。
+// 例：free_12 の表示名が「攻撃力」の場合、true にすると 2d6+{攻撃力} と入力できます。
+const CHARACTER_DICE_FIELDS = [
+  'free_1' => false,
+  'free_2' => false,
+  'free_3' => false,
+  'free_4' => false,
+  'free_5' => false,
+  'free_6' => false,
+  'free_7' => false,
+  'free_8' => false,
+  'free_9' => false,
+  'free_10' => false,
+  'free_11' => false,
+  'free_12' => false,
+];
+
+
+// ============================================================
+// 名簿
+// ============================================================
+// 名簿のプロフィール画像は true で有効、false で管理ユーザーのみ登録・表示できます。
+const CHARACTER_IMAGE_ENABLED = true;
+
+// 名簿キャラクターIDの表示名称（例：ID、登録番号、出席番号）
 const CHARACTER_ID_LABEL = 'ID';
 
+// ------------------------------------------------------------
+// 名簿項目設定
+// ------------------------------------------------------------
 // 名前・文字色・背景色は常に使用します。管理ユーザーには非表示の項目も表示します。
 // 名簿の各項目は、表示名・文字数・表示の有無の順です。
 const CHARACTER_FIELDS = [
@@ -129,24 +184,27 @@ const CHARACTER_CHOICES = [
   ]],
 ];
 
-// 名簿のプロフィール画像は true で有効、false で管理ユーザーのみ登録・表示できます。
-const CHARACTER_IMAGE_ENABLED = true;
+// ============================================================
+// システム設定
+// ============================================================
+/*
+ * ※基本的に変更する必要はありません。
+ */
+
+// ------------------------------------------------------------
+// サイト
+// ------------------------------------------------------------
+// 管理用のチャットログ出力とログ倉庫の一括出力時にPHPが使用できるメモリの上限です。
+// メガバイト単位で指定する場合は、数値の末尾に M を付けてください。
+const PHP_MEMORY_LIMIT = '3072M';
 // プロフィール画像1枚あたりのアップロード上限をバイト単位で指定します（初期値は2 MiB）。
 const CHARACTER_IMAGE_LIMIT = 2097152;
 
-// 名簿の自由設定をダイスの計算式で使う場合は、使いたい項目の false を true に変更してください。
-// 例　free_12 の表示名が「攻撃力」の場合、true にすると 2d6+{攻撃力} と入力できます。
-const CHARACTER_DICE_FIELDS = [
-  'free_1' => false,
-  'free_2' => false,
-  'free_3' => false,
-  'free_4' => false,
-  'free_5' => false,
-  'free_6' => false,
-  'free_7' => false,
-  'free_8' => false,
-  'free_9' => false,
-  'free_10' => false,
-  'free_11' => false,
-  'free_12' => false,
-];
+// ------------------------------------------------------------
+// データベース
+// ------------------------------------------------------------
+// MySQLのテーブル名に付ける接頭辞です。
+// 初期値では abimple_system__ で始まるテーブル名をこのサイト専用とします。
+// 同じDBに複数設置する場合は、新規設置時にサイトごとに異なる接頭辞を指定してください。
+// 区切りの __ は自動で付きます。設置後は接頭辞を変更しないでください。
+const DB_TABLE_PREFIX = 'abimple_system';
