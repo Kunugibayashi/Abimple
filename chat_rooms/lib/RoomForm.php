@@ -22,7 +22,7 @@ final class RoomForm
         return;
       }
     }
-    $title = ['signup' => 'ルーム作成', 'edit' => 'ルーム編集', 'delete' => 'ルーム削除確認'][$action];
+    $title = ['signup' => 'チャットルーム作成', 'edit' => 'チャットルーム編集', 'delete' => 'チャットルーム削除'][$action];
     $values = $room ?? ['room_directory' => '', 'published' => 0, 'display_order' => 0];
     $tokenName = 'room_' . $action . '_' . hash('sha256', serialize($room));
     $errors = [];

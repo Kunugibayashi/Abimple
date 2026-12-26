@@ -111,13 +111,13 @@ let logTimer;
 
 // ログの見出しに表示行数と更新間隔を表示する。
 function showLogSettings() {
-  const heading = live.querySelector('.chat-log h2');
+  const heading = document.getElementById('id-room-log-heading');
   if (!heading) return;
   let status = heading.querySelector('#id-log-settings');
   if (!status) {
     status = document.createElement('small');
     status.id = 'id-log-settings';
-    heading.append('　', status);
+    heading.append(status);
   }
   const seconds = document.getElementById('id-logsec').value;
   status.textContent = 'ログ表示' + document.getElementById('id-lognum').value + '行　ログ更新'

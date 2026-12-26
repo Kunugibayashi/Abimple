@@ -1,4 +1,5 @@
-.room-entrance .room-title { border-block-end: 2px solid currentColor; padding-bottom: 1rem; }
 .room-entrance { background-image: none; }
-.room-entrance .room-title h1 { font-size: 3rem; text-align: center; overflow-wrap: anywhere; }
-.entrance-details > .room-guide { margin: 1rem 0; height: 14rem; overflow: auto; overflow-wrap: anywhere; }
+.entrance-info { display: grid; grid-template-rows: minmax(4rem, auto) 1fr minmax(5rem, auto); }
+.room-entrance .room-title h1 { border-bottom: 2px solid; font-size: 3rem; text-align: center; word-break: break-all; }
+.entrance-details { display: contents; }
+.entrance-details > .room-guide { margin: 1rem 0; height: 14rem; overflow: auto; word-break: break-all; }

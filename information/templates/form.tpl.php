@@ -8,12 +8,16 @@
 ?>
 <section class="panel information">
   <h1><?= h($heading) ?></h1>
-  <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
+  <p>管理ユーザーでログインしています。</p>
+  <?php Template::render('templates/parts/messages', compact('errors', 'success') + [
+    'detailUrl' => $success !== '' && $action !== 'delete' ? 'view.php?id=' . $post['id'] : null,
+  ]); ?>
   <?php if ($success === ''): ?>
-    <form method="post">
+    <form method="post"<?= $action === 'delete' ? ' class="confirmation"' : '' ?>>
       <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
       <?php if ($action === 'delete'): ?>
-        <p><?= h($post['id']) ?>：「<?= h($post['title']) ?>」を削除します。よろしいですか？</p>
+        <p><strong class="point"><?= h($post['id']) ?>：<?= h($post['title']) ?></strong> を削除します。</p>
+        <p>よろしいですか？</p>
         <button class="delete" type="submit">はい</button>
       <?php else: ?>
         <?php Template::render('information/templates/parts/fields', compact('post')); ?>
@@ -21,10 +25,7 @@
       <?php endif; ?>
     </form>
   <?php endif; ?>
-  <div class="actions">
-    <?php if ($success !== '' && $action !== 'delete'): ?>
-      <a href="view.php?id=<?= h($post['id']) ?>">投稿を確認</a>
-    <?php endif; ?>
-    <a href="list.php">一覧に戻る</a>
+  <div class="page-back-wrap">
+    <a class="button" href="list.php">一覧に戻る</a>
   </div>
 </section>

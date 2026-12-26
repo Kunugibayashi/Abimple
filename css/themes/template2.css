@@ -141,72 +141,94 @@
 .page :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), textarea, select) {
   display: block; width: 100%; margin-block: .25rem;
 }
-.page input[type="color"] { width: 8rem; height: 2.5rem; }
-.page :is(small, .note) { font-weight: normal; font-size: .8rem; color: var(--muted); }
-.required { margin-left: .5rem; padding: .1rem .25rem; border-radius: 5px; font-size: .5rem; background: #8b0000; color: white; }
+.page .color-fields { display: flex; align-items: center; gap: 2px; }
+.page .color-fields input[type="color"] { width: 2rem; height: 2rem; flex: none; padding: 0; }
+.page .color-fields input[type="text"] { flex: 1; min-width: 0; }
+.page form:not(.actions, .user-search) > button[type="submit"] { display: block; margin: 1rem auto; }
+.page form.confirmation { padding: 0; background: none; }
+.page label:has(+ small) { margin-bottom: 0; }
+.page .point { color: #8b0000; }
+.page .export-wrap { text-align: right; }
+.page .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.page .pagination { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: center; margin-top: 1rem; }
+.page .pagination, .page .page-summary { font-size: .8rem; }
+.pagination [aria-current] { color: #8b0000; }
+.page small { font-size: .8rem; font-weight: normal; opacity: .6; }
+.page .note { margin: 1rem 0; }
+.required, .optional, .html-mark {
+  display: inline-block; margin-left: .5rem; padding: 2px 4px; line-height: 1;
+  font-size: .5rem; font-weight: bold; color: var(--bar-text); border-radius: 5px; background: #61694d;
+}
+.required { background: #8b0000; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; margin: 1rem 0; }
 form .actions { margin-top: 2rem; }
 
 /* エラーと完了メッセージ */
-.errors { color: #8b0000; padding: .8rem 1rem .8rem 2rem; }
-.success { background: var(--tint); padding: 1rem; }
+.errors { color: #8b0000; margin: 2rem 0; padding: 0; list-style: none; font-weight: bold; text-align: center; }
+.success a { color: inherit; }
+.success { margin: 2rem 0; text-align: center; font-weight: bold; color: #61694d; }
 
-/* 削除ボタン */
-.delete-account, .information .delete { background-color: #8b0000; color: white; }
+/* 削除・ログアウト、ダウンロード、一覧やトップに戻るボタン */
+.button, button.warning { background-origin: border-box; text-align: center; }
+.button.warning, button.warning, .delete-account, .information .delete { background-color: #8b0000; color: white; }
+.download-button { font-size: .8rem; }
+.page .page-back-wrap { margin-top: 4rem; }
 
 /**
  * ****************************************************************************
  * ユーザー情報
  * ****************************************************************************
  */
-.account-details { display: grid; grid-template-columns: minmax(6rem, 25%) minmax(0, 1fr); }
-.account-details dt, .account-details dd { margin: 0; padding: .5rem; border-bottom: 1px solid var(--line); }
-.account-details dt { background: var(--muted); color: white; }
+/* 案内ページ・説明書の記載例 */
+.guide-menu { margin-block: 2rem; }
+.guide-section { margin: 4rem 0; }
+.guide-section h2 { padding: .5rem; border: 1px solid #495062; border-radius: 1rem; }
+.guide-section pre { padding: 1rem; background: var(--tint); border-left: 6px solid var(--bar); white-space: pre-wrap; }
+.page .guide-table td { white-space: normal; }
+.page .guide-table { min-width: 36rem; }
+
+/* ユーザー検索 */
+.page .user-search {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
+  padding: .5rem; background: #c4c3c4; border-block: 1px solid #495062; font-size: .8rem;
+}
+.page .user-search label {
+  display: flex; align-items: center; width: 17rem; max-width: 100%; margin: 0;
+  font-weight: normal; color: #d4d6d5; background: #495062;
+}
+.user-search label span { width: 7rem; padding: .2rem .5rem; }
+.page .user-search input[type="text"] { flex: 1; min-width: 0; margin: 0; border-radius: 0; border: 1px solid #495062; }
 
 /**
  * ****************************************************************************
  * 一覧表
  * ****************************************************************************
  */
-.page table { width: 100%; border-collapse: collapse; margin-block: 1rem; }
+.table-wrap { overflow-x: auto; }
+.page table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 1rem; }
 .page th, .page td { padding: .5rem; text-align: left; }
 .page th { background: var(--bar); color: var(--bar-text); }
-.page tbody tr:nth-child(odd) { background: var(--tint); }
-.page tbody tr:nth-child(even) { background: #eeebec; }
+.page td { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.page tbody tr:nth-child(odd) { background: #eeebec; }
+.page tbody tr:nth-child(even) { background: var(--tint); }
+.cell-action { width: 10rem; }
+.cell-id, .cell-status { width: 6rem; }
+.cell-date { width: 12rem; }
+.cell-letter { width: 4rem; }
+.cell-title { width: 40rem; }
 
 /* ログ倉庫 */
 .archive-list th { background: #bccc9c; color: #61694d; }
+.archive-list th:nth-last-child(3) { width: 20rem; }
+.archive-list th:last-child { width: 8rem; }
+.archive-names { display: flex; flex-wrap: wrap; gap: .5rem; }
+.archive-names .participant { max-width: 100%; padding: .2rem; border-radius: .2rem; }
+.page .archive-members { white-space: normal; overflow-wrap: anywhere; }
 
 /* ユーザー管理・ルーム管理 */
-.admin-table th { background: #dc995e; color: var(--ink); }
-.admin-table time { display: inline-block; max-width: 6rem; }
-
-/* ユーザー検索 */
-.panel .user-search { display: flex; gap: .6rem 1rem; align-items: center; flex-wrap: wrap; max-width: none; }
-.user-search label { margin: 0; flex: 1 1 10rem; }
-.user-search label:first-of-type { flex-basis: 5rem; }
-.user-search button, .user-search a { margin-top: 1.8rem; }
-
-/* 狭い画面での管理一覧とユーザー検索 */
-@media (max-width: 40rem) {
-  .admin-table, .admin-table tbody, .admin-table tr { display: block; }
-  .admin-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .admin-table tr { margin: 1rem 0; border: 1px solid var(--line); }
-  .admin-table td { display: grid; grid-template-columns: 6.5rem 1fr; gap: .5rem; }
-  .admin-table td::before { content: attr(data-label); font-weight: bold; }
-  .admin-table time { max-width: none; }
-  .user-search button, .user-search a { margin-top: .3rem; }
-}
-
-/* 一覧表のスクロールと縦並び表示 */
-.table-wrap { overflow-x: auto; }
-@media (max-width: 46rem) {
-  .record-list, .record-list tbody, .record-list tr { display: block; }
-  .record-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-  .record-list tr { margin-bottom: 1rem; }
-  .record-list td { display: block; padding: .3rem .5rem; }
-  .record-list td::before { content: attr(data-label); display: inline-block; font-weight: bold; min-width: 6rem; margin-right: .5rem; }
-}
+.admin-table th { background: #dc995e; color: #e4dccc; }
+.admin-table { min-width: 52rem; }
+.page .admin-table td:first-child { white-space: normal; }
 
 /**
  * ****************************************************************************
@@ -217,16 +239,33 @@ form .actions { margin-top: 2rem; }
 /* 名簿一覧と個人名簿 */
 .roster th { background: #c9ced0; color: #495062; }
 .personal-roster th { background: #647c8c; color: #e3e3e4; }
-@media (min-width: 46.01rem) {
-  .roster :is(th, td) { min-width: 6rem; white-space: nowrap; }
-  .roster td { max-width: 20rem; white-space: normal; }
-  .roster .character-name { display: block; min-width: 12rem; }
-  .roster time { white-space: nowrap; }
+.roster th { width: 10rem; }
+.roster .cell-action { width: 10rem; }
+.roster .cell-letter, .roster .cell-url { width: 4rem; }
+.roster .cell-full-name, .roster .cell-comment { width: 20rem; }
+.roster .cell-id, .roster .cell-gender { width: 6rem; }
+.roster .cell-color, .roster .cell-background-color { width: 7rem; }
+.roster .cell-team, .roster .cell-job { width: 16rem; }
+.roster [class^="cell-free-"] { width: 14rem; }
+.roster .cell-date { width: 12rem; }
+
+/* 名簿一覧の私書送信ボタン */
+.letter-button { display: inline-block; padding: .25rem 0; line-height: 0; }
+.letter-button:hover { filter: invert(1); opacity: .8; }
+.letter-icon { display: inline-block; position: relative; width: 24px; height: 16px; background: #000; }
+.letter-icon::before, .letter-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 12px solid transparent;
+  border-top-color: #fff;
 }
+.letter-icon::after { left: 2px; border-width: 10px; border-top-color: #000; }
 
 /* 検索条件 */
 .roster-search { margin-top: 1rem; font-size: .8rem; }
-.roster-search summary { text-align: right; cursor: pointer; color: var(--accent); }
+.roster-search summary { text-align: left; cursor: pointer; color: var(--accent); }
 .roster-search form { background: #c4c3c4; border-block: 1px solid #495062; padding: .5rem; margin-top: 0; }
 .search-fields { display: flex; flex-wrap: wrap; }
 .search-fields label {
@@ -240,11 +279,17 @@ form .actions { margin-top: 2rem; }
 .roster-search .actions { margin: 0; }
 
 /* プロフィールと画像 */
-.profile { display: grid; grid-template-columns: minmax(5rem, 25%) minmax(0, 1fr); }
-.profile dt, .profile dd { margin: 0; padding: .5rem; border: 1px solid #746c74; }
-.profile dt { background: #746c74; color: white; }
-.profile dd { background: #eaebec; }
-.portrait { max-width: 100%; max-height: 300px; width: auto; border: 2px solid #746c74; }
+.profile { display: grid; grid-template-columns: 10rem minmax(0, 1fr); margin: .5rem auto; }
+.profile dt, .profile dd { margin: 0; padding: .5rem; border-bottom: 1px solid #746c74; }
+.profile dt { background: #746c74; color: #e3e2dc; font-weight: bold; }
+.profile dd { background: #eaebec; border-right: 1px solid #746c74; }
+.profile dd:first-of-type { border-top: 1px solid #746c74; }
+.profile .long-label, .profile .long-label + dd { grid-column: 1 / -1; }
+.profile .long-label { margin-top: .5rem; }
+.profile .long-label + dd { padding: 1rem; border-left: 1px solid #746c74; }
+.portrait-wrap { display: flex; padding: 1rem; background: linear-gradient(170deg, #746c74 49.9%, #f0eceb 50%); }
+.portrait { max-width: 100%; max-height: 300px; width: auto; height: auto; object-fit: contain; border: 2px solid #746c74; }
+.character-form textarea[name="detail"] { height: 20rem; }
 
 /* 登録・編集フォーム */
 .choices { min-width: 0; padding: .4rem 1rem; margin: 1rem 0; border: 1px solid var(--line); }
@@ -255,10 +300,6 @@ form .actions { margin-top: 2rem; }
 }
 :where(.character-form) textarea { resize: vertical; }
 
-/* ダウンロード用の名簿一覧 */
-.roster-index { border-collapse: collapse; }
-.roster-index th, .roster-index td { padding: .4rem .65rem; border: 1px solid var(--line, #ccc); white-space: nowrap; }
-
 /**
  * ****************************************************************************
  * お知らせ
@@ -266,27 +307,15 @@ form .actions { margin-top: 2rem; }
  */
 
 /* お知らせ一覧 */
-.information th { background: #dcdcd9; color: var(--ink); }
-.information td:nth-child(2) { width: 55%; }
-.information td:last-child a { display: inline-block; margin-right: .4rem; white-space: nowrap; }
-.information time, .information-news time { color: var(--muted); font-size: .9rem; }
-
-/* 本文と入力フォーム */
+.information th { background: #dcdcd9; color: #647c8c; }
 .information textarea { resize: vertical; }
-.information details { font-size: .92rem; margin: 1rem 0; }
-.information summary { color: var(--accent); cursor: pointer; }
-.information-message { padding: 1.3rem 0; border-block: 1px solid var(--line); }
-
-/* 新着のお知らせ */
 .information-news { list-style: none; }
 
-/* 狭い画面でのお知らせ一覧 */
-@media (max-width: 36rem) {
-  .information th, .information td { padding: .6rem .25rem; font-size: .9rem; }
-  .information td:nth-child(2) { width: 42%; }
-  .information time { font-size: .8rem; }
-  .information td:nth-child(3) { min-width: 5rem; }
-}
+/* お知らせ本文 */
+.information-view { margin: .5rem; }
+.information-view h2 { font-size: 1.5rem; padding: .3rem 0; border-bottom: 2px solid #3e463b; }
+.information-date { font-size: .8rem; padding: .3rem 0; }
+.information-message { padding: 1rem 0; }
 
 /**
  * ****************************************************************************
@@ -295,26 +324,25 @@ form .actions { margin-top: 2rem; }
  */
 
 .letters textarea { resize: vertical; }
-.letter-notice { padding: .85rem 1rem; border-left: .25rem solid var(--accent); background: var(--tint); }
-
-/* 新着の私書 */
 .letter-list { padding: 0; list-style: none; }
-.letter-list li { display: flex; gap: .2rem 1rem; flex-wrap: wrap; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid var(--line); }
-.letter-list span, .letter-list time { font-size: .92rem; color: var(--muted); }
+table.letter-list { min-width: 48rem; }
+.letter-notice { margin: 1rem 0; }
 
-/* 私書本文 */
-.letter-message { padding: 1rem; margin: 1rem 0; background: #f8f8ff; border: 1px dotted #746c74; }
-.letter-message h2 { padding: .5rem; background: #746c74; color: white; }
-.letter-message dl { display: grid; grid-template-columns: 5rem minmax(0, 1fr); font-size: .95rem; }
-.letter-message dt { color: var(--muted); }
-.letter-message dd { margin: 0; }
-.letter-body { white-space: normal; overflow-wrap: anywhere; }
-.letter-message:target { background: var(--tint); }
+/* 私書本文と出力HTML */
+.letter-message { margin: .5rem auto; padding: 2rem; background: #f8f8ff; border: 1px solid #746c74; border-radius: .3rem; }
+.letter-message dl { display: grid; grid-template-columns: 10rem minmax(0, 1fr); margin: 0; }
+.letter-message dt, .letter-message dd { padding: .3rem .5rem; margin: .25rem 0; border-bottom: 1px dotted #746c74; }
+.letter-message dt { font-weight: bold; }
+.letter-message h2 { padding: 1rem 0 0; }
+.letter-body { padding: 1rem 0; overflow-wrap: anywhere; }
+.letter-message:target { outline: 2px solid var(--line); }
 
-/* ダウンロード用の私書一覧 */
-.letter-index { border-collapse: collapse; width: 100%; }
-.letter-index th, .letter-index td { padding: .45rem; text-align: left; border-bottom: 1px solid var(--line); }
-.letter-index th { background: #bccc9c; color: #61694d; }
+/* 出力した私書の末尾には、索引で選んだ行に戻るリンクを1つだけ表示する。 */
+.letter-export:has(> .letter-message) { display: flex; flex-direction: column; }
+.letter-export > .letter-message { margin-inline: 0; }
+.letter-export > .page-back-wrap { display: none; order: 1; }
+.letter-export > .letter-message:target + .page-back-wrap,
+.letter-export:not(:has(> .letter-message:target)) > .page-back-wrap:last-child { display: flex; }
 
 /* 公開一覧・受信箱・送信箱 */
 .letter-list th { background: #bccc9c; color: #61694d; }
@@ -331,16 +359,17 @@ form .actions { margin-top: 2rem; }
 .room-list { list-style: none; padding: 0; }
 .room-list li { margin-block: 1rem; }
 .history-list th { background: #fff4db; color: #392c1f; }
-.room-links { padding: .2rem; border-bottom: 1px solid; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1rem; }
-.room-type { background: #e9dfe5; color: var(--ink); padding: .15rem .55rem; font-size: .8rem; }
-.separate-window { margin-left: auto; font-size: .85rem; }
-.room-participants, .history-list time { color: var(--muted); font-size: .9rem; }
-.room-participants { margin-top: .45rem; }
+.room-links { font-weight: bold; padding: .2rem; border-bottom: 1px solid; }
+.room-participants { margin: .2rem; }
+.room-participants :is(.keyword-member, .participant) {
+  display: inline-block; font-size: .8rem; padding: .2rem; border-radius: .2rem; margin-right: .5rem;
+}
+.history-list { min-width: 50rem; }
+.history-list th:nth-last-child(2) { width: 15rem; }
 
 /* ルーム管理 */
-.page .room-admin-table th { background: #e9dfe5; }
-.room-actions { display: flex; flex-wrap: wrap; gap: .2rem .85rem; }
-.room-actions a { white-space: nowrap; }
+.room-admin-table th:nth-last-child(-n+2) { width: 7rem; }
+.page .room-admin-table th { background: #e9dfe5; color: #392c1f; }
 
 /**
  * ****************************************************************************
@@ -354,8 +383,8 @@ form .actions { margin-top: 2rem; }
 .site-top :is(.information-news, .letter-list) { margin: 0; padding: 0; }
 .site-top :is(.news-row, .information-news li, .letter-list li) {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+  flex-wrap: nowrap;
+  align-items: stretch;
   margin: .5rem;
   padding: 0;
   gap: 0;
@@ -372,7 +401,12 @@ form .actions { margin-top: 2rem; }
   order: -2; min-width: 3rem; text-align: right;
   background: var(--number); color: white; border: none;
 }
-.site-top time { order: -1; flex-basis: 11rem; }
+.site-top time { order: -1; flex: 0 0 11rem; }
+.site-top .news-row > a:nth-of-type(2), .site-top .letter-list li > span { flex: 0 0 11rem; }
+.site-top .letter-title, .site-top .information-news a:last-child, .site-top .news-row a:nth-of-type(3) {
+  flex: 1; min-width: 0; margin-right: 2rem;
+}
+.page.site-top h2 a:hover { text-decoration: none; }
 
 /* 新着情報の番号の配色 */
 .site-top :is(.news-row, li):nth-child(10n+1) { --number: #969283; }

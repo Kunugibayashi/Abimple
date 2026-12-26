@@ -7,7 +7,7 @@ $warehouse = new LogWarehouse($database);
 $id = (int) filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 $action = 'archive_delete_' . $id;
 $record = $warehouse->find($id);
-$message = $record ? '' : 'ログが存在しません。';
+$message = $record ? '' : LogWarehouse::NOT_FOUND_MESSAGE;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   Csrf::verify($action);
   $message = $warehouse->delete($id);

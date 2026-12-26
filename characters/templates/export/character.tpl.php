@@ -12,9 +12,9 @@
 </head>
 <body>
   <main class="page">
-    <h1><?= h($character['full_name']) ?></h1>
+    <h1>名簿参照</h1>
     <?php Template::render('characters/templates/parts/profile', compact('character', 'fields')); ?>
-    <a href="index.html">一覧に戻る</a>
+    <div class="page-back-wrap"><a href="index.html">一覧に戻る</a></div>
   </main>
 </body>
 </html>

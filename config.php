@@ -12,7 +12,7 @@ const SITE_ROOT = '/Abimple';
 const ADMIN_USERNAME = '';
 
 // CSS・JavaScript・ベル音の更新時に値を変更してください。
-const SITE_UPDATE = '202612261050';
+const SITE_UPDATE = '202612261702';
 
 // サイト本体のデザインテーマ（css/themes/ 内のファイル名を拡張子なしで指定。例：template1、template2）
 const SITE_TEMPLATE = 'template1';

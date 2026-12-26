@@ -13,9 +13,9 @@ if (!$letters): ?>
       ?>
       <li>
         <a class="news-id" href="<?= h(siteUrl('letters/src/' . $url)) ?>"><?= h($letter['id']) ?></a>
+        <span aria-label="宛先"><?= h($letter['to_full_name']) ?></span>
+        <span aria-label="差出人"><?= h($letter['from_full_name']) ?></span>
         <a class="letter-title" href="<?= h(siteUrl('letters/src/' . $url)) ?>"><?= h($letter['title']) ?></a>
-        <span>宛先　<?= h($letter['to_full_name']) ?></span>
-        <span>差出人　<?= h($letter['from_full_name']) ?></span>
         <?php Template::render('letters/templates/parts/date', compact('letter')); ?>
       </li>
     <?php endforeach; ?>

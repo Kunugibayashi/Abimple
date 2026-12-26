@@ -10,16 +10,18 @@
 ?>
 <section class="panel">
   <h1>ルーム管理　<?= h($context->directory) ?></h1>
+  <p>部屋の文字色や背景色は管理画面には反映されません。</p>
   <p>作成日　<?php Template::render('templates/parts/date', ['date' => $settings['created_at']]); ?>
    　更新日　<?php Template::render('templates/parts/date', ['date' => $settings['updated_at']]); ?></p>
   <?php require $context->part('extensions'); ?>
-  <p><a href="<?= h($context->url('admin_room_log', 'download')) ?>">ルームログ全出力</a>
-     <a href="<?= h($context->url('admin_whisper_log', 'download')) ?>">ささやきログ全出力</a></p>
+  <h2>ログ取得</h2>
+  <p><a class="button download-button" href="<?= h($context->url('admin_room_log', 'download')) ?>">ルームログ全出力</a></p>
+  <p>このルームのDBに残っているログを、ささやきを除いてすべてダウンロードします。<br>
+    ログ出力に失敗した場合などに使用してください。負荷が高いため、短時間に連続で行わないでください。</p>
+  <p><a class="button download-button" href="<?= h($context->url('admin_whisper_log', 'download')) ?>">ささやきログ全出力</a></p>
+  <p>このルームのDBに残っている全ユーザーのささやきをダウンロードします。<br>
+    管理者がささやきを閲覧できることを、利用者に事前にお知らせください。</p>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
-  <nav class="actions">
-    <a href="<?= h($context->url('room_top')) ?>">トップへ</a>
-    <a href="<?= h(siteUrl('chat_rooms/src/list.php')) ?>">管理一覧へ</a>
-  </nav>
   <h2>入室者一覧</h2>
   <?php if (!$members): ?><p>なし</p><?php endif; ?>
   <?php foreach ($members as $member): ?>
@@ -45,8 +47,25 @@
   <h2>ルーム設定</h2>
   <form method="post" class="room-settings">
     <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
-    <label>ルームタイトル<input name="title" maxlength="100" value="<?= h($settings['title']) ?>"></label>
-    <label>説明<textarea name="guide" rows="4" maxlength="2000"><?= h($settings['guide']) ?></textarea></label>
+    <label>ルームタイトル<span class="required">必須</span><input name="title" maxlength="100" value="<?= h($settings['title']) ?>"><small>最大100文字</small></label>
+    <label>説明<span class="required">必須</span><textarea name="guide" rows="4" maxlength="2000"><?= h($settings['guide']) ?></textarea><small>最大2000文字</small></label>
+    <?php
+    $themeNames = [
+      'top' => ['default' => 'デフォルト', 'template_1' => 'シンプル四角', 'template_2' => 'シンプル背景あり', 'template_3' => 'シンプル四角背景あり'],
+      'log' => ['default' => 'デフォルト', 'template_1' => '背景色なし情報量重視'],
+    ];
+    ?>
+    <div class="settings-pair">
+      <?php foreach (['top' => 'トップ用テーマ', 'log' => 'ログ用テーマ'] as $type => $label): ?>
+        <label><?= h($label) ?>
+          <select name="<?= h($type) ?>_theme">
+            <?php foreach (Room::themes($context, $type) as $theme): ?>
+              <option value="<?= h($theme) ?>"<?= $settings[$type . '_theme'] === $theme ? ' selected' : '' ?>><?= h($themeNames[$type][$theme] ?? $theme) ?></option>
+            <?php endforeach; ?>
+          </select>
+        </label>
+      <?php endforeach; ?>
+    </div>
     <label>自由設定
       <select name="allow_free_settings">
         <option value="0"<?= !$settings['allow_free_settings'] ? ' selected' : '' ?>>許可しない</option>
@@ -60,34 +79,26 @@
         <?php endforeach; ?>
       </select>
     </label>
+    <p class="note">公開ルームは入室キーワードが不要です。全員が退室すると、今回のログをログ倉庫に保存します。<br>
+      キーワードルームは空室時に管理ユーザーのみキーワードを設定できます。全員が退室してもキーワードとログは残ります。<br>
+      シークレット部屋は空室時に利用者がキーワードを設定できます。全員が退室すると、ログを削除し、キーワードをリセットします。</p>
     <p class="note">公開区分を変更しても過去のログやキーワードは削除されません。公開に変更すると、それまでの通常発言も公開対象になります。</p>
     <label>自動退室までの時間（分）<small>0で無効</small>
       <input name="auto_exit_minutes" inputmode="numeric" value="<?= h($settings['auto_exit_minutes']) ?>">
     </label>
     <div class="settings-pair">
-      <?php foreach (['top' => 'トップ用テーマ', 'log' => 'ログ用テーマ'] as $type => $label): ?>
-        <label><?= h($label) ?>
-          <select name="<?= h($type) ?>_theme">
-            <?php foreach (Room::themes($context, $type) as $theme): ?>
-              <option<?= $settings[$type . '_theme'] === $theme ? ' selected' : '' ?>><?= h($theme) ?></option>
-            <?php endforeach; ?>
-          </select>
-        </label>
-      <?php endforeach; ?>
+      <label>文字色 <span class="color-fields"><?php Template::render('templates/parts/color', [
+        'name' => 'color', 'value' => $settings['color'], 'label' => '文字色',
+      ]); ?></span></label>
+      <label>背景色 <span class="color-fields"><?php Template::render('templates/parts/color', [
+        'name' => 'background_color', 'value' => $settings['background_color'], 'label' => '背景色',
+      ]); ?></span></label>
     </div>
-    <div class="settings-pair">
-      <label>文字色 <?php Template::render('templates/parts/color', [
-      'name' => 'color', 'value' => $settings['color'], 'label' => '文字色',
-    ]); ?></label>
-      <label>背景色 <?php Template::render('templates/parts/color', [
-      'name' => 'background_color', 'value' => $settings['background_color'], 'label' => '背景色',
-    ]); ?></label>
-    </div>
+    <p class="note">色の部分をクリックして選択するか、半角でカラーコード（例　#ffffff）を入力してください。</p>
     <label>背景画像のパスまたはHTTPSのURL
       <input name="background_image" maxlength="1000" value="<?= h($settings['background_image']) ?>">
       <small>例）<?= h(siteUrl('assets/images/sample.jpg')) ?></small>
     </label>
-    <label>追加CSS<textarea name="room_css" rows="5" maxlength="10000"><?= h($settings['room_css']) ?></textarea></label>
     <h2>おみくじ・山札</h2>
     <p class="note">結果を本人だけに表示する場合も、引いたことは全員に伝わります。</p>
     <input type="hidden" name="deck_snapshot" value="<?= h($deckSnapshot) ?>">
@@ -124,15 +135,20 @@
         <output class="game-preview" aria-live="polite"></output>
       </fieldset>
     <?php endforeach; ?>
+    <label>追加CSS<textarea name="room_css" rows="5" maxlength="10000"><?= h($settings['room_css']) ?></textarea></label>
+    <p class="note">このルームのチャット画面やルームトップ、出力ログに適用するCSSを記述します。最大10000文字。「&lt;」は使用できません。</p>
     <button type="submit">保存する</button>
   </form>
-  <p class="note">管理者がささやきを閲覧できることを、利用者に事前にお知らせください。</p>
   <h2>ルーム内のログ</h2>
   <?php if ($members): ?>
     <p>入室者がいるため、ログは削除できません。</p>
   <?php else: ?>
     <a href="<?= h($context->url('delete_logs')) ?>">ルーム内のログを全件削除</a>
   <?php endif; ?>
+  <nav class="page-back-wrap">
+    <a class="button" href="<?= h($context->url('room_top')) ?>">トップへ</a>
+    <a class="button" href="<?= h(siteUrl('chat_rooms/src/list.php')) ?>">管理一覧へ</a>
+  </nav>
 </section>
 <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/admin.js'))) ?>"></script>
 <script src="<?= h(assetUrl(siteUrl('assets/js/color.js'))) ?>"></script>

@@ -3,19 +3,28 @@
 ?>
 <section class="panel">
   <h1>ユーザー管理</h1>
+  <?php if (Administrator::isAdmin($account)): ?>
+    <p>管理ユーザーでログインしています。<br>
+      管理ユーザーは<strong class="point">管理者以外のすべてのユーザーの「削除」が可能</strong>です。</p>
+  <?php endif; ?>
+  <p>ユーザーは「削除」のみ可能です。</p>
   <?php if ($account): ?>
-    <dl class="account-details">
-      <dt>ID</dt><dd><?= h($account['id']) ?></dd>
-      <dt>ユーザー名</dt><dd><?= h($account['user_name']) ?></dd>
-      <dt>作成日</dt><dd><?php Template::render('templates/parts/date', ['date' => $account['created_at']]); ?></dd>
-      <dt>更新日</dt><dd><?php Template::render('templates/parts/date', ['date' => $account['updated_at']]); ?></dd>
-    </dl>
-    <nav class="actions">
-      <a href="<?= h(siteUrl('characters/src/my_list.php')) ?>">名簿管理</a>
-      <?php if (!Administrator::isAdmin($account)): ?>
-        <a href="delete.php?id=<?= h($account['id']) ?>">ユーザー削除</a>
-      <?php endif; ?>
-    </nav>
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead><tr><th class="cell-action">操作</th><th class="cell-id">id</th><th>ユーザー名</th><th class="cell-date">作成日</th><th class="cell-date">更新日</th></tr></thead>
+        <tbody><tr>
+          <td>
+            <?php if (!Administrator::isAdmin($account)): ?>
+              <a class="button warning" href="delete.php?id=<?= h($account['id']) ?>">削除</a>
+            <?php endif; ?>
+          </td>
+          <td><?= h($account['id']) ?></td>
+          <td><?= h($account['user_name']) ?></td>
+          <td><?php Template::render('templates/parts/date', ['date' => $account['created_at']]); ?></td>
+          <td><?php Template::render('templates/parts/date', ['date' => $account['updated_at']]); ?></td>
+        </tr></tbody>
+      </table>
+    </div>
   <?php else: ?>
     <p>ユーザー情報がありません。</p>
   <?php endif; ?>

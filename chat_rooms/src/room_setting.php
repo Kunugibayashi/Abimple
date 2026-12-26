@@ -22,4 +22,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $values = $changes ?? $settings;
 $top = $repository->top(true);
-Room::render('room_setting', compact('top', 'settings', 'values', 'context', 'tokenName', 'errors', 'success'));
+$isAdmin = Administrator::isAdmin($auth->currentUser());
+Room::render('room_setting', compact('isAdmin', 'top', 'settings', 'values', 'context', 'tokenName', 'errors', 'success'));

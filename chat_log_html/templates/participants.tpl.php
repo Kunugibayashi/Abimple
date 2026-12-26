@@ -13,7 +13,13 @@ if ($valid) {
   }
 }
 if ($valid) {
-  Template::render('chat_rooms/templates/parts/participants', ['participants' => $members, 'link' => false]);
+  ?>
+  <div class="archive-names">
+    <?php Template::render('chat_rooms/templates/parts/participants', [
+      'participants' => $members, 'link' => false, 'separator' => '',
+    ]); ?>
+  </div>
+  <?php
 } else {
   echo h($stored);
 }

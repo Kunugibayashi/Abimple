@@ -80,12 +80,12 @@ final class Character
     }
     $repository = new CharacterRepository($database);
     if ($personal) {
-      $fields = array_intersect_key(self::fields(null), array_flip(['color', 'background_color', 'comment']));
+      $fields = array_intersect_key(self::fields(null), array_flip(['full_name', 'color', 'background_color', 'comment']));
     }
     [$characters, $pageCount, $total] = $repository->search($personal ? $user['id'] : null, $criteria, $page);
     $ownerNames = $admin ? $repository->ownerNames(array_column($characters, 'user_id')) : [];
     ListNavigation::remember('characters', $personal ? 'my_list' : 'list', $page);
-    $title = $personal ? '自分の名簿一覧' : '名簿';
+    $title = $personal ? '名簿一覧' : '名簿';
     Template::page($title, 'characters/templates/list', compact(
       'title', 'personal', 'user', 'characters', 'fields', 'criteria', 'page', 'pageCount', 'total',
       'searchFields', 'ownerNames', 'admin'
@@ -94,7 +94,7 @@ final class Character
 
   public static function display(DatabaseInterface $database, Auth $auth, string $action): void
   {
-    $title = ['signup' => '名簿登録', 'edit' => '名簿編集', 'delete' => '名簿削除', 'view' => '名簿詳細'][$action];
+    $title = ['signup' => '名簿登録', 'edit' => '名簿更新', 'delete' => '名簿削除', 'view' => '名簿参照'][$action];
     $user = $action === 'view' ? $auth->currentUser() : $auth->requireUser();
     $fields = self::fields($user);
     $repository = new CharacterRepository($database);

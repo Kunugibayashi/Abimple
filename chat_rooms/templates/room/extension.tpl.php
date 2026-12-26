@@ -21,8 +21,11 @@
     <?php require $context->part('chat_form'); ?>
     <?php require $context->part('exit_form'); ?>
     <section class="extension-panel"><?= $extensions[0]['html'] ?></section>
-    <div id="id-room-live">
-      <?php require $context->part('live'); ?>
+    <div class="chat-output">
+      <h2 class="log-heading" id="id-room-log-heading"><?php require $context->part('guide'); ?></h2>
+      <div id="id-room-live">
+        <?php require $context->part('live'); ?>
+      </div>
     </div>
   </main>
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/chat_log.js'))) ?>"></script>

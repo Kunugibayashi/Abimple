@@ -6,4 +6,4 @@ $variables = [];
 foreach (Character::diceFields() as $label) {
   $variables[] = '{' . $label . '}';
 }
-Template::page('ダイス記載', 'manual/templates/dice_info', compact('variables'));
+Template::page('Chatダイスについて', 'manual/templates/dice_info', compact('variables'));

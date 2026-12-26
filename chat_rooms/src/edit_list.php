@@ -6,4 +6,5 @@ require_once dirname(__DIR__) . '/init.php';
 $user = $auth->requireUser();
 [$characterId, $visitId] = RoomEntry::visit();
 $data = $entries->operate($user, $characterId, $visitId, 'edit_list');
-Room::render('edit_list', $data + compact('context', 'characterId', 'visitId'));
+$isAdmin = Administrator::isAdmin($user);
+Room::render('edit_list', $data + compact('isAdmin', 'context', 'characterId', 'visitId'));

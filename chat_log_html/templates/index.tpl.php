@@ -4,20 +4,29 @@
 ?>
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><title><?= h(SITE_TITLE) ?>　ログ倉庫</title>
+<head><meta charset="utf-8"><title><?= h(SITE_TITLE) ?>　ログ一覧</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <style>
-    body { color: #000; background: #fff; margin: 0; font: 1rem/1.6 sans-serif; }
+    body { color: #000; background: #fff; margin: 0; padding: 2rem; font: 1rem/1.6 sans-serif; }
     h1 { margin: 0; padding: .6rem; background: #696969; color: #fff; font-size: 1.1rem; }
-    table { width: 100%; border-collapse: collapse; }
+    table { table-layout: fixed; margin: 1rem 0; width: 100%; border-collapse: collapse; }
     th { background: #c0c0c0; }
     th, td { text-align: left; padding: .5rem; overflow-wrap: anywhere; }
-    tbody tr:nth-child(odd) { background: #f5f5f5; }
-    .participant { display: inline-block; padding-inline: .25rem; }
+    th:first-child { width: 12rem; }
+    th:nth-child(2) { width: 20rem; }
+    td { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (max-width: 46rem) {
+      body { padding: .5rem; }
+      table { table-layout: auto; }
+      td { white-space: normal; }
+    }
+    tbody tr:nth-child(even) { background: #f5f5f5; }
+    .archive-names { display: flex; flex-wrap: wrap; gap: .5rem; white-space: normal; }
+    .participant { max-width: 100%; box-sizing: border-box; padding: .2rem; border-radius: .2rem; }
   </style>
 </head>
 <body>
-  <h1><?= h(SITE_TITLE) ?>　ログ倉庫</h1>
+  <h1><?= h(SITE_TITLE) ?>　ログ一覧</h1>
   <table>
     <thead><tr><th>作成日</th><th>ルーム</th><th>参加者</th></tr></thead>
     <tbody>

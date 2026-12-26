@@ -53,6 +53,7 @@ final class Letter
 
   private static function send(LetterRepository $repository, CharacterRepository $characters, array $user): void
   {
+    $isAdmin = Administrator::isAdmin($user);
     $recipientId = self::getId('to_character_id');
     $recipient = $recipientId ? $characters->find($recipientId) : null;
     if (!$recipient) {
@@ -63,7 +64,7 @@ final class Letter
     if (!$senders) {
       http_response_code(400);
       Template::page('私書送信', 'letters/templates/send', [
-        'senders' => [], 'errors' => ['私書を使用する場合は、キャラクター登録を行ってください。'], 'success' => '',
+        'isAdmin' => $isAdmin, 'senders' => [], 'errors' => ['私書を使用する場合は、キャラクター登録を行ってください。'], 'success' => '',
       ]);
       return;
     }
@@ -99,26 +100,27 @@ final class Letter
       }
     }
     Template::page('私書送信', 'letters/templates/send', compact(
-      'recipient', 'senders', 'senderId', 'title', 'message', 'errors', 'success', 'tokenName'
+      'isAdmin', 'recipient', 'senders', 'senderId', 'title', 'message', 'errors', 'success', 'tokenName'
     ));
   }
 
   private static function showPublic(LetterRepository $repository, ?array $user, string $action): void
   {
+    $isAdmin = Administrator::isAdmin($user);
     if ($action === 'public_list') {
       $page = min(1000000, max(1, self::getId('page')));
       [$letters, $pageCount, $total] = $repository->getPublicList($page);
       ListNavigation::remember('letters', 'public_list', $page);
-      Template::page('公開私書一覧', 'letters/templates/public/list', compact('letters', 'page', 'pageCount', 'total'));
+      Template::page('公開私書一覧', 'letters/templates/public/list', compact('isAdmin', 'letters', 'page', 'pageCount', 'total'));
       return;
     }
     $letters = $repository->getHistory(self::getId('to_character_id'));
-    $isAdmin = Administrator::isAdmin($user);
     Template::page('公開私書詳細', 'letters/templates/public/view', compact('letters', 'isAdmin'));
   }
 
   private static function showBox(LetterRepository $repository, array $user, string $action): void
   {
+    $isAdmin = Administrator::isAdmin($user);
     $isInbox = str_starts_with($action, 'inbox_');
     $box = $isInbox ? 'inbox' : 'outbox';
     $heading = $isInbox ? '受信箱' : '送信箱';
@@ -129,7 +131,7 @@ final class Letter
     }
     if (str_ends_with($action, '_my_list')) {
       $letters = iterator_to_array($repository->getPersonal($isInbox, $user['id']));
-      Template::page($heading, 'letters/templates/list', compact('letters', 'heading', 'box', 'isInbox'));
+      Template::page($heading, 'letters/templates/list', compact('isAdmin', 'letters', 'heading', 'box', 'isInbox'));
       return;
     }
 
@@ -153,7 +155,7 @@ final class Letter
       $success = '削除しました。';
     }
     Template::page($heading, 'letters/templates/view', compact(
-      'heading', 'box', 'isInbox', 'isDelete', 'letter', 'canReply', 'tokenName', 'success'
+      'isAdmin', 'heading', 'box', 'isInbox', 'isDelete', 'letter', 'canReply', 'tokenName', 'success'
     ));
   }
 }

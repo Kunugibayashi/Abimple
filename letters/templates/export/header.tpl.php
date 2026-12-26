@@ -10,5 +10,5 @@
   <?php Template::render('templates/parts/export_styles'); ?>
 </head>
 <body>
-  <main class="page letters">
+  <main class="page letters letter-export">
     <h1><?= h(SITE_TITLE) ?>　<?= h($heading) ?></h1>

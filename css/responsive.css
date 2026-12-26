@@ -1,3 +1,11 @@
+/* ログ倉庫を表で表示する間も、参加者の欄に幅を残す。 */
+@media (46rem < width <= 66rem) {
+  .archive-list .cell-action { width: 6rem; }
+  .archive-list .cell-id { width: 3.5rem; }
+  .archive-list th:nth-last-child(3) { width: 22%; }
+  .archive-list th:last-child { width: 5rem; }
+}
+
 @media (max-width: 46rem) {
   /* 一覧を表示するフレームの幅に合わせ、参加者には1行分の幅を確保する。 */
   .archive-list, .archive-list tbody { display: block; }
@@ -6,16 +14,17 @@
     display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1rem;
     margin-block: 1rem; padding: .8rem; border: 1px solid var(--line); border-radius: .4rem;
   }
-  .archive-list td { display: block; min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+  .archive-list td { display: block; white-space: normal; min-width: 0; padding: 0; border: 0; overflow-wrap: anywhere; }
   .archive-list .archive-date, .archive-list .archive-room, .archive-list .archive-members { flex: 0 0 100%; }
   .archive-date { font-size: .875rem; color: var(--muted); }
   .archive-room { font-weight: bold; }
   .archive-members::before { content: "参加者："; font-weight: bold; }
-  .archive-members .participant { display: inline-block; max-width: 100%; vertical-align: top; }
+  .archive-names { margin-top: .25rem; }
   .archive-id::before { content: "ID "; }
   .archive-download { margin-inline-start: auto; }
 
-  .page { padding: .5rem; }
+  .installation-manual, .page:has(.archive-list) { padding: .5rem; }
+  .site-top :is(.news-row, .information-news li, .letter-list li) { flex-wrap: wrap; }
   .page form { padding: 1rem; }
   .site {
     grid-template-areas: "header" "menu" "frame" "footer";
@@ -35,4 +44,14 @@
   .menu-items > * { padding: .25rem 0; }
   .site footer { padding: .3rem .5rem; }
   .copyright { margin-top: .2rem; }
+}
+
+@media (max-width: 480px) {
+  .site-top :is(.news-row, .information-news li, .letter-list li) { flex-direction: column; align-items: stretch; }
+  .page.site-top :is(.news-row, .information-news li, .letter-list li) > :is(a, span, time) { flex: auto; }
+  .site-top :is(.news-row, .information-news li, .letter-list li) > .news-id { align-self: flex-start; }
+  .profile, .letter-message dl { grid-template-columns: minmax(0, 1fr); }
+  .profile dd { border-left: 1px solid #746c74; }
+  .letter-message { padding: 1rem; }
+  .letter-message dt { border: 0; }
 }

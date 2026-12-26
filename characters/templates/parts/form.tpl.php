@@ -14,13 +14,19 @@
       ]); ?>
       <?php continue; ?>
     <?php endif; ?>
-    <label><?= h($label) ?><?php if ($key === 'full_name'): ?><span class="required">必須</span><?php endif; ?>
+    <label><?= h($label) ?><?php if ($key === 'full_name'): ?><span class="required">必須</span><?php else: ?><span class="optional">任意</span><?php endif; ?>
+      <?php if (Character::isLongText($key)): ?><span class="html-mark">HTML可</span><?php endif; ?>
       <?php if (Character::isLongText($key)): ?>
         <textarea name="<?= h($key) ?>" rows="5"><?= h($character[$key] ?? '') ?></textarea>
       <?php elseif (in_array($key, ['color', 'background_color'], true)): ?>
-        <?php Template::render('templates/parts/color', ['name' => $key, 'value' => $character[$key], 'label' => $label]); ?>
+        <span class="color-fields"><?php Template::render('templates/parts/color', ['name' => $key, 'value' => $character[$key], 'label' => $label]); ?></span>
       <?php else: ?>
         <input name="<?= h($key) ?>" value="<?= h($character[$key] ?? '') ?>" maxlength="<?= h($limit) ?>">
+      <?php endif; ?>
+      <?php if (in_array($key, ['color', 'background_color'], true)): ?>
+        <small>文字色コードを入力。右側アイコンで色選択できます。</small>
+      <?php elseif (!Character::isLongText($key) && $key !== 'comment'): ?>
+        <small>最大 <?= h($limit) ?> 文字</small>
       <?php endif; ?>
     </label>
     <?php if ($key === 'comment'): ?>
@@ -28,17 +34,18 @@
     <?php elseif (Character::isLongText($key)): ?>
       <small>最大 <?= h($limit) ?> 文字。<?php Template::render('templates/parts/html_help'); ?></small>
     <?php endif; ?>
-  <?php endforeach; ?>
-  <?php if ($imageEnabled): ?>
-    <?php if ($action === 'edit' && $character['image_file'] !== ''): ?>
-      <img class="portrait" alt="登録済みの画像" src="profile_image.php?file=<?= h($character['image_file']) ?>">
-      <label><input type="checkbox" name="delete_image" value="1">画像を削除</label>
+    <?php if ($key === 'background_color' && $imageEnabled): ?>
+      <?php if ($action === 'edit' && $character['image_file'] !== ''): ?>
+        <img class="portrait" alt="登録済みの画像" src="profile_image.php?file=<?= h($character['image_file']) ?>">
+        <label><input type="checkbox" name="delete_image" value="1">画像ファイルを削除する</label>
+      <?php endif; ?>
+      <label>名簿画像<span class="optional">任意</span>
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+        <small>画像サイズは最大 <?= h(CHARACTER_IMAGE_LIMIT / 1048576) ?> MBです。JPEG・PNG・WebP・GIFに対応しています。
+          <?php if ($action === 'edit'): ?>削除せずにファイルを選択した場合は上書きされます。<?php endif; ?></small>
+      </label>
     <?php endif; ?>
-    <label>プロフィール画像
-      <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
-      <small>JPEG・PNG・WebP・GIF（最大 <?= h(CHARACTER_IMAGE_LIMIT) ?> バイト）</small>
-    </label>
-  <?php endif; ?>
+  <?php endforeach; ?>
   <button type="submit"><?= $action === 'signup' ? '登録' : '更新' ?></button>
 </form>
 <script src="<?= h(assetUrl(siteUrl('assets/js/color.js'))) ?>"></script>

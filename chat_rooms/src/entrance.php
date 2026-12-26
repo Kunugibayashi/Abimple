@@ -8,5 +8,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
   exit;
 }
 Template::page('チャットルーム一覧', 'chat_rooms/templates/entrance', [
+  'isAdmin' => Administrator::isAdmin($auth->currentUser()),
   'rooms' => (new RoomsRepository($database))->getPublished(),
 ]);

@@ -3,13 +3,19 @@
 /** @var bool $isAdmin */
 ?>
 <article class="panel information">
-  <h1><?= h($post['title']) ?></h1>
-  <p class="note">作成日　<?php Template::render('information/templates/parts/date', compact('post')); ?></p>
-  <div class="information-message"><?= InformationMessage::format($post['message']) ?></div>
-  <div class="actions">
-    <a href="list.php">一覧に戻る</a>
-    <?php if ($isAdmin): ?>
+  <h1>お知らせ</h1>
+  <?php if ($isAdmin): ?><p>管理ユーザーでログインしています。</p><?php endif; ?>
+  <div class="information-view">
+    <h2><?= h($post['title']) ?></h2>
+    <div class="information-date"><?php Template::render('information/templates/parts/date', compact('post')); ?></div>
+    <div class="information-message"><?= InformationMessage::format($post['message']) ?></div>
+  </div>
+  <?php if ($isAdmin): ?>
+    <div class="actions">
       <?php Template::render('information/templates/parts/actions', compact('post')); ?>
-    <?php endif; ?>
+    </div>
+  <?php endif; ?>
+  <div class="page-back-wrap">
+    <a class="button" href="list.php">一覧に戻る</a>
   </div>
 </article>

@@ -3,20 +3,20 @@
 /** @var string $tokenName */
 /** @var string[] $errors */
 /** @var string $success */
+$showForm = $success === '' && !$errors;
 ?>
 <section class="panel">
-  <h1>入退室履歴の削除確認</h1>
+  <h1>チャットルーム入退室履歴削除</h1>
+  <p>管理ユーザーでログインしています。</p>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
-  <?php if ($success === '' && !$errors): ?>
-    <p>この履歴を削除しますか？</p>
-    <p><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?>
-      <strong><?= h($record['room_title']) ?></strong>　<?= h($record['message']) ?></p>
-    <form method="post" class="actions">
+  <?php if ($showForm): ?>
+    <p><strong class="point"><?= h($record['room_title']) ?>：<?= h($record['message']) ?></strong> を削除します。</p>
+    <form method="post" class="confirmation">
       <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
-      <button type="submit">削除する</button>
-      <a href="entry_exit_history_list.php">取り消す</a>
+      <button type="submit" class="warning">はい</button>
     </form>
-  <?php else: ?>
-    <a href="entry_exit_history_list.php">履歴に戻る</a>
   <?php endif; ?>
+  <div class="page-back-wrap">
+    <a class="button" href="entry_exit_history_list.php">一覧に戻る</a>
+  </div>
 </section>

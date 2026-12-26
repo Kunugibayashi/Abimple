@@ -18,7 +18,6 @@
   <main class="room-top chat-layout">
     <div class="chat-controls" id="id-chat-controls">
       <header class="room-title chat-title">
-        <span><?= h($entry['full_name']) ?> で入室中</span>
         <h1><?php require $context->part('guide'); ?></h1>
         <?php require $context->part('exit_form'); ?>
       </header>
@@ -32,19 +31,16 @@
         <?php require $context->part('dice'); ?>
         <?php require $context->part('omikuji'); ?>
         <?php require $context->part('deck'); ?>
-        <?php foreach (Room::GAMES as $key => $label): ?>
-          <?php if ($settings[$key . '_enabled'] && $settings[$key . '_type'] === 1): ?>
-            <small>枠ありボタンはささやきで表示されます</small>
-            <?php break; ?>
-          <?php endif; ?>
-        <?php endforeach; ?>
       </section>
     </div>
     <div id="id-chat-divider" class="chat-divider" role="separator" tabindex="0"
          aria-orientation="horizontal" aria-controls="id-chat-controls" aria-label="発言欄の高さ"
          title="上下にドラッグ、または上下キーで高さを変更"></div>
-    <div id="id-room-live">
-      <?php require $context->part('live'); ?>
+    <div class="chat-output">
+      <h2 class="log-heading" id="id-room-log-heading"><?php require $context->part('guide'); ?></h2>
+      <div id="id-room-live">
+        <?php require $context->part('live'); ?>
+      </div>
     </div>
   </main>
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/chat_log.js'))) ?>"></script>

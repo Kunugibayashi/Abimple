@@ -31,9 +31,9 @@ updateSpeakLabel();
 function updateRecipients(people) {
   if (!recipient) return;
   const current = recipient.value;
-  const options = [new Option('全員に発言', '0')];
+  const options = [new Option('なし', '0')];
   for (const person of people) {
-    options.push(new Option('ささやき　' + person.full_name, String(person.character_id)));
+    options.push(new Option(person.full_name, String(person.character_id)));
   }
   // 選択中の相手が退室しても、全員向けの送信に切り替えない。
   const hasRecipient = options.some(option => option.value === current);

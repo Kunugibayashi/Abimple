@@ -4,13 +4,16 @@
 <section class="panel">
   <h1>ログアウト</h1>
   <?php if ($user): ?>
-    <p><?= h($user['user_name']) ?> さん、ログアウトしますか？</p>
-    <form method="post" target="_top">
+    <?php if (Administrator::isAdmin($user)): ?><p>管理ユーザーでログインしています。</p><?php endif; ?>
+    <p><?= h($user['user_name']) ?>からログアウトします。よろしいですか？</p>
+    <form class="confirmation" method="post" target="_top">
       <input type="hidden" name="token" value="<?= h(Csrf::token('logout')) ?>">
-      <button type="submit">ログアウト</button>
+      <button type="submit" class="warning">はい</button>
     </form>
   <?php else: ?>
     <p>ログアウトしました。</p>
-    <a class="button" target="_top" href="<?= h(siteUrl('')) ?>">サイトトップへ</a>
+    <div class="page-back-wrap">
+      <a class="button" target="_top" href="<?= h(siteUrl('')) ?>">サイトトップへ</a>
+    </div>
   <?php endif; ?>
 </section>

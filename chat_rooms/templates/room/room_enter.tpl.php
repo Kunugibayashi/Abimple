@@ -15,13 +15,14 @@
 <body class="room">
   <main class="room-top">
     <div class="watch-controls">
-      <h1><?php require $context->part('guide'); ?>　入室</h1>
+      <h1>入室キャラクター選択</h1>
+      <p>同じブラウザで複数の入室画面を開いた場合は、同じキャラクターでの重複入室にご注意ください。エラーとなった場合は画面を更新するか、前のページに戻ってください。</p>
       <?php if ($here): ?>
         <p>すでに『<?= h(implode('』『', $here)) ?>』で入室しています。<br>
           入室ナレーションを表示させたくない場合は、同じキャラクターを選んで入室してください。</p>
       <?php endif; ?>
       <?php if ($elsewhere): ?>
-        <p>他ルームに『<?= h(implode('』『', $elsewhere)) ?>』で入室しています。</p>
+        <p>他ルームに『<?= h(implode('』『', $elsewhere)) ?>』で入室しています。<br>このキャラクターで入室することはできません。</p>
       <?php endif; ?>
       <?php Template::render('templates/parts/messages', ['errors' => $errors, 'success' => '']); ?>
       <?php if (!$user): ?>
@@ -48,18 +49,22 @@
       ]); ?></label>
           </div>
           <label>備考<input type="text" name="memo" maxlength="200"></label>
-          <select name="announce" aria-label="入室メッセージ">
-            <option value="1">入室メッセージを表示する</option>
-            <option value="0">入室メッセージを表示しない</option>
-          </select>
-          <button type="submit">入室する</button>
+          <label>入室メッセージ
+            <select name="announce">
+              <option value="1">入室メッセージを表示する</option>
+              <option value="0">入室メッセージを表示しない</option>
+            </select>
+          </label>
+          <button type="submit">入室</button>
         </form>
         <script src="<?= h(assetUrl(siteUrl('assets/js/color.js'))) ?>"></script>
         <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/room.js'))) ?>"></script>
       <?php endif; ?>
+      <div class="page-back-wrap">
+        <a class="button" href="<?= h($context->url('room_top')) ?>">トップに戻る</a>
+      </div>
     </div>
     <?php require $context->part('watch'); ?>
-    <a href="<?= h($context->url('room_top')) ?>">ルームトップへ</a>
   </main>
 </body>
 </html>

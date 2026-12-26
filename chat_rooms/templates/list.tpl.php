@@ -2,36 +2,45 @@
 /** @var array[] $rooms */
 ?>
 <section class="panel">
-  <h1>ルーム管理</h1>
-  <nav class="actions"><a class="button" href="signup.php">ルーム作成</a><a href="entry_exit_history_list.php">入退室履歴</a></nav>
-  <p class="note">管理者がささやきを閲覧できることを利用者に事前にお知らせください。</p>
+  <h1>チャットルーム管理</h1>
+  <p>管理ユーザーでログインしています。<br>
+    ここではチャットルームの追加、削除、表示順序の変更を行うことができます。<br>
+    その他の詳細設定は各ルームごとの設定画面から行ってください。</p>
+  <p>管理者がささやきを閲覧できることを利用者に事前にお知らせください。</p>
+  <p><a href="signup.php">新規チャットルーム追加</a></p>
   <?php if (!$rooms): ?>
-    <p>登録されたルームはありません。</p>
+    <p>データがありません。</p>
   <?php else: ?>
-    <table class="admin-table room-admin-table">
-      <thead><tr><th>ID</th><th>ルーム識別子</th><th>掲載設定</th><th>表示順</th><th>操作</th></tr></thead>
-      <tbody>
-        <?php foreach ($rooms as $room): ?>
-          <tr>
-            <td data-label="ID"><?= h($room['id']) ?></td>
-            <td data-label="ルーム識別子"><?= h($room['room_directory']) ?></td>
-            <td data-label="掲載設定"><?= $room['published'] ? '掲載' : '非掲載' ?></td>
-            <td data-label="表示順"><?= h($room['display_order']) ?></td>
-            <td data-label="操作">
-              <div class="room-actions">
+    <div class="table-wrap">
+      <table class="admin-table room-admin-table">
+        <thead><tr>
+          <th class="cell-action">操作</th><th>roomdir</th><th>一覧に表示するか</th><th>順序</th>
+          <th aria-label="トップ"></th><th aria-label="管理画面"></th>
+        </tr></thead>
+        <tbody>
+          <?php foreach ($rooms as $room): ?>
+            <tr>
+              <td>
                 <?php if ($room['state'] === 'active'): ?>
-                  <a href="edit.php?id=<?= h($room['id']) ?>">編集</a>
-                  <a href="<?= h(RoomContext::endpoint((int) $room['id'], 'room_top')) ?>">トップへ</a>
-                  <a href="<?= h(RoomContext::endpoint((int) $room['id'], 'admin')) ?>">管理画面へ</a>
+                  <a class="button" href="edit.php?id=<?= h($room['id']) ?>">編集</a>
                 <?php else: ?>
                   <strong><?= $room['state'] === 'creating' ? '作成未完了' : '削除未完了' ?></strong>
                 <?php endif; ?>
-                <a href="delete.php?id=<?= h($room['id']) ?>">削除</a>
-              </div>
-            </td>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
+                <a class="button warning" href="delete.php?id=<?= h($room['id']) ?>">削除</a>
+              </td>
+              <td title="ID <?= h($room['id']) ?>"><?= h($room['room_directory']) ?></td>
+              <td><?= $room['published'] ? '表示する' : '表示しない' ?></td>
+              <td><?= h($room['display_order']) ?></td>
+              <?php if ($room['state'] === 'active'): ?>
+                <td><a href="<?= h(RoomContext::endpoint((int) $room['id'], 'room_top')) ?>">トップへ</a></td>
+                <td><a href="<?= h(RoomContext::endpoint((int) $room['id'], 'admin')) ?>">管理画面へ</a></td>
+              <?php else: ?>
+                <td colspan="2"></td>
+              <?php endif; ?>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
   <?php endif; ?>
 </section>

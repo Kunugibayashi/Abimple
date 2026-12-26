@@ -4,32 +4,38 @@
 ?>
 <section class="panel">
   <h1>チャットルーム入退室履歴</h1>
-  <p>最新100件を表示しています。</p>
+  <?php if ($isAdmin): ?>
+    <p>管理ユーザーでログインしています。</p>
+    <p>入退室履歴は「削除」のみ可能です。</p>
+  <?php endif; ?>
   <?php if (!$records): ?><p>データがありません。</p>
   <?php else: ?>
-    <table class="record-list history-list">
-      <thead><tr>
-        <th scope="col">日時</th><th scope="col">ルーム</th><th scope="col">内容</th>
-        <?php if ($isAdmin): ?><th scope="col">操作</th><?php endif; ?>
-      </tr></thead>
-      <tbody>
-        <?php foreach ($records as $record): ?>
-          <tr>
-            <td data-label="日時"><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?></td>
-            <td data-label="ルーム"><strong><?= h($record['room_title']) ?></strong></td>
-            <td data-label="内容">
-              <?php if (preg_match('/^(.+)(が(?:入室|退室)しました。)$/usD', $record['message'], $parts)): ?>
-                <span><strong><?= h($parts[1]) ?></strong><?= h($parts[2]) ?></span>
-              <?php else: ?>
-                <span><?= h($record['message']) ?></span>
+    <p>最新 100 件を表示しています。</p>
+    <div class="table-wrap">
+      <table class="record-list history-list">
+        <thead><tr>
+          <?php if ($isAdmin): ?><th class="cell-action" scope="col">操作</th><?php endif; ?>
+          <th scope="col" class="cell-date">日付</th><th scope="col">ルーム</th><th scope="col">入退室</th>
+        </tr></thead>
+        <tbody>
+          <?php foreach ($records as $record): ?>
+            <tr>
+              <?php if ($isAdmin): ?>
+                <td data-label="操作"><a class="button warning" href="delete_entry_exit_history.php?id=<?= h($record['id']) ?>">削除</a></td>
               <?php endif; ?>
-            </td>
-            <?php if ($isAdmin): ?>
-              <td data-label="操作"><a href="delete_entry_exit_history.php?id=<?= h($record['id']) ?>">削除</a></td>
-            <?php endif; ?>
-          </tr>
-        <?php endforeach; ?>
-      </tbody>
-    </table>
+              <td data-label="日時"><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?></td>
+              <td data-label="ルーム"><?= h($record['room_title']) ?></td>
+              <td data-label="内容">
+                <?php if (preg_match('/^(.+)(が(?:入室|退室)しました。)$/usD', $record['message'], $parts)): ?>
+                  <span><strong><?= h($parts[1]) ?></strong><?= h($parts[2]) ?></span>
+                <?php else: ?>
+                  <span><?= h($record['message']) ?></span>
+                <?php endif; ?>
+              </td>
+            </tr>
+          <?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
   <?php endif; ?>
 </section>

@@ -60,9 +60,9 @@ draft.addEventListener('keydown', event => {
   }
 });
 
-// 通常表示と簡易表示を切り替え、ボタンに次の切り替え先を表示する。
+// 通常表示と簡易表示を切り替え、ボタンのタイトルに次の切り替え先を表示する。
 document.getElementById('id-display-mode').addEventListener('click', event => {
   const compact = document.body.classList.toggle('is-compact');
   event.currentTarget.setAttribute('aria-pressed', String(compact));
-  event.currentTarget.textContent = compact ? '通常表示' : '簡易表示';
+  event.currentTarget.title = compact ? '通常表示' : '簡易表示';
 });

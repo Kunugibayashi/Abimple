@@ -15,11 +15,10 @@
   <main class="room-top">
     <div class="watch-controls">
       <section class="panel">
-        <h1><?php require $context->part('guide'); ?>　退室しました。</h1>
+        <p class="success">退室しました。</p>
         <?php if ($notice !== ''): ?><p><?= h($notice) ?></p><?php endif; ?>
-        <nav class="actions">
-          <a href="<?= h($context->url('room_top')) ?>">ルームトップへ</a>
-          <a href="<?= h(siteUrl('chat_rooms/src/entrance.php')) ?>">ルーム一覧へ</a>
+        <nav class="page-back-wrap">
+          <a class="button" href="<?= h($context->url('room_top')) ?>">トップに戻る</a>
         </nav>
       </section>
     </div>

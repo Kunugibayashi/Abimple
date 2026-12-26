@@ -14,7 +14,7 @@ if (!isset($options[$value])) {
 ?>
 <?php if ($type === 'radio'): ?>
   <fieldset class="choices">
-    <legend><?= h($label) ?></legend>
+    <legend><?= h($label) ?><span class="optional">任意</span></legend>
     <?php foreach ($options as $stored => $caption): ?>
       <label>
         <input type="radio" name="<?= h($key) ?>" value="<?= h($stored) ?>"<?= (string) $stored === $value ? ' checked' : '' ?>>
@@ -23,7 +23,7 @@ if (!isset($options[$value])) {
     <?php endforeach; ?>
   </fieldset>
 <?php else: ?>
-  <label><?= h($label) ?>
+  <label><?= h($label) ?><span class="optional">任意</span>
     <select name="<?= h($key) ?>">
       <?php foreach ($options as $stored => $caption): ?>
         <option value="<?= h($stored) ?>"<?= (string) $stored === $value ? ' selected' : '' ?>><?= h($caption) ?></option>

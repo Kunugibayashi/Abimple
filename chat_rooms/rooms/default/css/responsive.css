@@ -2,11 +2,10 @@
   .room-top { padding: .5rem; margin: 0; }
   .chat-input { padding-inline: .5rem; }
   .entry-colors { flex-direction: column; align-items: start; }
-  .watch-controls h1 { font-size: 1.4rem; }
-  .room-entrance .entrance-info { margin: 0; }
+  .watch-controls > h1 { font-size: 1.4rem; }
+  .room-entrance .entrance-info { padding: .5rem 0; }
   .room-entrance .room-title h1 { font-size: 2rem; }
 }
 @media (max-width: 36rem) {
-  .chat-title > span { grid-column: 1 / -1; }
-  .chat-title .exit-form select { grid-area: 3 / 1 / auto / -1; }
+  .chat-title .exit-form select { grid-area: 2 / 1 / auto / -1; }
 }

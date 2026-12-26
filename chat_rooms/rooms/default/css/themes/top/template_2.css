@@ -1,3 +1,4 @@
-.entrance-info .room-title { text-align: center; border-bottom: 2px solid; }
-.entrance-info h1 { font-size: clamp(1.4rem, 5vw, 3rem); }
-.entrance-details .room-guide { margin: 1rem 0; height: 14rem; overflow: auto; }
+.entrance-info { display: grid; grid-template-rows: minmax(4rem, auto) 1fr minmax(5rem, auto); }
+.room-entrance .room-title h1 { border-bottom: 2px solid; font-size: 3rem; text-align: center; word-break: break-all; }
+.entrance-details { display: contents; }
+.entrance-details > .room-guide { margin: 1rem 0; height: 14rem; overflow: auto; word-break: break-all; }

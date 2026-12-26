@@ -38,6 +38,30 @@ button, .button, .room-button {
 }
 button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8; text-decoration: none; }
 
+/* 本体とルームで共通の戻るボタン */
+.page-back-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+}
+.page-back-wrap > .button {
+  padding: 1rem;
+  background: var(--bar);
+  color: var(--bar-text);
+  border: none;
+  border-radius: 10rem;
+  box-shadow: none;
+  line-height: 1;
+  text-align: center;
+  filter: none;
+}
+
+/* ルーム本来の文字色はそのまま使う。 */
+.room .success { margin: 2rem 0; text-align: center; }
+
 .html-help { position: relative; display: inline-block; }
 .html-help [role="tooltip"] { display: none; position: absolute; left: 0; top: 100%; z-index: 10; width: min(24rem, 70vw); padding: .6rem; background: Canvas; color: CanvasText; border: 1px solid; overflow-wrap: anywhere; }
 .html-help:is(:hover, :focus) [role="tooltip"] { display: block; }

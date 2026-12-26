@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 final class LogWarehouse
 {
+  public const NOT_FOUND_MESSAGE = 'ログが存在しません。';
   private const ROOT = APP_ROOT . '/chat_log_html/files/';
   private PDO $connection;
   private string $table;
@@ -33,12 +34,12 @@ final class LogWarehouse
     return $this->database->transaction($this->connection, function () use ($id) {
       $record = $this->find($id);
       if (!$record) {
-        return 'ログが存在しません。';
+        return self::NOT_FOUND_MESSAGE;
       }
       $query = $this->connection->prepare("DELETE FROM {$this->table} WHERE id = ?");
       $query->execute([$id]);
       if ($query->rowCount() !== 1) {
-        return 'ログが存在しません。';
+        return self::NOT_FOUND_MESSAGE;
       }
       $path = self::path($record);
       $others = $this->connection->prepare("SELECT COUNT(*) FROM {$this->table} WHERE file_name = ?");
