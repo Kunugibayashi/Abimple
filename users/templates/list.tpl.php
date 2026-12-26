@@ -16,8 +16,10 @@
     <input type="hidden" name="token" value="<?= h(Csrf::token('user_search')) ?>">
     <label><span>id</span><input type="text" name="id" value="<?= h($id) ?>" maxlength="<?= h(SEARCH_KEY_LIMIT) ?>"></label>
     <label><span>ユーザー名</span><input type="text" name="user_name" value="<?= h($name) ?>" maxlength="<?= h(SEARCH_KEY_LIMIT) ?>"></label>
-    <button type="submit">AND検索</button>
-    <a href="list.php">条件を解除</a>
+    <div class="actions">
+      <button type="submit">AND検索</button>
+      <a href="list.php">条件を解除</a>
+    </div>
   </form>
   <?php if (!$accounts): ?>
     <p>データがありません。</p>
@@ -25,7 +27,7 @@
     <p class="page-summary">合計 <?= h($total) ?> 件　<?= h($page) ?> / <?= h($pageCount) ?> ページを表示</p>
     <?php Template::render('templates/parts/pagination', compact('page', 'pageCount')); ?>
     <div class="table-wrap">
-      <table class="admin-table">
+      <table class="admin-table account-list">
         <thead><tr><th class="cell-action">操作</th><th class="cell-id">id</th><th>ユーザー名</th><th class="cell-date">作成日</th><th class="cell-date">更新日</th></tr></thead>
         <tbody>
           <?php foreach ($accounts as $account): ?>

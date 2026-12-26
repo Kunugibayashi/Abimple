@@ -4,7 +4,7 @@
 if ($top): ?>
   <?php [$settings, $participants, $logs, $online] = $top; ?>
   <div class="watch-logs">
-    <h2 class="log-heading"><?php require $context->part('guide'); ?><small>ログ表示　100行　ログ更新　60秒</small></h2>
+    <h2 class="log-heading"><?php require $context->part('guide'); ?><small>ログ表示100行<br>ログ更新60秒</small></h2>
     <p id="id-log-error" role="alert"></p>
     <?php if (CHAT_ROOM_SHOW_ONLINE === 1 && empty($viewersInMenu)): ?>
       <p id="id-viewers">閲覧者　<span id="id-onlinecount"><?= h($online) ?></span>人</p>

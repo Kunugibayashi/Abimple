@@ -1,7 +1,7 @@
 <?php
 /** @var string[] $variables */
 ?>
-<article class="panel">
+<article class="panel reference-guide">
   <h1>Chatダイスについて</h1>
   <p>入室後のチャット画面ではダイスを振ることが可能です。名簿の登録データも計算式に含めることができます。<br>
     管理者が使用を許可している項目は「使用可能変数」に表示されます。表示されていない場合は使用できません。</p>

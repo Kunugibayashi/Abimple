@@ -28,7 +28,7 @@ $showSiteTop = $user && !$canRegister;
   <?php else: ?>
     <?php if ($register): ?>
       <p>サイトを利用する場合はユーザー登録をおこなってください。<br>
-        ユーザー名とパスワードは変更・再発行できません。忘れないように保管してください。<br>
+        <strong class="point">アカウント、パスワードは変更・再発行できません。</strong><br>
         忘れてしまうとログイン不可となります。ご注意ください。</p>
     <?php endif; ?>
     <form method="post" action="<?= h(siteUrl('users/src/' . $action . '.php')) ?>">

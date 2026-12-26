@@ -13,9 +13,6 @@
   </div>
   <?php Template::render('templates/parts/footer', compact('user', 'isAdminPage')); ?>
   <script src="<?= h(assetUrl(siteUrl('js/jquery_3_6_0.min.js'))) ?>"></script>
-  <?php if ($isAdminPage): ?>
-    <script src="<?= h(assetUrl(siteUrl('js/admin_menu.js'))) ?>"></script>
-  <?php endif; ?>
   <script src="<?= h(assetUrl(siteUrl('js/menu.js'))) ?>"></script>
 </body>
 </html>

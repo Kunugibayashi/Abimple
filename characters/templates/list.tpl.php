@@ -30,7 +30,7 @@
   <?php if (!$characters): ?>
     <p>データがありません。</p>
   <?php endif; ?>
-  <?php if (!$personal && $pageCount > 1) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
+  <?php if (!$personal) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
   <?php if ($characters): ?>
     <?php
     $canEdit = $personal || $admin;
@@ -58,5 +58,5 @@
       </table>
     </div>
   <?php endif; ?>
-  <?php if (!$personal) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
+  <?php if (!$personal) Template::render('templates/parts/pagination', compact('page', 'pageCount')); ?>
 </section>

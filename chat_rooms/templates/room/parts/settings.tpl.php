@@ -8,11 +8,10 @@
 /** @var string[] $errors */
 /** @var string $success */
 ?>
-<section class="panel">
-  <h1>ルーム管理　<?= h($context->directory) ?></h1>
+<section class="panel room-management">
+  <h1>チャットルーム管理画面</h1>
+  <p>管理ユーザーでログインしています。<br>ルーム　<?= h($context->directory) ?></p>
   <p>部屋の文字色や背景色は管理画面には反映されません。</p>
-  <p>作成日　<?php Template::render('templates/parts/date', ['date' => $settings['created_at']]); ?>
-   　更新日　<?php Template::render('templates/parts/date', ['date' => $settings['updated_at']]); ?></p>
   <?php require $context->part('extensions'); ?>
   <h2>ログ取得</h2>
   <p><a class="button download-button" href="<?= h($context->url('admin_room_log', 'download')) ?>">ルームログ全出力</a></p>
@@ -137,7 +136,9 @@
     <?php endforeach; ?>
     <label>追加CSS<textarea name="room_css" rows="5" maxlength="10000"><?= h($settings['room_css']) ?></textarea></label>
     <p class="note">このルームのチャット画面やルームトップ、出力ログに適用するCSSを記述します。最大10000文字。「&lt;」は使用できません。</p>
-    <button type="submit">保存する</button>
+    <p>作成日　<?php Template::render('templates/parts/date', ['date' => $settings['created_at']]); ?><br>
+      更新日　<?php Template::render('templates/parts/date', ['date' => $settings['updated_at']]); ?></p>
+    <button type="submit">更新</button>
   </form>
   <h2>ルーム内のログ</h2>
   <?php if ($members): ?>

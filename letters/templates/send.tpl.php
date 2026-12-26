@@ -33,7 +33,7 @@
         <small>最大 100 文字</small>
       </label>
       <label>メッセージ<span class="required">必須</span>
-        <textarea name="message" rows="10" maxlength="10000"><?= h($message) ?></textarea>
+        <textarea name="message" rows="2" maxlength="10000"><?= h($message) ?></textarea>
         <small>最大 10000 文字</small>
       </label>
       <button type="submit">送信</button>
@@ -43,7 +43,7 @@
     <?php if (!$senders): ?>
       <a class="button" href="<?= h(siteUrl('characters/src/list.php')) ?>">名簿一覧へ</a>
     <?php elseif (($_GET['from'] ?? '') === 'inbox'): ?>
-      <a class="button" href="inbox_my_list.php">受信箱に戻る</a>
+      <a class="button" href="inbox_my_list.php">一覧に戻る</a>
     <?php else: ?>
       <a class="button" href="<?= h(siteUrl('characters/src/' . ListNavigation::getUrl('characters'))) ?>">一覧に戻る</a>
     <?php endif; ?>

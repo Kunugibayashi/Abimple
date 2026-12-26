@@ -26,7 +26,7 @@
   </style>
 </head>
 <body>
-  <h1><?= h(SITE_TITLE) ?>　ログ一覧</h1>
+  <h1>ログ一覧</h1>
   <table>
     <thead><tr><th>作成日</th><th>ルーム</th><th>参加者</th></tr></thead>
     <tbody>

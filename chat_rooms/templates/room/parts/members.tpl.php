@@ -4,5 +4,5 @@
 ?>
 <section class="room-members">
   <h2>参加者：</h2>
-  <p><?php Template::render(Room::template($context->directory, 'parts/participants'), compact('participants') + ['link' => true]); ?></p>
+  <p class="participant-list"><?php Template::render(Room::template($context->directory, 'parts/participants'), compact('participants') + ['link' => true, 'separator' => '']); ?></p>
 </section>

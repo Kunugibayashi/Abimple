@@ -19,7 +19,7 @@
     <?php if ($user): ?>
       <p class="export-wrap"><a class="button download-button" href="download.php?mode=index">ローカル用IndexファイルDL</a>　<a class="button download-button" href="download.php?mode=zip">一括DL</a></p>
     <?php endif; ?>
-    <?php if ($pageCount > 1) Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
+    <?php Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
     <table class="archive-list">
       <thead><tr>
         <?php if ($admin): ?><th scope="col" class="cell-action">操作</th><th scope="col" class="cell-id">id</th><?php endif; ?>
@@ -42,6 +42,6 @@
         <?php endforeach; ?>
       </tbody>
     </table>
-    <?php Template::render('templates/parts/pagination', compact('page', 'pageCount', 'total')); ?>
+    <?php Template::render('templates/parts/pagination', compact('page', 'pageCount')); ?>
   <?php endif; ?>
 </section>

@@ -11,7 +11,8 @@ if (bellSound) bellSound.volume = 0.5;
 
 // ベル通知が有効なときだけ、通知音を先頭から再生する。
 function ringBell() {
-  if (!bell?.checked) return;
+  // 既存のルーム独自テンプレートではチェックボックスも利用できる。
+  if (!bell || (bell.type === 'checkbox' ? !bell.checked : bell.value !== 'on')) return;
   bellSound.currentTime = 0;
   // ブラウザーの自動再生制限がある場合もログ更新を続ける。
   bellSound.play().catch(() => {});

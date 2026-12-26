@@ -12,7 +12,7 @@
 </head>
 <body>
   <main class="page">
-    <h1><?= h(SITE_TITLE) ?> 名簿一覧</h1>
+    <h1>名簿一覧</h1>
     <div class="table-wrap">
       <table class="roster roster-index">
         <thead>

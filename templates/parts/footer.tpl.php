@@ -10,7 +10,9 @@
     <?php if (!$isAdminPage && Administrator::isAdmin($user)): ?>
       <a href="<?= h(siteUrl('admin.php')) ?>">管理画面</a>
     <?php endif; ?>
-    <a href="<?= h(siteUrl('manual/index.html')) ?>" target="indexTop">設置マニュアル</a>
+    <?php if (!$isAdminPage): ?>
+      <a href="<?= h(siteUrl('manual/index.html')) ?>" target="indexTop">設置マニュアル</a>
+    <?php endif; ?>
     <?php if ($user): ?>
       <a href="<?= h(siteUrl('users/src/logout.php')) ?>" target="indexTop">ログアウト</a>
     <?php else: ?>

@@ -26,11 +26,7 @@
               <td data-label="日時"><?php Template::render('templates/parts/date', ['date' => $record['created_at']]); ?></td>
               <td data-label="ルーム"><?= h($record['room_title']) ?></td>
               <td data-label="内容">
-                <?php if (preg_match('/^(.+)(が(?:入室|退室)しました。)$/usD', $record['message'], $parts)): ?>
-                  <span><strong><?= h($parts[1]) ?></strong><?= h($parts[2]) ?></span>
-                <?php else: ?>
-                  <span><?= h($record['message']) ?></span>
-                <?php endif; ?>
+                <?= h($record['message']) ?>
               </td>
             </tr>
           <?php endforeach; ?>

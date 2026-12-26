@@ -64,8 +64,8 @@
 .menu-items > * { display: list-item; }
 .menu-items a::marker { color: var(--ink); }
 .menu-button { display: none; border: 3px solid var(--menu-color); border-radius: 0; font-weight: bold; }
-.admin-site.menu-ready .menu-button { display: block; }
-.admin-notes { padding: .75rem; font-size: .8rem; }
+.admin-notes { margin-top: 3rem; font-size: .9rem; }
+.admin-notes p { margin: 1rem 0; }
 
 /* フッター */
 .site footer { grid-area: footer; }
@@ -75,22 +75,10 @@
 /* 本文の余白 */
 .page { padding: 2rem; }
 
-/* 管理画面でメニューを閉じたとき */
-@media (min-width: 46.01rem) {
-  .admin-site.menu-collapsed {
-    grid-template-areas: "header" "frame" "footer";
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-  .admin-site.menu-collapsed .masthead { display: flex; justify-content: space-between; }
-  .admin-site.menu-collapsed .menu { display: none; }
-  .admin-site.menu-collapsed footer { display: flex; align-items: center; justify-content: center; gap: 2rem; }
-}
-
 /* 本文の右にメニューを置く。 */
 @media (min-width: 46.01rem) {
   /* 高さが足りないときは右側を分割せず、ページ全体でスクロールする。 */
-  .site:not(.menu-collapsed) {
+  .site {
     height: auto;
     min-height: 100vh;
     min-height: 100dvh;
@@ -98,8 +86,7 @@
     grid-template-columns: minmax(0, 1fr) 18rem;
     grid-template-rows: minmax(8rem, auto) 1fr minmax(8rem, auto);
   }
-  #id-index-top { height: calc(100% - .45rem); }
-  .site:not(.menu-collapsed) #id-index-top {
+  #id-index-top {
     height: calc(100vh - .45rem);
     height: calc(100dvh - .45rem);
   }
@@ -125,7 +112,7 @@
  */
 
 /* 見出し */
-.page h1, .page > .panel > h2 {
+.page h1, .page > .panel > h2, .admin-notes h2 {
   background: var(--bar);
   color: var(--bar-text);
   padding: .5rem;
@@ -139,6 +126,8 @@
   background: var(--tint);
   margin: 1rem auto;
 }
+.page .panel > p + form:not(.user-search, .confirmation) { margin-top: 2rem; }
+.page .panel > .errors + form:not(.confirmation) { margin-top: 3rem; }
 .page label { display: block; font-weight: bold; margin: 1rem 0; }
 .page :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), textarea, select) {
   display: block; width: 100%; margin-block: .25rem;
@@ -149,7 +138,7 @@
 .page form:not(.actions, .user-search) > button[type="submit"] { display: block; margin: 1rem auto; }
 .page form.confirmation { padding: 0; background: none; }
 .page label:has(+ small) { margin-bottom: 0; }
-.page .point { color: #8b0000; }
+.page .point, .admin-notes .point { color: #8b0000; }
 .page .export-wrap { text-align: right; }
 .page .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .page .pagination { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: center; margin-top: 1rem; }
@@ -188,16 +177,23 @@ form .actions { margin-top: 2rem; }
 .guide-section pre { padding: 1rem; background: var(--tint); border-left: 6px solid var(--bar); white-space: pre-wrap; }
 .page .guide-table td { white-space: normal; }
 .page .guide-table { min-width: 36rem; }
+.page > .reference-guide > h2 {
+  margin-top: 2rem; padding: .5rem; border: 1px solid #495062;
+  border-radius: 1rem; background: transparent; color: var(--ink);
+}
+.tag-list th:not(:last-child) { width: 12.5%; }
+.tag-examples th:first-child { width: calc(100% / 6); }
 
 /* ユーザー検索 */
 .page .user-search {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .4rem;
   padding: .5rem; background: #c4c3c4; border-block: 1px solid #495062; font-size: .8rem;
 }
 .page .user-search label {
   display: flex; align-items: center; width: 17rem; max-width: 100%; margin: 0;
   font-weight: normal; color: #d4d6d5; background: #495062;
 }
+.user-search .actions { flex-basis: 100%; margin: 0; }
 .user-search label span { width: 7rem; padding: .2rem .5rem; }
 .page .user-search input[type="text"] { flex: 1; min-width: 0; margin: 0; border-radius: 0; border: 1px solid #495062; }
 
@@ -230,6 +226,9 @@ form .actions { margin-top: 2rem; }
 /* ユーザー管理・ルーム管理 */
 .admin-table th { background: #dc995e; color: #e4dccc; }
 .admin-table { min-width: 52rem; }
+.account-list .cell-action { width: 20%; }
+.account-list .cell-id { width: 12%; }
+.account-list .cell-date { width: 24%; }
 .page .admin-table td:first-child { white-space: normal; }
 
 /**
@@ -291,6 +290,7 @@ form .actions { margin-top: 2rem; }
 .profile .long-label + dd { padding: 1rem; border-left: 1px solid #746c74; }
 .portrait-wrap { display: flex; padding: 1rem; background: linear-gradient(170deg, #746c74 49.9%, #f0eceb 50%); }
 .portrait { max-width: 100%; max-height: 300px; width: auto; height: auto; object-fit: contain; border: 2px solid #746c74; }
+.character-form .portrait { width: 100px; height: 100px; object-fit: cover; }
 .character-form textarea[name="detail"] { height: 20rem; }
 
 /* 登録・編集フォーム */
@@ -325,6 +325,9 @@ form .actions { margin-top: 2rem; }
  * ****************************************************************************
  */
 
+.mailbox { padding-top: 2rem; }
+.page.letter-export:has(.letter-list) { padding-top: 4rem; }
+.keyword-actions, .letters .letter-message + .actions { justify-content: space-around; gap: .5rem 0; }
 .letters textarea { resize: vertical; }
 .letter-list { padding: 0; list-style: none; }
 table.letter-list { min-width: 48rem; }
@@ -364,10 +367,14 @@ table.letter-list { min-width: 48rem; }
 .room-links { font-weight: bold; padding: .2rem; border-bottom: 1px solid; }
 .room-participants { margin: .2rem; }
 .room-participants :is(.keyword-member, .participant) {
-  display: inline-block; font-size: .8rem; padding: .2rem; border-radius: .2rem; margin-right: .5rem;
+  font-size: .8rem; padding: .2rem; border-radius: .2rem;
 }
 .history-list { min-width: 50rem; }
-.history-list th:nth-last-child(2) { width: 15rem; }
+.history-list .cell-action { width: calc(100% * 10 / 69); }
+.history-list .cell-date { width: calc(100% * 14 / 59); }
+.history-list th:nth-last-child(2) { width: calc(100% * 15 / 59); }
+.history-list .cell-action + .cell-date { width: calc(100% * 14 / 69); }
+.history-list .cell-action ~ th:nth-last-child(2) { width: calc(100% * 15 / 69); }
 
 /* ルーム管理 */
 .room-admin-table th:nth-last-child(-n+2) { width: 7rem; }
@@ -401,7 +408,7 @@ table.letter-list { min-width: 48rem; }
 }
 .site-top :is(.news-row, .information-news li, .letter-list li) > .news-id {
   order: -2; min-width: 3rem; text-align: right;
-  background: var(--number); color: white; border: none;
+  background: var(--number); color: var(--number-text, var(--accent)); border: none;
 }
 .site-top time { order: -1; flex: 0 0 11rem; }
 .site-top .news-row > a:nth-of-type(2), .site-top .letter-list li > span { flex: 0 0 11rem; }
@@ -411,16 +418,17 @@ table.letter-list { min-width: 48rem; }
 .page.site-top h2 a:hover { text-decoration: none; }
 
 /* 新着情報の番号の配色 */
-.site-top :is(.news-row, li):nth-child(10n+1) { --number: #969283; }
-.site-top :is(.news-row, li):nth-child(10n+2) { --number: #61694d; }
-.site-top :is(.news-row, li):nth-child(10n+3) { --number: #86854c; }
-.site-top :is(.news-row, li):nth-child(10n+4) { --number: #7e5c3e; }
-.site-top :is(.news-row, li):nth-child(10n+5) { --number: #544737; }
-.site-top :is(.news-row, li):nth-child(10n+6) { --number: #293442; }
-.site-top :is(.news-row, li):nth-child(10n+7) { --number: #495062; }
-.site-top :is(.news-row, li):nth-child(10n+8) { --number: #9aa0a8; }
-.site-top :is(.news-row, li):nth-child(10n+9) { --number: #746c74; }
-.site-top :is(.news-row, li):nth-child(10n) { --number: #647c8c; }
+.news-id[data-digit="0"] { --number: #969283; }
+.news-id[data-digit="1"] { --number: #61694d; }
+.news-id[data-digit="2"] { --number: #86854c; }
+.news-id[data-digit="3"] { --number: #7e5c3e; }
+.news-id[data-digit="4"] { --number: #544737; }
+/* ID末尾5の背景はリンク色と同色なので、数字を白で表示する。 */
+.site-top .news-id[data-digit="5"] { --number: #293442; --number-text: white; }
+.news-id[data-digit="6"] { --number: #495062; }
+.news-id[data-digit="7"] { --number: #9aa0a8; }
+.news-id[data-digit="8"] { --number: #746c74; }
+.news-id[data-digit="9"] { --number: #647c8c; }
 
 /* サイトトップのルーム一覧 */
 .site-top .room-list { margin: 1rem; }

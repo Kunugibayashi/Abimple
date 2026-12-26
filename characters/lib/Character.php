@@ -58,8 +58,9 @@ final class Character
     $user = $personal ? $auth->requireUser() : $auth->currentUser();
     $fields = self::fields($user);
     $admin = Administrator::isAdmin($user);
-    $searchFields = $admin ? [ 'id' => [CHARACTER_ID_LABEL], 'user_id' => ['ユーザーID'],
-      'user_name' => ['ユーザー名'] ] + $fields : $fields;
+    $searchFields = $admin
+      ? ['id' => [CHARACTER_ID_LABEL]] + $fields + ['user_id' => ['ユーザーID'], 'user_name' => ['ユーザー名']]
+      : $fields;
     $page = min(1000000, max(1, (int) filter_input(INPUT_GET, 'page', FILTER_VALIDATE_INT)));
     $criteria = [];
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {

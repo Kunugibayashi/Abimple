@@ -25,10 +25,10 @@
       <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
       <form method="post">
         <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
-        <label>入室キーワード <small>4～20文字</small>
+        <label>入室キーワード<span class="required">必須</span> <small>4～20文字</small>
           <input type="password" name="keyword" maxlength="20" autocomplete="off">
         </label>
-        <div class="actions">
+        <div class="actions keyword-actions">
           <button name="operation" value="verify">入室画面へ</button>
           <?php if ($canSet): ?><button name="operation" value="set">入室キーワードを設定</button><?php endif; ?>
         </div>

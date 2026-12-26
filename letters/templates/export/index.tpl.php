@@ -3,7 +3,7 @@
 /** @var array[] $rows */
 /** @var bool $isInbox */
 /** @var string $messageFile */
-Template::render('letters/templates/export/header', compact('heading')); ?>
+Template::render('letters/templates/export/header', ['heading' => $isInbox ? '受信BOX' : '送信BOX']); ?>
 <?php if (!$rows): ?>
   <p>データがありません。</p>
 <?php else: ?>

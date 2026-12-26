@@ -10,7 +10,7 @@
   <p>ユーザーは「削除」のみ可能です。</p>
   <?php if ($account): ?>
     <div class="table-wrap">
-      <table class="admin-table">
+      <table class="admin-table account-list">
         <thead><tr><th class="cell-action">操作</th><th class="cell-id">id</th><th>ユーザー名</th><th class="cell-date">作成日</th><th class="cell-date">更新日</th></tr></thead>
         <tbody><tr>
           <td>

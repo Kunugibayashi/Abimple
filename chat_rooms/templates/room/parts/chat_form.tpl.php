@@ -17,6 +17,7 @@
   <a href="<?= h($context->visitUrl('edit_list', $entry)) ?>" target="_blank" rel="noopener">発言編集</a>
 </div>
 <div class="chat-tools">
+  <span class="speaker-label">名前</span>
   <strong><?= h($entry['full_name']) ?></strong>
   <?php if (CHAT_WHISPER_MODE === 1): ?>
     <label for="id-recipient">ささやき宛先</label>
@@ -41,8 +42,8 @@
       data-heartbeat="<?= h($context->url('chat_heartbeat', 'api') . $query) ?>"
       data-token="<?= h(Csrf::token(RoomEntry::token($context, 'heartbeat', $visitId))) ?>">
   <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'speak', $visitId))) ?>">
-  <label>発言<textarea name="message" id="id-message" rows="3" maxlength="3000"></textarea>
-    <small>最大 3000 文字。Ctrl／Command＋Enterで送信　<?php Template::render('templates/parts/html_help'); ?></small>
+  <label>発言<textarea name="message" id="id-message" rows="3" maxlength="3000" placeholder="Ctrl+Enterで発言可能" title="Ctrl／Command＋Enterで送信"></textarea>
+    <small>最大 3000 文字。<?php Template::render('templates/parts/html_help'); ?></small>
   </label>
   <label class="chat-detail">備考<input name="memo" maxlength="200" value="<?= h($entry['memo']) ?>"><small>最大 200 文字。</small></label>
   <input type="hidden" id="id-backup-mes">
@@ -61,10 +62,14 @@
         <option value="0">手動</option>
       </select>
     </label>
-    <label><input type="checkbox" id="id-bell" checked
-      data-sound="<?= h(assetUrl(siteUrl('assets/sound/' . rawurlencode(CHAT_SOUND_FILE)))) ?>"> ベル通知</label>
+    <label>ベル通知
+      <select id="id-bell" data-sound="<?= h(assetUrl(siteUrl('assets/sound/' . rawurlencode(CHAT_SOUND_FILE)))) ?>">
+        <option value="on">ON</option>
+        <option value="off">OFF</option>
+      </select>
+    </label>
   </div>
-  <div class="chat-tools">
+  <div class="chat-tools chat-buttons">
     <button type="submit">発言</button>
     <button type="button" id="id-restore-message">発言復元</button>
     <button type="submit" form="id-color-form" class="chat-detail">設定色変更</button>

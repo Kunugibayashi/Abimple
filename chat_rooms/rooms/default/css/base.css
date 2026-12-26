@@ -54,15 +54,23 @@
 .chat-record .message-body { display: inline; line-height: 1.5rem; }
 .chat-arrow { padding-inline: .25rem; }
 .chat-record:has(.system-name) { opacity: .7; margin: .5em 0 .5em 2rem; padding: 0; }
-.room-entrance .entrance-info { padding: 2rem 2rem 1rem; }
+.room-entrance .entrance-info { padding: 2rem; }
+.room-top .room-links {
+  flex: none; justify-content: flex-end; padding: .375rem 1.5rem; font-size: .8rem;
+  color: var(--chat-background-color); background: var(--chat-color);
+}
+.room-top .room-links[hidden] { display: none; }
+.room-links:has(> #id-onlinecount) { gap: .2rem; }
 .entrance-details .room-button { place-self: center; }
-.room-entrance .room-links { justify-content: flex-end; }
+
 .chat-record .system-message { display: inline; }
 #id-log-error:not(:empty) { padding: .6rem; background: #fdf1f0; color: #92283a; }
 
 .chat-tools, #id-color-form { display: flex; flex-wrap: wrap; gap: .65rem; align-items: center; }
 .chat-tools, .exit-form { margin: .6rem 0; }
-.room .chat-tools button { font-size: .9rem; padding: .35rem .7rem; }
+.chat-form .chat-tools.chat-buttons { justify-content: center; gap: .5rem 1rem; font-size: 1rem; border: none; }
+.speaker-label { flex: 0 0 6.35rem; }
+.room-members .participant { font-size: .8rem; font-weight: normal; padding: .2rem; border-radius: .2rem; }
 .room .exit-button {
   padding: .4rem 1rem; border: 2px solid currentColor; border-radius: .4rem;
   font-size: 1rem; font-weight: bold; white-space: nowrap;
@@ -85,14 +93,24 @@
 .chat-record.whisper { font-size: .9rem; padding-inline-start: 2rem; }
 .whisper-to { font-weight: bold; }
 #id-result-mes, #id-log-error { margin: 0; overflow-wrap: anywhere; }
-#id-result-mes:not(:empty), .edit-message .error { color: #92283a; background: #fdf1f0; padding: .4rem; }
-.edit-list { overflow-x: auto; }
+#id-result-mes:not(:empty) { width: 100%; text-align: center; }
+.edit-message .error { color: #92283a; background: #fdf1f0; padding: .4rem; }
+.edit-page { padding: 2rem; }
+.edit-page h1 { background: var(--bar); color: var(--bar-text); padding: .5rem; }
+.edit-list { overflow-x: auto; margin-top: 2rem; }
 .edit-list table { width: 100%; border-collapse: collapse; text-align: left; }
 .edit-list th, .edit-list td { padding: .5rem; }
+.edit-list th, .edit-list td:nth-child(2), .edit-list td:nth-child(5) { white-space: nowrap; }
+.edit-list th:first-child { width: 10rem; }
+.edit-list th:nth-child(2) { width: 6rem; }
+.edit-list th:nth-child(3) { width: 20rem; min-width: 10rem; }
+.edit-list th:nth-child(5) { width: 7rem; }
+.edit-list th:nth-child(6) { width: 10rem; }
+.edit-list tr:nth-child(odd) { background: #eeebec; }
+.edit-list tr:nth-child(even) { background: var(--tint); }
 .edit-list th { background: #ded2c2; color: #392c1f; }
-.edit-list td { border-bottom: 1px solid; }
-.edit-list td:nth-child(4) { width: 55%; min-width: 12rem; }
-.edit-list textarea { display: block; width: 100%; }
+.edit-list td:nth-child(4) { min-width: 20rem; }
+.edit-list textarea { display: block; width: 100%; height: 3.625rem; resize: vertical; }
 .edit-message [role="status"] { display: inline-block; overflow-wrap: anywhere; }
 
 .room.is-compact #id-color-form, .room.is-compact .chat-detail, .room.is-compact .game-actions { display: none; }
@@ -113,8 +131,8 @@
 .game-actions h3 { font-size: 1rem; margin: .5rem 0 0; }
 .game-form, .dice-form label { min-width: 0; }
 .dice-form label { display: flex; gap: .5rem; flex: 1; align-items: center; }
-.room .game-form button { padding: .35rem .7rem; font-size: .9rem; }
-.room .reset-deck-form button { background: transparent; color: inherit; border: 1px solid; }
+.room .game-form button { font-size: 1rem; }
+.room .game-form:not(.dice-form) button { width: 100%; }
 .dice-success, .game-player { font-weight: bold; }
 .dice-fail { text-decoration: underline; }
 .room .entry-form textarea { display: block; width: 100%; }
@@ -122,14 +140,35 @@
 .room button.drawonly-button { border: 2px solid #3e463b; }
 .room-top:has(> .watch-logs) {
   display: flex; flex-direction: column; height: 99vh; height: 99dvh;
-  box-sizing: border-box; margin-block: 0; padding-block: .5rem;
+  box-sizing: border-box; margin: 0; padding: 0;
 }
 .room-top:has(> .watch-logs) > .watch-controls {
-  max-height: 60vh; max-height: 60dvh; overflow: auto; flex: none;
+  max-height: min(75vh, calc(100vh - 10rem)); max-height: min(75dvh, max(50dvh, 100dvh - 10rem));
+  overflow: auto; flex: none;
 }
+.room-top:has(> .watch-logs) > .exit-controls { height: 28rem; }
+.watch-controls > .page-back-wrap { margin-bottom: .5rem; }
+.watch-logs .log-heading { margin: 0; padding-inline: .5rem; border-top: 2px solid; }
+.watch-logs .log-heading small { width: 8rem; }
+.watch-logs #id-log-records { padding-inline: 1rem; }
 .watch-logs { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .watch-logs > p { margin-block: .25rem; }
 
+.entry-columns { display: grid; grid-template-columns: minmax(0, 1fr); margin-inline: auto; padding-inline: .75rem; }
+.entry-columns > * { min-width: 0; }
+.setting-controls { width: min(100%, 60.125rem); margin-inline: auto; }
+.setting-controls .entry-form {
+  width: 100%; border: 1px solid; border-radius: 1rem; padding: 2rem; margin-top: 2rem;
+}
+.setting-controls .entry-form > label { display: block; font-weight: bold; }
+.setting-controls .entry-form :is(input, textarea, small) { display: block; width: 100%; font-weight: normal; }
+.setting-controls .entry-form small { font-size: .8rem; opacity: .75; }
+.setting-controls .entry-form textarea { height: 5rem; }
+.setting-controls .entry-form button { justify-self: center; }
+.setting-controls .required {
+  display: inline-block; margin-left: .5rem; padding: 2px 4px; font-size: .5rem;
+  background: #8b0000; color: white; border-radius: 5px;
+}
 .watch-controls > h1 { text-align: center; font-size: 2rem; border-bottom: 2px solid; }
 .entry-form { width: min(100%, 38rem); margin-inline: auto; gap: .5rem; }
 .entry-form > label, .entry-colors { width: 100%; }
@@ -147,12 +186,19 @@
 .chat-controls #id-color-form { font-size: .9rem; }
 .chat-controls .game-actions {
   flex-direction: column; flex-wrap: nowrap; justify-content: flex-start;
-  margin: 1rem; font-size: .9rem;
+  align-items: stretch; gap: 0; margin: 1rem 1.5rem; font-size: .8rem;
 }
 .game-actions .game-form { flex: none; max-width: 100%; justify-content: center; }
-.game-actions .dice-form label { flex-direction: column; }
-.game-actions .dice-form input { width: 100%; min-width: 0; }
+.game-actions .dice-form { flex-direction: column; align-items: flex-end; gap: 0; }
+.game-actions .dice-form label { width: 100%; flex: auto; flex-direction: column; align-items: start; font-size: 1rem; font-weight: bold; }
+.game-actions h3 { margin-bottom: .25rem; }
+.dice-help { margin-block: .25rem; }
+.game-actions .dice-form input { width: 100%; min-width: 0; font-weight: normal; }
 @media (min-width: 46.01rem) {
+  .entry-columns { width: min(100%, 55.5rem); grid-template-columns: 1fr minmax(0, 28rem); gap: 2rem; }
+  .entry-columns .entry-form { padding-right: 2rem; margin-block: 1rem 0; row-gap: .8rem; }
+  .entrance-details { align-self: stretch; }
+  .entrance-details .room-button { place-self: end; margin-bottom: .375rem; }
   .room:not(.is-compact) .chat-controls {
     display: grid; grid-template-columns: minmax(0, 1fr) 16rem;
     grid-template-rows: auto auto; align-content: start;
@@ -168,7 +214,7 @@
 
 /* 現行ログのダウンロード、管理者用ログ、ログ倉庫の保存HTML */
 .room-top.log-export { margin: 0; padding: 0; line-height: 1.5; }
-.log-export .log-heading { margin: .5rem; align-items: flex-start; }
+.log-export .log-heading { margin: 0 .5rem .5rem; border-top: 2px solid; align-items: flex-start; }
 .log-export .log-heading h1 { margin: 0; min-width: 0; word-break: break-all; }
 .log-export .log-heading p { min-width: 8rem; font-size: .9rem; }
 .log-export .room-members { margin: 0 .5rem; align-items: center; }
@@ -177,7 +223,8 @@
   display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; min-width: 0; font-size: .8rem;
 }
 .log-export .participant { max-width: 100%; padding: .2rem; border-radius: .2rem; }
-.log-export .chat-log { margin: 1rem; }
+.log-export .chat-log { margin: 1rem .5rem; }
+.log-export .chat-record:has(.system-name) { margin-inline-start: 2.375rem; }
 .log-export .system-message { margin-inline: .5rem; }
 .log-export .system-message > .fullname { font-weight: bold; }
 .log-export .chat-arrow { padding: 0; margin-right: .25rem; }

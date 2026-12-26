@@ -14,10 +14,10 @@
     <div class="watch-controls">
       <nav class="room-links">
         <?php if (CHAT_ROOM_SHOW_ONLINE === 1): ?>
-          <span id="id-viewers"<?= $online === null ? ' hidden' : '' ?>>閲覧者　<span id="id-onlinecount"><?= h($online) ?></span>人</span>
+          <span id="id-viewers"<?= $online === null ? ' hidden' : '' ?>>閲覧者：<span id="id-onlinecount"><?= h($online) ?></span>人</span>
         <?php endif; ?>
         <?php if ($settings['allow_free_settings']): ?><a href="<?= h($context->url('room_setting')) ?>">ルーム設定変更</a><?php endif; ?>
-        <?php if ($isAdmin): ?><a href="<?= h($context->url('admin')) ?>">管理画面へ</a><?php endif; ?>
+        <?php if ($isAdmin): ?><a href="<?= h($context->url('admin')) ?>">管理画面</a><?php endif; ?>
         <a href="<?= h(siteUrl('chat_rooms/src/entrance.php')) ?>">ルーム一覧へ</a>
       </nav>
       <div class="entrance-info">

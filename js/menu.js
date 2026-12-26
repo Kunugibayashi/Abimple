@@ -17,11 +17,15 @@ function setMenuOpen(isOpen, animate = false) {
     panel.toggle('slow', () => {
       menu.classList.toggle('is-open', isOpen);
       menu.style.removeProperty('display');
+      if (isOpen) menu.scrollTop = 0;
     });
   } else {
     menu.classList.toggle('is-open', isOpen);
   }
-  if (isOpen) menu.querySelector('button')?.focus();
+  if (isOpen) {
+    menu.scrollTop = 0;
+    menu.querySelector('button')?.focus({preventScroll: true});
+  }
 }
 
 const mobile = window.matchMedia('(max-width: 46rem)');

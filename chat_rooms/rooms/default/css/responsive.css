@@ -1,9 +1,23 @@
 @media (max-width: 46rem) {
   .room-top { padding: .5rem; margin: 0; }
+  .edit-page { padding: .5rem; }
+  .room-top:has(> .watch-logs) > .watch-controls:not(:has(.entrance-info)) { padding-inline: .5rem; }
+  .entry-columns { padding: 0; }
+  .entry-notes p, .setting-controls p { margin: .5rem 0; }
+  .watch-controls .entry-form { margin-block: .5rem; gap: .25rem; }
+  .watch-controls .page-back-wrap { margin-top: .75rem; }
+  .setting-controls .entry-form { padding: .75rem; }
+  .room-top .room-links { padding-inline: .5rem; }
+  .speaker-label { flex-basis: auto; }
   .chat-input { padding-inline: .5rem; }
   .entry-colors { flex-direction: column; align-items: start; }
   .watch-controls > h1 { font-size: 1.4rem; }
   .room-entrance .entrance-info { padding: .5rem 0; }
+  /* 短い画面ではページ全体を縦に動かせるようにし、操作欄の途中で切らない。 */
+  .room-top:has(> .watch-logs) { height: auto; min-height: 99dvh; }
+  .room-top:has(> .watch-logs) > .watch-controls { max-height: none; }
+  .watch-logs { flex: 1 0 10rem; contain: size; }
+  .room-entrance .entrance-info .room-title { max-height: 100vw; }
   .room-entrance .room-title h1 { font-size: 2rem; }
 }
 @media (max-width: 36rem) {

@@ -11,4 +11,4 @@
 </head>
 <body>
   <main class="page letters letter-export">
-    <h1><?= h(SITE_TITLE) ?>　<?= h($heading) ?></h1>
+    <h1><?= h($heading) ?></h1>

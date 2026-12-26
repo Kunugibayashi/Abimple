@@ -5,7 +5,7 @@
 /** @var array[] $letters */
 /** @var string $box */
 ?>
-<section class="panel letters">
+<section class="panel letters mailbox">
   <h1><?= h($heading) ?></h1>
   <?php if ($isAdmin): ?>
     <p>管理ユーザーでログインしています。</p>

@@ -7,7 +7,13 @@
 ?>
 <form class="character-form" method="post" enctype="multipart/form-data">
   <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
+  <?php if ($action === 'edit'): ?>
+    <p><strong><?= h(CHARACTER_ID_LABEL) ?></strong><br><?= h($character['id']) ?></p>
+  <?php endif; ?>
   <?php foreach ($fields as $key => [$label, $limit]): ?>
+    <?php if (($key === 'color' && $label === '文字色') || ($key === 'background_color' && $label === '背景色')): ?>
+      <?php $label = '基本' . $label; ?>
+    <?php endif; ?>
     <?php if (isset(CHARACTER_CHOICES[$key])): ?>
       <?php Template::render('characters/templates/parts/choice', [
         'key' => $key, 'label' => $label, 'value' => $character[$key] ?? '',
@@ -17,7 +23,7 @@
     <label><?= h($label) ?><?php if ($key === 'full_name'): ?><span class="required">必須</span><?php else: ?><span class="optional">任意</span><?php endif; ?>
       <?php if (Character::isLongText($key)): ?><span class="html-mark">HTML可</span><?php endif; ?>
       <?php if (Character::isLongText($key)): ?>
-        <textarea name="<?= h($key) ?>" rows="5"><?= h($character[$key] ?? '') ?></textarea>
+        <textarea name="<?= h($key) ?>" rows="2"><?= h($character[$key] ?? '') ?></textarea>
       <?php elseif (in_array($key, ['color', 'background_color'], true)): ?>
         <span class="color-fields"><?php Template::render('templates/parts/color', ['name' => $key, 'value' => $character[$key], 'label' => $label]); ?></span>
       <?php else: ?>

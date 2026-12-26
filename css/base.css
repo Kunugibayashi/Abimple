@@ -59,6 +59,11 @@ button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8
   filter: none;
 }
 
+/* ルーム一覧とログの参加者名は余白で区切る。 */
+.participant-list { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem; min-width: 0; }
+.participant-list > :is(.participant, .keyword-member) { max-width: 100%; }
+.room-members a.participant:hover { text-decoration: none; }
+
 /* ルーム本来の文字色はそのまま使う。 */
 .room .success { margin: 2rem 0; text-align: center; }
 
