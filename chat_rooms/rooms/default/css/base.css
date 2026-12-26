@@ -133,8 +133,10 @@
 .dice-form label { display: flex; gap: .5rem; flex: 1; align-items: center; }
 .room .game-form button { font-size: 1rem; }
 .room .game-form:not(.dice-form) button { width: 100%; }
-.dice-success, .game-player { font-weight: bold; }
-.dice-fail { text-decoration: underline; }
+.game-player { font-weight: bold; }
+.dice-arrow { font-size: .7rem; margin: 0 1rem; }
+.dice-success { font-weight: bold; color: #00bfff; }
+.dice-fail { font-weight: bold; color: #8b0000; }
 .room .entry-form textarea { display: block; width: 100%; }
 .dice-help summary { cursor: pointer; }
 .room button.drawonly-button { border: 2px solid #3e463b; }
@@ -229,5 +231,3 @@
 .log-export .system-message > .fullname { font-weight: bold; }
 .log-export .chat-arrow { padding: 0; margin-right: .25rem; }
 .log-export .chat-record time, .log-export .chat-edited { margin-left: 0; }
-.log-export .dice-success { color: #00bfff; }
-.log-export .dice-fail { font-weight: bold; color: #8b0000; text-decoration: none; }

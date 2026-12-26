@@ -87,8 +87,9 @@ return new class
     }
     $comparison = preg_split('/(>=|<=|>|<|=)/', $formula, -1, PREG_SPLIT_DELIM_CAPTURE);
     $left = DiceExpression::calculate($comparison[0]);
+    $arrow = '<span class="dice-arrow">＞</span>';
     $display = '<span class="dice">' . h($command . ($comment === '' ? '' : ' ' . $comment))
-      . ' ＞ ' . h($process) . ' ＞ ' . h((string) $left);
+      . $arrow . h($process) . $arrow . h((string) $left);
     if (count($comparison) === 3) {
       $operator = $comparison[1];
       $right = DiceExpression::calculate($comparison[2]);
@@ -96,7 +97,7 @@ return new class
         '>=' => $left >= $right, '<=' => $left <= $right, '>' => $left > $right,
         '<' => $left < $right, '=' => $left == $right,
       };
-      $display .= h($operator . $right) . ' ＞ ' . ($success
+      $display .= h($operator . $right) . $arrow . ($success
         ? '<span class="dice-success">成功</span>' : '<span class="dice-fail">失敗</span>');
     } elseif (count($comparison) !== 1) {
       throw new InvalidArgumentException('比較演算子は1つだけ指定してください。');
