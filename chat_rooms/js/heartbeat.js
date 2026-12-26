@@ -20,11 +20,14 @@ function showChatError(target, message) {
   }
 }
 
+// ルームが利用できなくなったら、定期更新を止めてログを消し、送信を無効にする。
 function disconnect() {
   stopped = true;
   clearInterval(timer);
   clearInterval(logTimer);
   live.replaceChildren();
+
+  // 利用できなくなった拡張機能の操作欄を取り除く。
   document.querySelectorAll('.extension-panel').forEach(panel => panel.remove());
   document.getElementById('id-log-records')?.replaceChildren();
   document.getElementById('id-viewers')?.remove();
@@ -33,6 +36,7 @@ function disconnect() {
   for (const button of document.querySelectorAll('button[type="submit"]')) button.disabled = true;
 }
 
+// 在室確認の通信に失敗したときは、閲覧者数を「―」にする。
 function markPresenceUnavailable(operation) {
   if (operation !== 'presence') return;
   const online = document.getElementById('id-onlinecount');
@@ -42,6 +46,8 @@ function markPresenceUnavailable(operation) {
 // 先行する送信・更新を反映してから、次の差分を問い合わせる。
 function communicate(url, data, operation = 'logs', {refreshOnError = false} = {}) {
   const target = ['logs', 'presence'].includes(operation) ? logError : resultArea;
+
+  // 前の通信が終わってから送信し、操作の種類に応じて画面を更新する。
   pending = pending.then(async () => {
     if (stopped) return;
     const refresh = ['logs', 'speak', 'game'].includes(operation);
@@ -50,6 +56,7 @@ function communicate(url, data, operation = 'logs', {refreshOnError = false} = {
       data.set('known', JSON.stringify(revisions()));
     }
     const controller = new AbortController();
+    // 通信が12秒以内に終わらなければ中断する。
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch(url, {method: 'POST', body: data, signal: controller.signal});
@@ -88,6 +95,7 @@ function communicate(url, data, operation = 'logs', {refreshOnError = false} = {
   return pending;
 }
 
+// 入室中または閲覧中の画面に合わせて最新のログを取得する。
 function refreshLogs() {
   const source = chatForm ?? live;
   return communicate(source.dataset.heartbeat ?? source.dataset.url, new URLSearchParams({token: source.dataset.token}));
@@ -100,6 +108,8 @@ function keepPresence() {
 }
 
 let logTimer;
+
+// ログの見出しに表示行数と更新間隔を表示する。
 function showLogSettings() {
   const heading = live.querySelector('.chat-log h2');
   if (!heading) return;
@@ -114,6 +124,7 @@ function showLogSettings() {
     + seconds + '秒' + (seconds === '0' ? '（手動）' : '');
 }
 
+// 指定した秒数で自動更新を設定し直す。0秒なら手動更新にする。
 function scheduleLogs() {
   clearInterval(logTimer);
   const seconds = Number(document.getElementById('id-logsec').value);
@@ -123,6 +134,7 @@ function scheduleLogs() {
 const guest = live.dataset.watch === 'guest';
 const timer = setInterval(chatForm ? keepPresence : refreshLogs, guest ? 60000 : 15000);
 if (guest && document.getElementById('id-viewers')) {
+  // 閲覧者数を表示する見学画面では、30秒ごとに閲覧中であることを知らせる。
   logTimer = setInterval(() => {
     const data = new URLSearchParams({token: live.dataset.token, presence_only: '1'});
     communicate(live.dataset.url, data, 'presence');
@@ -131,23 +143,30 @@ if (guest && document.getElementById('id-viewers')) {
 if (chatForm) {
   showLogSettings();
   scheduleLogs();
+
+  // 更新間隔の変更を表示に反映し、ログを取得してタイマーを設定し直す。
   document.getElementById('id-logsec').addEventListener('change', () => {
     showLogSettings();
     refreshLogs();
     scheduleLogs();
   });
+
+  // 表示行数の変更を見出しに反映し、指定した件数でログを取得し直す。
   document.getElementById('id-lognum').addEventListener('change', () => {
     showLogSettings();
     refreshLogs();
   });
 }
 
+// ログをすぐに取得し、次の自動更新までの時間を数え直す。
 function reloadLogs() {
   refreshLogs();
   scheduleLogs();
 }
 
 document.getElementById('id-refresh-logs')?.addEventListener('click', reloadLogs);
+
+// ブラウザーの「戻る」「進む」で保存済みの画面に戻ったとき、ログを最新にする。
 window.addEventListener('pageshow', event => {
   if (event.persisted) refreshLogs();
 });

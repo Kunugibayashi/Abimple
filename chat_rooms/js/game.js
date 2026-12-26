@@ -1,5 +1,6 @@
 'use strict';
 
+// ダイス・おみくじ・山札の操作を送信し、処理中は二重送信を防ぐ。
 document.querySelector('.game-actions').addEventListener('submit', async event => {
   event.preventDefault();
   const form = event.target;

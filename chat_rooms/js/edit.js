@@ -1,5 +1,6 @@
 'use strict';
 
+// 編集した発言の本文を送信し、保存結果をその発言の編集欄に表示する。
 document.addEventListener('submit', async event => {
   const form = event.target;
   if (!form.matches('.edit-message')) return;

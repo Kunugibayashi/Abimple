@@ -9,6 +9,7 @@ const bellSound = bell ? new Audio(bell.dataset.sound) : null;
 
 if (bellSound) bellSound.volume = 0.5;
 
+// ベル通知が有効なときだけ、通知音を先頭から再生する。
 function ringBell() {
   if (!bell?.checked) return;
   bellSound.currentTime = 0;
@@ -16,6 +17,7 @@ function ringBell() {
   bellSound.play().catch(() => {});
 }
 
+// 選択した宛先に合わせて送信ボタンを「発言」と「ささやく」で切り替える。
 function updateSpeakLabel() {
   if (!recipient) return;
   const button = chatForm.querySelector('button[type="submit"]');
@@ -25,6 +27,7 @@ function updateSpeakLabel() {
 recipient?.addEventListener('change', updateSpeakLabel);
 updateSpeakLabel();
 
+// 参加者に合わせてささやき先の一覧を更新し、選択中の相手がいれば選択を保つ。
 function updateRecipients(people) {
   if (!recipient) return;
   const current = recipient.value;
@@ -42,13 +45,18 @@ function updateRecipients(people) {
   updateSpeakLabel();
 }
 
+// 表示中のログとサーバー側の変更を照合するための一覧を作る。
 function revisions() {
   const records = document.querySelectorAll('#id-log-records > article');
+
+  // ログIDをキーにして更新番号を数値で記録する。
   return Object.fromEntries(Array.from(records, row => [row.dataset.logId, Number(row.dataset.revision)]));
 }
 
+// 閲覧者数、参加者、宛先を更新し、受信内容に応じてログ全体または変更分を反映する。
 function updateLogs(result) {
   if (result.canView === false) {
+    // 閲覧できなくなったら、拡張機能の操作欄と現行ログのダウンロードリンクを取り除く。
     document.querySelectorAll('.extension-panel, a[href*="download_current_log.php"]').forEach(node => node.remove());
   }
   const viewers = document.getElementById('id-viewers');
@@ -64,6 +72,8 @@ function updateLogs(result) {
   }
   live.querySelector('.room-members').outerHTML = result.membersHtml;
   const records = document.getElementById('id-log-records');
+
+  // 更新のない行を再利用するため、ログIDと表示中の行を対応付ける。
   const rows = new Map(Array.from(records.children, row => [Number(row.dataset.logId), row]));
   for (const change of [...result.added, ...result.updated]) {
     const template = document.createElement('template');
@@ -71,6 +81,7 @@ function updateLogs(result) {
     rows.set(change.id, template.content.firstElementChild);
   }
   if (result.added.length || result.updated.length || records.children.length !== result.order.length) {
+    // サーバーが指定した順にログを並べ、表示対象から外れた行を除く。
     records.replaceChildren(...result.order.map(id => rows.get(id)));
   }
   document.getElementById('id-empty-log').hidden = result.order.length > 0;

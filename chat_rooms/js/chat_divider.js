@@ -30,20 +30,27 @@
     divider.setAttribute('aria-valuetext', '発言欄 ' + Math.round(100 * controls.offsetHeight / total) + '％');
   }
 
+  // 分割線をつかんだ位置を記録し、線の外に移動してもドラッグを続けられるようにする。
   divider.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !event.isPrimary) return;
     grabOffset = event.clientY - divider.getBoundingClientRect().top;
     divider.setPointerCapture(event.pointerId);
   });
+
+  // ドラッグ中の分割線の位置に合わせて発言欄の高さを変える。
   divider.addEventListener('pointermove', event => {
     if (!event.isPrimary || !divider.hasPointerCapture(event.pointerId)) return;
     resize(event.clientY - grabOffset - controls.getBoundingClientRect().top);
   });
+
+  // 上下の矢印キーで発言欄の高さを10ピクセルずつ変える。
   divider.addEventListener('keydown', event => {
     if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
     event.preventDefault();
     resize(controls.offsetHeight + (event.key === 'ArrowUp' ? -10 : 10));
   });
+
+  // 画面や操作欄の大きさが変わったら、発言欄とログの高さを再計算する。
   const observer = new ResizeObserver(() => resize());
   observer.observe(layout);
   observer.observe(divider);

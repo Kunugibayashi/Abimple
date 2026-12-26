@@ -1,5 +1,6 @@
 'use strict';
 
+// 各欄に指定されたURLから新着情報を取得して表示する。
 async function loadNews(container) {
   try {
     const response = await fetch(container.dataset.newsUrl);
