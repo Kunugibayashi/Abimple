@@ -5,13 +5,13 @@ final class Csrf
 {
   public static function token(string $action): string
   {
-    return $_SESSION['csrf_tokens'][$action] ??= bin2hex(random_bytes(32));
+    return $_SESSION[Session::CSRF_TOKENS][$action] ??= bin2hex(random_bytes(32));
   }
 
   public static function matches(string $action): bool
   {
     $actual = $_POST['token'] ?? null;
-    $expected = $_SESSION['csrf_tokens'][$action] ?? null;
+    $expected = $_SESSION[Session::CSRF_TOKENS][$action] ?? null;
     return $_SERVER['REQUEST_METHOD'] === 'POST' && is_string($actual) && is_string($expected)
       && hash_equals($expected, $actual);
   }

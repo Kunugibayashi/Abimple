@@ -58,7 +58,7 @@ final class EntryRepository
           throw new DomainException('このルームの入室条件を満たしていません。');
         }
         if ($existing) {
-          $visit = $_SESSION['room_entries'][$character['id']] ?? null;
+          $visit = $_SESSION[Session::ROOM_ENTRIES][$character['id']] ?? null;
           if (($visit['visit_key'] ?? null) !== $existing['visit_key']) {
             // ログインし直した場合だけ、新しい入室フォームの値を採用する。
             $connection->prepare("UPDATE $entries SET color = ?, background_color = ?, memo = ?,

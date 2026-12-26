@@ -13,14 +13,14 @@ final class ListNavigation
   public static function remember(string $feature, string $name, int $page): void
   {
     if (in_array($name, self::LISTS[$feature], true)) {
-      $_SESSION['previous_list'][$feature] = ['name' => $name, 'page' => $page];
+      $_SESSION[Session::PREVIOUS_LIST][$feature] = ['name' => $name, 'page' => $page];
     }
   }
 
   public static function getUrl(string $feature): string
   {
     $allowed = self::LISTS[$feature];
-    $saved = $_SESSION['previous_list'][$feature] ?? [];
+    $saved = $_SESSION[Session::PREVIOUS_LIST][$feature] ?? [];
     $name = in_array($saved['name'] ?? '', $allowed, true) ? $saved['name'] : $allowed[0];
     $page = min(1000000, max(1, (int) ($saved['page'] ?? 1)));
     return $name . '.php?page=' . $page;

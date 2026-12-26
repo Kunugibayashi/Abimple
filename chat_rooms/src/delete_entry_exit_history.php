@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   try {
     $history->delete($id);
     $success = '削除しました。';
-    unset($_SESSION['csrf_tokens'][$tokenName]);
+    unset($_SESSION[Session::CSRF_TOKENS][$tokenName]);
   } catch (DomainException $error) {
     $errors[] = $error->getMessage();
   }

@@ -8,9 +8,9 @@ $user = $auth->requireUser();
 Csrf::verify(RoomEntry::token($context, 'exit', $visitId));
 $result = $entries->operate($user, $characterId, $visitId, 'exit', ['announce' => ($_POST['announce'] ?? '') === '1']);
 $exitType = (int) $result['exit_type'];
-unset($_SESSION['room_entries'][$characterId]);
-if (!array_filter($_SESSION['room_entries'], static fn(array $record) => $record['room_key'] === $context->key)) {
-  unset($_SESSION['room_keywords'][$context->key]);
+unset($_SESSION[Session::ROOM_ENTRIES][$characterId]);
+if (!array_filter($_SESSION[Session::ROOM_ENTRIES], static fn(array $record) => $record['room_key'] === $context->key)) {
+  unset($_SESSION[Session::ROOM_KEYWORDS][$context->key]);
 }
 $notice = $entries->notice();
 // 退室確定後の閲覧権限で取得する。最終処理の再試行待ちでも退室結果は表示する。

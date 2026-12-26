@@ -14,7 +14,13 @@ final class RoomAccess
 
   public static function visit(RoomContext $context, array $user, ?array $entry, int $characterId, int $visitId): array
   {
-    $saved = $_SESSION['room_entries'][$characterId] ?? null;
+    $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
+    // 別の利用者の操作で退室が確定した場合は、本人の次の入室確認で破棄します。
+    // 古いタブからの通信で、新しい入室の値を消さないようにします。
+    if ($saved && $saved['room_key'] === $context->key && $saved['id'] === $visitId
+        && (!$entry || $entry['visit_key'] !== $saved['visit_key'])) {
+      Session::clearExtensions($context->key, $characterId);
+    }
     if (!$entry || !$saved || $saved['room_id'] !== $context->id || $saved['room_key'] !== $context->key
         || $saved['id'] !== $visitId
         || $visitId !== (int) $entry['id'] || $user['id'] !== (int) $entry['user_id']
@@ -29,7 +35,7 @@ final class RoomAccess
   {
     return (int) $settings['room_id'] === $context->id && in_array($settings['secret_type'], [0, 1, 2], true)
       && ($settings['secret_type'] === 0 || ($secret['keyword_hash'] !== ''
-        && ($_SESSION['room_keywords'][$context->key] ?? null) === (int) $secret['revision']))
+        && ($_SESSION[Session::ROOM_KEYWORDS][$context->key] ?? null) === (int) $secret['revision']))
       && $context->implementation('RoomRules')->canView($settings, $secret, $context);
   }
 
@@ -79,7 +85,7 @@ final class RoomAccess
     string $extensionId, callable $operation, bool $update = false, ?RoomContext $target = null): mixed
   {
     $user = $auth->currentUser();
-    $saved = $_SESSION['room_entries'][$characterId] ?? null;
+    $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
     if (!$user || !$saved || $saved['id'] !== $visitId) {
       throw new DomainException('現在の入室情報を確認できません。');
     }
@@ -133,9 +139,17 @@ final class RoomAccess
       }
       $context = $room->forExtension($pdo, $tables, $entry, $owner, $settings, $items, $names, $id, $update);
       $value = $operation($context, $items[$id]);
-      $context->checkResult();
-      return ['value' => $value];
+      return ['value' => $value, 'session' => $context->checkResult()];
     });
+
+    // DBの確定後に、対象の拡張機能とキャラクターの値だけを反映します。
+    if ($update) {
+      if ($result['session']) {
+        $_SESSION[Session::EXTENSIONS][$room->key][$id][$character] = $result['session'];
+      } else {
+        Session::clearExtensions($room->key, $character, $id);
+      }
+    }
     return $result['value'];
   }
 }

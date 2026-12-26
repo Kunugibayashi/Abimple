@@ -9,7 +9,7 @@ final class Auth
 
   public function currentUser(): ?array
   {
-    $current = $_SESSION['user'] ?? null;
+    $current = $_SESSION[Session::USER] ?? null;
     if ($current === null) {
       return null;
     }
@@ -54,7 +54,7 @@ final class Auth
       return ['認証できませんでした。ユーザー名かパスワードが異なります。'];
     }
     Session::renew();
-    $_SESSION['user'] = ['id' => (int) $account['id'], 'user_name' => $account['user_name']];
+    $_SESSION[Session::USER] = ['id' => (int) $account['id'], 'user_name' => $account['user_name']];
     return [];
   }
 

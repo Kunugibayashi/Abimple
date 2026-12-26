@@ -9,7 +9,7 @@ final class OnlineRepository
       return null;
     }
     // 同じセッションの複数タブは1人。入室期限とは独立して直近60秒を集計する。
-    $key = $_SESSION['room_viewers'][$context->key] ??= bin2hex(random_bytes(16));
+    $key = $_SESSION[Session::ROOM_VIEWERS][$context->key] ??= bin2hex(random_bytes(16));
     $table = $tables['chat_onlines'];
     $connection->prepare("DELETE FROM $table WHERE last_seen_at < ?")
       ->execute([gmdate('Y-m-d H:i:s', time() - 60)]);

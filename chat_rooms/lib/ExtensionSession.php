@@ -11,6 +11,7 @@ trait ExtensionSession
   private array $items;
   private array $names;
   private string $extensionId;
+  private array $sessionValues;
   private bool $update = false;
   private bool $failed = false;
 
@@ -27,6 +28,8 @@ trait ExtensionSession
     $context->items = $items;
     $context->names = $names;
     $context->extensionId = $id;
+    // 更新に失敗したときは、操作中の変更をセッションに残しません。
+    $context->sessionValues = $_SESSION[Session::EXTENSIONS][$this->key][$id][$entry['character_id']] ?? [];
     $context->update = $update;
     return $context;
   }
@@ -45,6 +48,41 @@ trait ExtensionSession
   public function getCharacter(): array
   {
     return array_intersect_key($this->character, array_flip(['id', 'full_name', 'color', 'background_color']));
+  }
+
+  // 表示・更新のどちらでも、自分の拡張機能と入室中のキャラクターの値だけを取得できます。
+  public function getSession(string $name): mixed
+  {
+    return $this->sessionValues[$name] ?? null;
+  }
+
+  // セッションの変更は、本体で更新権限とトークンを確認した操作に限ります。
+  private function requireSessionUpdate(): void
+  {
+    if (!$this->update) {
+      throw new DomainException('拡張機能のセッションは更新処理で変更してください。');
+    }
+  }
+
+  // 画面を移動しても保持する一時的な値を保存します。
+  public function setSession(string $name, mixed $value): void
+  {
+    $this->requireSessionUpdate();
+    $this->sessionValues[$name] = $value;
+  }
+
+  // 指定した項目だけを削除します。
+  public function removeSession(string $name): void
+  {
+    $this->requireSessionUpdate();
+    unset($this->sessionValues[$name]);
+  }
+
+  // 同じルームの他の拡張機能や、他のキャラクターの値は残します。
+  public function clearSession(): void
+  {
+    $this->requireSessionUpdate();
+    $this->sessionValues = [];
   }
 
   public function getMembers(): array
@@ -80,11 +118,13 @@ trait ExtensionSession
     $this->addExtensionLog(['message' => $message], $recipientId);
   }
 
-  public function checkResult(): void
+  // 本体が処理結果を確認し、成功時に反映するセッションの値を受け取ります。
+  public function checkResult(): array
   {
     if ($this->failed) {
       throw new RuntimeException('発言を保存できません。');
     }
+    return $this->sessionValues;
   }
 
   // 複数の拡張は parts[id] にサーバーで生成した前後のHTMLを渡す。

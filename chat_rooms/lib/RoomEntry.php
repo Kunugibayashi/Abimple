@@ -13,16 +13,29 @@ final class RoomEntry
     return $query->fetchAll();
   }
 
+  // 退室確定後に、現在のPHPセッションに属する入室のデータだけを削除します。
+  public static function clearVisitExtensions(array $entry): void
+  {
+    $characterId = (int) $entry['character_id'];
+    $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
+    if ($saved && $saved['visit_key'] === $entry['visit_key']) {
+      Session::clearExtensions($saved['room_key'], $characterId);
+    }
+  }
+
   public static function activeNames(RoomContext $context, int $userId): array
   {
     $here = $elsewhere = [];
     $rooms = new RoomsRepository($context->database);
-    foreach ($_SESSION['room_entries'] ?? [] as $characterId => $visit) {
+    foreach ($_SESSION[Session::ROOM_ENTRIES] ?? [] as $characterId => $visit) {
       $id = $visit['room_id'];
       try {
         $room = $rooms->find($id);
-        if (!$room || $room['room_key'] !== $visit['room_key']
-            || !RoomContext::matches($room)) {
+        if (!$room || $room['room_key'] !== $visit['room_key']) {
+          Session::clearExtensions($visit['room_key'], (int) $characterId);
+          continue;
+        }
+        if (!RoomContext::matches($room)) {
           continue;
         }
         $directory = $room['room_directory'];
@@ -35,6 +48,7 @@ final class RoomEntry
         $entry = $query->fetch();
         $query->closeCursor();
         if (!$entry || ($minutes > 0 && $entry['last_seen_at'] <= gmdate('Y-m-d H:i:s', time() - $minutes * 60))) {
+          Session::clearExtensions($visit['room_key'], (int) $characterId);
           continue;
         }
         if ($id === $context->id) {

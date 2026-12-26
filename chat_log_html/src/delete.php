@@ -11,6 +11,6 @@ $message = $record ? '' : LogWarehouse::NOT_FOUND_MESSAGE;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   Csrf::verify($action);
   $message = $warehouse->delete($id);
-  unset($_SESSION['csrf_tokens'][$action]);
+  unset($_SESSION[Session::CSRF_TOKENS][$action]);
 }
 Template::page('ログ削除', 'chat_log_html/templates/delete', compact('action', 'record', 'message'));

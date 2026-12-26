@@ -21,21 +21,27 @@ final class RoomLifecycle
   public function run(array $related, callable $operation, bool $management = false): mixed
   {
     return RoomLock::exclusive('operation', $this->roomId, function () use ($related, $operation, $management) {
-      $pending = $this->storage->transaction($this->directory, ['chat_entries'], static function (
+      [$pending, $expired] = $this->storage->transaction($this->directory, ['chat_entries'], static function (
         PDO $connection, array $tables, array $settings
       ) {
         // この室の排他取得時に残っていた pending は前回の中断分。管理画面から再開する。
         $connection->exec("UPDATE {$tables['chat_ends']} SET state = 'failed' WHERE state = 'pending'");
+        $expired = [];
         $minutes = (int) $settings['auto_exit_minutes'];
         if ($minutes > 0) {
-          $query = $connection->prepare("SELECT id, entry_key, character_id, full_name, color, background_color FROM {$tables['chat_entries']} WHERE last_seen_at <= ?");
+          $query = $connection->prepare("SELECT id, entry_key, visit_key, character_id, full_name, color, background_color FROM {$tables['chat_entries']} WHERE last_seen_at <= ?");
           $query->execute([gmdate('Y-m-d H:i:s', time() - $minutes * 60)]);
-          foreach ($query->fetchAll() as $entry) {
+          $expired = $query->fetchAll();
+          foreach ($expired as $entry) {
             self::remove($connection, $tables, $settings, $entry);
           }
         }
-        return $connection->query("SELECT * FROM {$tables['chat_ends']} WHERE state = 'pending'")->fetchAll();
+        $pending = $connection->query("SELECT * FROM {$tables['chat_ends']} WHERE state = 'pending'")->fetchAll();
+        return [$pending, $expired];
       });
+      foreach ($expired as $entry) {
+        RoomEntry::clearVisitExtensions($entry);
+      }
       foreach ($pending as $end) {
         $this->finish($end);
       }
@@ -49,6 +55,10 @@ final class RoomLifecycle
         }
         return $operation($connection, $tables, $settings);
       });
+      if (is_array($result) && isset($result['exited_entry'])) {
+        RoomEntry::clearVisitExtensions($result['exited_entry']);
+        unset($result['exited_entry']);
+      }
       if (is_array($result) && isset($result['final_exit'])) {
         $this->finish($result['final_exit']);
       }
@@ -84,7 +94,7 @@ final class RoomLifecycle
     $connection->prepare("UPDATE {$tables['chat_ends']} SET participants = ? WHERE entry_key = ?")
       ->execute([json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE), $entry['entry_key']]);
     if (!$last) {
-      return [];
+      return ['exited_entry' => $entry];
     }
     $update = $connection->prepare("UPDATE {$tables['chat_ends']} SET state = 'pending', title = ?,
       secret_type = ?, ended_at = CURRENT_TIMESTAMP WHERE entry_key = ? AND state = 'active'");
@@ -94,7 +104,7 @@ final class RoomLifecycle
     }
     $query = $connection->prepare("SELECT * FROM {$tables['chat_ends']} WHERE entry_key = ?");
     $query->execute([$entry['entry_key']]);
-    return ['final_exit' => $query->fetch()];
+    return ['exited_entry' => $entry, 'final_exit' => $query->fetch()];
   }
 
   public function retry(string $key): void

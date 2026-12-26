@@ -91,7 +91,7 @@ final class Information
         }
       }
       if ($success !== '') {
-        unset($_SESSION['csrf_tokens'][$tokenName]);
+        unset($_SESSION[Session::CSRF_TOKENS][$tokenName]);
       }
     }
     Template::page($heading, 'information/templates/form', compact(

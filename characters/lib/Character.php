@@ -72,12 +72,12 @@ final class Character
       foreach (array_keys($searchFields) as $key) {
         $criteria[$key] = inputParam($key, SEARCH_KEY_LIMIT);
       }
-      $_SESSION['character_search'] = $criteria;
+      $_SESSION[Session::CHARACTER_SEARCH] = $criteria;
       $page = 1;
     } elseif (!$personal && isset($_GET['page'])) {
-      $criteria = array_intersect_key($_SESSION['character_search'] ?? [], $searchFields);
+      $criteria = array_intersect_key($_SESSION[Session::CHARACTER_SEARCH] ?? [], $searchFields);
     } elseif (!$personal) {
-      unset($_SESSION['character_search']);
+      unset($_SESSION[Session::CHARACTER_SEARCH]);
     }
     $repository = new CharacterRepository($database);
     if ($personal) {
@@ -148,7 +148,7 @@ final class Character
           }
         }
         if ($success !== '') {
-          unset($_SESSION['csrf_tokens'][$tokenName]);
+          unset($_SESSION[Session::CSRF_TOKENS][$tokenName]);
         }
       }
     } catch (DomainException $error) {

@@ -91,7 +91,7 @@ final class Letter
           'from_character_id' => $senderId, 'from_full_name' => $senders[$senderId],
           'title' => $title, 'message' => $message,
         ]);
-        unset($_SESSION['csrf_tokens'][$tokenName]);
+        unset($_SESSION[Session::CSRF_TOKENS][$tokenName]);
         if ($delivered) {
           $success = '送信しました。';
         } else {
@@ -151,7 +151,7 @@ final class Letter
         self::error('指定された私書がありません。', 404);
         return;
       }
-      unset($_SESSION['csrf_tokens'][$tokenName]);
+      unset($_SESSION[Session::CSRF_TOKENS][$tokenName]);
       $success = '削除しました。';
     }
     Template::page($heading, 'letters/templates/view', compact(

@@ -54,7 +54,13 @@ final class RoomContext
 
   public function remember(array $entry): void
   {
-    $_SESSION['room_entries'][$entry['character_id']] = [
+    $characterId = (int) $entry['character_id'];
+    $previous = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
+    // 同じ入室への復帰では保持し、別の入室に切り替わるときだけ前回の値を破棄します。
+    if ($previous && ($previous['room_key'] !== $this->key || $previous['visit_key'] !== $entry['visit_key'])) {
+      Session::clearExtensions($previous['room_key'], $characterId);
+    }
+    $_SESSION[Session::ROOM_ENTRIES][$characterId] = [
       'room_id' => $this->id, 'room_key' => $this->key,
       'entry_key' => $entry['entry_key'], 'visit_key' => $entry['visit_key'], 'id' => (int) $entry['id'],
     ];

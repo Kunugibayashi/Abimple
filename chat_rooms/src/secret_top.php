@@ -19,10 +19,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   try {
     $revision = $repository->keyword(inputParam('keyword', 21), $setting, $user);
     if ($setting) {
-      unset($_SESSION['room_keywords'][$context->key]);
+      unset($_SESSION[Session::ROOM_KEYWORDS][$context->key]);
       $success = '入室キーワードを設定しました。もう一度入力して確認してください。';
     } else {
-      $_SESSION['room_keywords'][$context->key] = $revision;
+      $_SESSION[Session::ROOM_KEYWORDS][$context->key] = $revision;
       header('Location: ' . $context->url('room_top'), true, 303);
       exit;
     }

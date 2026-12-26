@@ -50,7 +50,7 @@ final class RoomForm
           }
         }
         if ($success !== '') {
-          unset($_SESSION['csrf_tokens'][$tokenName]);
+          unset($_SESSION[Session::CSRF_TOKENS][$tokenName]);
         }
       } catch (DomainException | InstallationException $error) {
         $errors[] = $error->getMessage();
