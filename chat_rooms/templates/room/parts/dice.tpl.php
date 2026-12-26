@@ -5,10 +5,11 @@
 ?>
 <form class="game-form dice-form" method="post" action="<?= h($context->url('dice', 'api') . $query) ?>">
   <input type="hidden" name="token" value="<?= h(Csrf::token(RoomEntry::token($context, 'dice', $visitId))) ?>">
-  <label>ダイス <input type="text" name="dice" placeholder="1d6 など" maxlength="200" autocomplete="off"></label>
+  <label for="id-dice">ダイス</label>
+  <input type="text" id="id-dice" name="dice" placeholder="1d6 など" maxlength="200" autocomplete="off">
+  <a class="dice-note chat-detail" href="<?= h(siteUrl('manual/src/dice_info.php')) ?>" target="_blank" rel="noopener">使用可能な形式についてはこちら。</a>
   <button type="submit">ダイスを振る</button>
 </form>
-<a class="chat-detail" href="<?= h(siteUrl('manual/src/dice_info.php')) ?>" target="_blank" rel="noopener">使用可能な形式についてはこちら。</a>
 <details class="dice-help chat-detail">
   <summary>ダイスの書き方</summary>
   <p>個数と面数を d でつなぎます。1回の指定は 1d1 ～ 10d100 です。例　2d6+1</p>

@@ -8,7 +8,9 @@
   .watch-controls .page-back-wrap { margin-top: .75rem; }
   .setting-controls .entry-form { padding: .75rem; }
   .room-top .room-links { padding-inline: .5rem; }
-  .speaker-label { flex-basis: auto; }
+  .speaker-label { flex-basis: auto; margin-right: .65rem; white-space: nowrap; }
+  .chat-fields, .chat-form > label { padding-block: .25rem; }
+  .chat-fields { font-size: .9rem; }
   .chat-input { padding-inline: .5rem; }
   .entry-colors { flex-direction: column; align-items: start; }
   .watch-controls > h1 { font-size: 1.4rem; }
@@ -19,7 +21,6 @@
   .watch-logs { flex: 1 0 10rem; contain: size; }
   .room-entrance .entrance-info .room-title { max-height: 100vw; }
   .room-entrance .room-title h1 { font-size: 2rem; }
-}
-@media (max-width: 36rem) {
-  .chat-title .exit-form select { grid-area: 2 / 1 / auto / -1; }
+  .chat-title { padding-inline: .5rem; }
+  .chat-title, .chat-title .chat-tools { column-gap: .75rem; }
 }

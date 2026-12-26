@@ -174,14 +174,20 @@ form .actions { margin-top: 2rem; }
 /* 案内ページ・説明書の記載例 */
 .guide-menu { margin-block: 2rem; }
 .guide-section { margin: 4rem 0; }
-.guide-section h2 { padding: .5rem; border: 1px solid #495062; border-radius: 1rem; }
 .guide-section pre { padding: 1rem; background: var(--tint); border-left: 6px solid var(--bar); white-space: pre-wrap; }
 .page .guide-table td { white-space: normal; }
 .page .guide-table { min-width: 36rem; }
-.page > .reference-guide > h2 {
-  margin-top: 2rem; padding: .5rem; border: 1px solid #495062;
-  border-radius: 1rem; background: transparent; color: var(--ink);
+/* 管理説明書・ダイス・HTMLタグの説明とチャットルーム管理画面の小見出し */
+.page :is(.guide-section, .reference-guide, .room-management) > h2 {
+  display: flex; align-items: center; gap: 1rem;
+  margin-top: 2rem; padding: .25rem 0;
+  font-size: 1.125rem; color: var(--bar); background: transparent;
 }
+.page :is(.guide-section, .reference-guide, .room-management) > h2::after {
+  content: ""; flex: 1; border-top: 2px solid #86917e;
+}
+/* 管理説明書の長い見出しが折り返しても横線を残す。 */
+.guide-section > h2::after { min-width: 2rem; }
 .tag-list th:not(:last-child) { width: 12.5%; }
 .tag-examples th:first-child { width: calc(100% / 6); }
 
@@ -328,7 +334,8 @@ form .actions { margin-top: 2rem; }
 
 .mailbox { padding-top: 2rem; }
 .page.letter-export:has(.letter-list) { padding-top: 4rem; }
-.keyword-actions, .letters .letter-message + .actions { justify-content: space-around; gap: .5rem 0; }
+.keyword-actions { justify-content: space-around; gap: .5rem 0; }
+.letters .letter-message + .actions > .warning { margin-left: auto; }
 .letters textarea { resize: vertical; }
 .letter-list { padding: 0; list-style: none; }
 table.letter-list { min-width: 48rem; }

@@ -87,6 +87,7 @@ final class RoomsRepository
           return $lifecycle->run([], fn() => $this->getSummary($id, $directory), true);
         });
         if ($room !== null) {
+          $room['id'] = $id;
           $room['url'] = RoomContext::endpoint($id, 'room_top');
           $rooms[] = $room;
         }

@@ -1,11 +1,11 @@
 <?php
 /** @var array[] $rooms */
 if (!$rooms): ?>
-  <p>掲載中のルームはありません。</p>
+  <p class="room-list-empty">掲載中のルームはありません。</p>
 <?php else: ?>
   <ul class="room-list">
     <?php foreach ($rooms as $room): ?>
-      <li>
+      <li data-room-id="<?= (int) $room['id'] ?>">
         <div class="room-links">
           <a href="<?= h($room['url']) ?>"><?= [0 => '', 1 => '【秘匿】', 2 => '【KEYWORD】'][$room['secret_type']] ?><?= h($room['title']) ?></a>（<a href="<?= h($room['url']) ?>" target="_blank" rel="noopener">別窓表示</a>）
         </div>

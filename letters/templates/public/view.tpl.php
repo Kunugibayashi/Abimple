@@ -12,7 +12,9 @@
   <?php foreach ($letters as $letter): ?>
     <?php Template::render('letters/templates/parts/message', compact('letter')); ?>
     <?php if ($isAdmin): ?>
-      <a class="button warning" href="inbox_delete.php?id=<?= h($letter['id']) ?>&amp;from=public_list">削除</a>
+      <div class="actions">
+        <a class="button warning" href="inbox_delete.php?id=<?= h($letter['id']) ?>&amp;from=public_list">削除</a>
+      </div>
     <?php endif; ?>
   <?php endforeach; ?>
   <div class="page-back-wrap"><a class="button" href="<?= h(ListNavigation::getUrl('letters')) ?>">一覧に戻る</a></div>

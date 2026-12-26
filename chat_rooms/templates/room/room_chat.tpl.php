@@ -17,8 +17,8 @@
 <body class="room">
   <main class="room-top chat-layout">
     <div class="chat-controls" id="id-chat-controls">
-      <header class="room-title chat-title">
-        <h1><?php require $context->part('guide'); ?></h1>
+      <header class="chat-title">
+        <?php require $context->part('chat_links'); ?>
         <?php require $context->part('exit_form'); ?>
       </header>
       <div class="chat-input">
@@ -37,7 +37,7 @@
          aria-orientation="horizontal" aria-controls="id-chat-controls" aria-label="発言欄の高さ"
          title="上下にドラッグ、または上下キーで高さを変更"></div>
     <div class="chat-output">
-      <h2 class="log-heading" id="id-room-log-heading"><?php require $context->part('guide'); ?></h2>
+      <h1 class="log-heading" id="id-room-log-heading"><?php require $context->part('guide'); ?></h1>
       <div id="id-room-live">
         <?php require $context->part('live'); ?>
       </div>

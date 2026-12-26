@@ -15,24 +15,42 @@
   <?php require $context->part('extensions'); ?>
   <h2>ログ取得</h2>
   <p><a class="button download-button" href="<?= h($context->url('admin_room_log', 'download')) ?>">ルームログ全出力</a></p>
-  <p>このルームのDBに残っているログを、ささやきを除いてすべてダウンロードします。<br>
+  <p class="note">このルームのDBに残っているログを、ささやきを除いてすべてダウンロードします。<br>
     ログ出力に失敗した場合などに使用してください。負荷が高いため、短時間に連続で行わないでください。</p>
   <p><a class="button download-button" href="<?= h($context->url('admin_whisper_log', 'download')) ?>">ささやきログ全出力</a></p>
-  <p>このルームのDBに残っている全ユーザーのささやきをダウンロードします。<br>
+  <p class="note">このルームのDBに残っている全ユーザーのささやきをダウンロードします。<br>
     管理者がささやきを閲覧できることを、利用者に事前にお知らせください。</p>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
-  <h2>入室者一覧</h2>
-  <?php if (!$members): ?><p>なし</p><?php endif; ?>
-  <?php foreach ($members as $member): ?>
-    <form method="post" class="actions">
-      <strong><?= h($member['full_name']) ?></strong>
-      <span>最終通信日時　<?php Template::render('templates/parts/date', ['date' => $member['last_seen_at']]); ?></span>
-      <input type="hidden" name="operation" value="force_exit">
-      <input type="hidden" name="target" value="<?= h($member['id']) ?>">
-      <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName . '_force_exit_' . $member['id'])) ?>">
-      <button type="submit">強制退室</button>
-    </form>
-  <?php endforeach; ?>
+  <h2 id="id-room-members-heading">入室者一覧</h2>
+  <?php if (!$members): ?>
+    <p>なし</p>
+  <?php else: ?>
+    <table class="room-member-list" aria-labelledby="id-room-members-heading">
+      <thead>
+        <tr>
+          <th scope="col">キャラクター名</th>
+          <th scope="col">最終通信日時</th>
+          <th scope="col">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <?php foreach ($members as $member): ?>
+          <tr>
+            <td><strong><?= h($member['full_name']) ?></strong></td>
+            <td><?php Template::render('templates/parts/date', ['date' => $member['last_seen_at']]); ?></td>
+            <td>
+              <form method="post" class="actions">
+                <input type="hidden" name="operation" value="force_exit">
+                <input type="hidden" name="target" value="<?= h($member['id']) ?>">
+                <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName . '_force_exit_' . $member['id'])) ?>">
+                <button type="submit">強制退室</button>
+              </form>
+            </td>
+          </tr>
+        <?php endforeach; ?>
+      </tbody>
+    </table>
+  <?php endif; ?>
   <?php foreach ($failures as $failure): ?>
     <form method="post" class="actions">
       <span><?php Template::render('templates/parts/date', ['date' => $failure['ended_at']]); ?>
@@ -128,7 +146,7 @@
         <?php if ($key === 'deck'): ?>
           <p class="note">カード名を半角カンマで区切ります。先頭の 0# は裏、1# は表です。省略したカードには 0# が付きます。カード名に # は使えません。</p>
         <?php else: ?>
-          <p class="note">候補を半角カンマで区切ります。改行は候補の中に残ります。</p>
+          <p class="note">候補を半角カンマで区切ります。候補内の改行は、そのまま抽選結果に反映されます。</p>
         <?php endif; ?>
         <button type="button" class="preview-button" data-game="<?= h($key) ?>">プレビュー</button>
         <output class="game-preview" aria-live="polite"></output>

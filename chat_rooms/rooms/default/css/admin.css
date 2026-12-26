@@ -1,9 +1,43 @@
-.page > .room-management > h2 {
-  padding: .5rem; border: 1px solid #495062; border-radius: 1rem;
-  background: transparent; color: var(--ink);
+/* 入室者一覧。名前が長くても最終通信日時と操作の位置を揃える。 */
+.room-member-list th:nth-child(2) { width: 14rem; }
+.room-member-list th:last-child { width: 8rem; text-align: center; }
+.room-member-list :is(th, td) { padding: .55rem .8rem; }
+.room-member-list td:first-child { white-space: normal; }
+.room-member-list td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.room-member-list form.actions { margin: 0; padding: 0; background: none; }
+
+/* 狭い画面では名前を上段、日時と強制退室ボタンを下段に置く。 */
+@media (max-width: 40rem) {
+  .page:has(> .room-management) { padding-inline: 1rem; }
+  .room-member-list, .room-member-list tbody { display: block; }
+  .room-member-list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .room-member-list tr {
+    display: grid; grid-template-columns: minmax(0, 1fr) max-content;
+    gap: .4rem .75rem; align-items: center; padding: .8rem; border-top: 1px solid #c4c3c4;
+  }
+  .room-member-list tr:last-child { border-bottom: 1px solid #c4c3c4; }
+  .room-member-list td { min-width: 0; padding: 0; white-space: normal; }
+  .room-member-list td:first-child { grid-column: 1 / -1; }
+  .room-member-list td:nth-child(2) { font-size: .84rem; }
+  .room-member-list td:nth-child(2)::before {
+    content: "最終通信日時"; display: block; color: var(--muted); font-size: .8rem;
+  }
 }
+
 .settings-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: 0 1.5rem; }
 .settings-pair label { min-width: 0; }
+
+/* 補足説明はボタンや入力欄のすぐ下に置き、次の項目との間に余白を取る。 */
+.room-management > p:has(+ .note),
+.room-settings label:has(+ .note),
+.room-settings .settings-pair:has(+ .note) > label { margin-bottom: 0; }
+.room-management .note {
+  margin: .375rem 0 1rem; padding-left: .625rem; border-left: 3px solid #86917e;
+  font-size: .875rem; line-height: 1.6; color: var(--muted);
+}
+.room-settings .settings-pair + .note { margin-top: .125rem; }
+.room-settings .note:has(+ .note) { margin-bottom: 0; }
+.room-settings .note + .note { margin-top: 0; padding-top: .375rem; }
 
 .room-settings fieldset { min-width: 0; padding: 1rem; margin: 1rem 0; border: 1px solid var(--line); }
 .room-settings legend { padding: 0 .5rem; font-weight: bold; }

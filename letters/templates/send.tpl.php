@@ -19,12 +19,12 @@
     <?php Template::render('letters/templates/parts/notice'); ?>
     <form method="post">
       <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
-      <p><strong>宛先</strong><br><?= h($recipient['id']) ?>：<?= h($recipient['full_name']) ?></p>
+      <p><strong>宛先</strong><br><?= h($recipient['full_name']) ?></p>
       <label>差出人<span class="required">必須</span>
         <select name="from_character_id">
           <option value="">選択してください</option>
           <?php foreach ($senders as $id => $name): ?>
-            <option value="<?= h($id) ?>"<?= (int) $id === $senderId ? ' selected' : '' ?>><?= h($name) ?>（ID <?= h($id) ?>）</option>
+            <option value="<?= h($id) ?>"<?= (int) $id === $senderId ? ' selected' : '' ?>><?= h($name) ?></option>
           <?php endforeach; ?>
         </select>
       </label>

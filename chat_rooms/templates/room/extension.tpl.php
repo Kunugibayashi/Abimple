@@ -18,6 +18,7 @@
   <main class="room-top">
     <h1><?= h($extensions[0]['name']) ?></h1>
     <p><a href="<?= h($context->visitUrl('room_chat', $entry)) ?>">通常チャットに戻る</a></p>
+    <?php require $context->part('chat_links'); ?>
     <?php require $context->part('chat_form'); ?>
     <?php require $context->part('exit_form'); ?>
     <section class="extension-panel"><?= $extensions[0]['html'] ?></section>
