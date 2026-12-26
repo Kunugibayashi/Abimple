@@ -83,7 +83,7 @@ final class RoomsRepository
               || !RoomContext::matches($current)) {
             return null;
           }
-          $lifecycle = new RoomLifecycle(new RoomStorage($this->database, $id), $id, $directory);
+          $lifecycle = new RoomLifecycle(new RoomStorage($this->database, $id), $id, $directory, $current['room_key']);
           return $lifecycle->run([], fn() => $this->getSummary($id, $directory), true);
         });
         if ($room !== null) {

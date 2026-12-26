@@ -8,13 +8,14 @@ final class RoomLifecycle
   public function __construct(
     private readonly RoomStorage $storage,
     private readonly int $roomId,
-    private readonly string $directory
+    private readonly string $directory,
+    private readonly string $roomKey
   ) {
   }
 
   public static function forRoom(RoomContext $context): self
   {
-    return new self($context->storage, $context->id, $context->directory);
+    return new self($context->storage, $context->id, $context->directory, $context->key);
   }
 
   // 期限切れの確定は、直後の操作が拒否されても取り消さない。
@@ -40,7 +41,7 @@ final class RoomLifecycle
         return [$pending, $expired];
       });
       foreach ($expired as $entry) {
-        RoomEntry::clearVisitExtensions($entry);
+        RoomEntry::clearVisitData($this->roomKey, (int) $entry['character_id'], $entry);
       }
       foreach ($pending as $end) {
         $this->finish($end);
@@ -56,7 +57,8 @@ final class RoomLifecycle
         return $operation($connection, $tables, $settings);
       });
       if (is_array($result) && isset($result['exited_entry'])) {
-        RoomEntry::clearVisitExtensions($result['exited_entry']);
+        $entry = $result['exited_entry'];
+        RoomEntry::clearVisitData($this->roomKey, (int) $entry['character_id'], $entry);
         unset($result['exited_entry']);
       }
       if (is_array($result) && isset($result['final_exit'])) {

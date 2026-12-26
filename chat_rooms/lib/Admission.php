@@ -49,7 +49,7 @@ final class Admission
         if (!$found) {
           return;
         }
-        $lifecycle = new RoomLifecycle(new RoomStorage($context->database, $id), $id, $directory);
+        $lifecycle = new RoomLifecycle(new RoomStorage($context->database, $id), $id, $directory, $room['room_key']);
         $lifecycle->run(['chat_entries'], static function (PDO $connection, array $tables) use ($condition, $parameters) {
           $query = $connection->prepare("SELECT 1 FROM {$tables['chat_entries']} WHERE $condition LIMIT 1");
           $query->execute($parameters);

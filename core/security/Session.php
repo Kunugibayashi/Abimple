@@ -3,19 +3,81 @@ declare(strict_types=1);
 
 final class Session
 {
-  // 本体で使用する $_SESSION のキー。既存のログイン状態を引き継ぐため、値は変更しません。
-  public const USER = 'user';                         // ログイン中のユーザー
-  public const CSRF_TOKENS = 'csrf_tokens';           // 操作ごとの不正送信防止トークン
-  public const PREVIOUS_LIST = 'previous_list';       // 一覧画面の戻り先とページ番号
-  public const USER_SEARCH = 'user_search';           // ユーザーの検索条件
-  public const CHARACTER_SEARCH = 'character_search'; // 名簿の検索条件
+  // ============================================================
+  // セッション変数の構成（保存例）
+  // ============================================================
+  //
+  // $_SESSION
+  // ├─ user                              ログイン情報
+  // │  ├─ id                             ユーザーID
+  // │  └─ user_name                      ユーザー名
+  // │
+  // ├─ csrf_tokens                       不正送信防止トークン（一部抜粋）
+  // │  ├─ character_search               名簿検索
+  // │  ├─ room_abc_enter_0               入室
+  // │  ├─ room_abc_watch_0               閲覧
+  // │  ├─ room_abc_speak_15              発言
+  // │  ├─ room_abc_speak_16              別キャラクターの発言
+  // │  ├─ room_abc_heartbeat_15          ログ更新・入室維持
+  // │  ├─ room_abc_edit_123_15           発言編集（ログID 123）
+  // │  ├─ room_abc_dice_15               ダイス
+  // │  ├─ room_abc_extension_battle_15   拡張機能
+  // │  ├─ room_abc_exit_15               退室
+  // │  └─ room_settings_abc_force_exit_15  管理者による強制退室
+  // │
+  // ├─ previous_list                     一覧画面の戻り先
+  // │  └─ characters                     機能名（名簿）
+  // │     ├─ name                        画面名
+  // │     └─ page                        ページ番号
+  // │
+  // ├─ user_search                       ユーザー検索条件
+  // ├─ character_search                  名簿検索条件
+  // │
+  // ├─ room_entries                      入室情報
+  // │  ├─ 25                             キャラクターID
+  // │  │  ├─ room_id                     ルームID
+  // │  │  ├─ room_key                    ルーム固有の識別キー
+  // │  │  ├─ entry_key                   同じ会話の参加者が共有するキー
+  // │  │  ├─ visit_key                   新たに入室するたびに発行するキー
+  // │  │  └─ id                          入室記録ID
+  // │  └─ 26                             別キャラクターの入室情報
+  // │
+  // ├─ room_keywords                     入室キーワードの確認情報
+  // │  └─ abc → 3                        正しいキーワードを入力した時点の版番号
+  // │     キーワードを設定・リセットするたびに、DBの版番号が1つ増えます。
+  // │     DBの版番号が4になると、以前の確認（3）では閲覧できず、再入力が必要です。
+  // │     キーワードそのものはセッションに保存しません。
+  // │
+  // ├─ room_viewers                      閲覧者数の集計に使用
+  // │  └─ abc → 'jkl'                    ルームごとに発行する閲覧者識別キー
+  // │     同じセッションで同じルームを複数のタブで開いても、同じキーを使うため1人と数えます。
+  // │     直近60秒以内に通信があったキーを集計します。
+  // │
+  // └─ extensions                        拡張機能専用
+  //    └─ abc                            ルームキー
+  //       └─ battle                      拡張機能ID
+  //          ├─ 25                       キャラクターID
+  //          │  └─ target_id             拡張機能が設定する項目の例
+  //          └─ 26                       別キャラクターの情報
+  //
+  // ※ abc はルームキー、15・16 は入室記録ID、25・26 はキャラクターIDの例です。
+  // ※ 通常・自動・強制退室時は、対象の入室に紐づくトークンと拡張機能の情報を削除します。
+  //    別のセッションで退室が確定した場合は、本人の次の入室確認時または再入室時に削除します。
+  //    入室・閲覧用のトークン（末尾が 0）は残します。
+  //
+  // ============================================================
+  // セッション変数の定義
+  // ============================================================
+  // 既存のログイン状態を引き継ぐため、定数の値は変更しません。
 
-  // チャットルーム
-  public const ROOM_ENTRIES = 'room_entries';   // キャラクターごとの入室記録
-  public const ROOM_KEYWORDS = 'room_keywords'; // ルームごとのキーワード確認状態
-  public const ROOM_VIEWERS = 'room_viewers';   // ルームごとの閲覧者識別情報
-
-  // 拡張機能専用。ルームキー → 拡張機能ID → キャラクターID → 項目名の順に保存します。
+  public const USER = 'user';
+  public const CSRF_TOKENS = 'csrf_tokens';
+  public const PREVIOUS_LIST = 'previous_list';
+  public const USER_SEARCH = 'user_search';
+  public const CHARACTER_SEARCH = 'character_search';
+  public const ROOM_ENTRIES = 'room_entries';
+  public const ROOM_KEYWORDS = 'room_keywords';
+  public const ROOM_VIEWERS = 'room_viewers';
   public const EXTENSIONS = 'extensions';
 
   public static function start(bool $secure): void

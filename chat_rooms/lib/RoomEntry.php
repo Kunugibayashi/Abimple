@@ -13,14 +13,31 @@ final class RoomEntry
     return $query->fetchAll();
   }
 
-  // 退室確定後に、現在のPHPセッションに属する入室のデータだけを削除します。
-  public static function clearVisitExtensions(array $entry): void
+  // 退室確定後に、その入室に対して現在のPHPセッションで発行したトークンだけを削除します。
+  public static function clearVisitData(string $roomKey, int $characterId, array $visit): void
   {
-    $characterId = (int) $entry['character_id'];
-    $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
-    if ($saved && $saved['visit_key'] === $entry['visit_key']) {
-      Session::clearExtensions($saved['room_key'], $characterId);
+    $visitId = (int) $visit['id'];
+    if ($visitId <= 0) {
+      return;
     }
+    // 管理者が他の利用者を強制退室させた場合も、対象のボタン用トークンを破棄します。
+    unset($_SESSION[Session::CSRF_TOKENS]['room_settings_' . $roomKey . '_force_exit_' . $visitId]);
+
+    $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
+    if (!$saved || $saved['room_key'] !== $roomKey || $saved['id'] !== $visitId
+        || $saved['visit_key'] !== $visit['visit_key']) {
+      return;
+    }
+
+    // 操作名には発言編集や拡張機能のIDも含まれるため、前後の区切りを含めて照合します。
+    $prefix = self::tokenPrefix($roomKey);
+    $suffix = '_' . $visitId;
+    foreach (array_keys($_SESSION[Session::CSRF_TOKENS] ?? []) as $name) {
+      if (is_string($name) && str_starts_with($name, $prefix) && str_ends_with($name, $suffix)) {
+        unset($_SESSION[Session::CSRF_TOKENS][$name]);
+      }
+    }
+    Session::clearExtensions($roomKey, $characterId);
   }
 
   public static function activeNames(RoomContext $context, int $userId): array
@@ -32,7 +49,7 @@ final class RoomEntry
       try {
         $room = $rooms->find($id);
         if (!$room || $room['room_key'] !== $visit['room_key']) {
-          Session::clearExtensions($visit['room_key'], (int) $characterId);
+          self::clearVisitData($visit['room_key'], (int) $characterId, $visit);
           continue;
         }
         if (!RoomContext::matches($room)) {
@@ -47,7 +64,12 @@ final class RoomEntry
         $query->execute([$visit['id'], $characterId, $userId, $visit['entry_key'], $visit['visit_key']]);
         $entry = $query->fetch();
         $query->closeCursor();
-        if (!$entry || ($minutes > 0 && $entry['last_seen_at'] <= gmdate('Y-m-d H:i:s', time() - $minutes * 60))) {
+        if (!$entry) {
+          self::clearVisitData($visit['room_key'], (int) $characterId, $visit);
+          continue;
+        }
+        // 期限を過ぎても、DBで退室が確定するまではトークンを残します。
+        if ($minutes > 0 && $entry['last_seen_at'] <= gmdate('Y-m-d H:i:s', time() - $minutes * 60)) {
           Session::clearExtensions($visit['room_key'], (int) $characterId);
           continue;
         }
@@ -75,9 +97,14 @@ final class RoomEntry
     return [$character, $visit];
   }
 
+  private static function tokenPrefix(string $roomKey): string
+  {
+    return 'room_' . $roomKey . '_';
+  }
+
   public static function token(RoomContext $context, string $action, int $visitId): string
   {
-    return 'room_' . $context->key . '_' . $action . '_' . $visitId;
+    return self::tokenPrefix($context->key) . $action . '_' . $visitId;
   }
 
   public static function values(): array

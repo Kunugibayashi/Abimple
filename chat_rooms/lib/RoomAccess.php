@@ -19,7 +19,7 @@ final class RoomAccess
     // 古いタブからの通信で、新しい入室の値を消さないようにします。
     if ($saved && $saved['room_key'] === $context->key && $saved['id'] === $visitId
         && (!$entry || $entry['visit_key'] !== $saved['visit_key'])) {
-      Session::clearExtensions($context->key, $characterId);
+      RoomEntry::clearVisitData($context->key, $characterId, $saved);
     }
     if (!$entry || !$saved || $saved['room_id'] !== $context->id || $saved['room_key'] !== $context->key
         || $saved['id'] !== $visitId
