@@ -10,8 +10,8 @@
 ?>
 <section class="panel room-management">
   <h1>チャットルーム管理画面</h1>
-  <p>管理ユーザーでログインしています。<br>ルーム　<?= h($context->directory) ?></p>
-  <p>部屋の文字色や背景色は管理画面には反映されません。</p>
+  <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>ルーム　<?= h($context->directory) ?><br>
+    部屋の文字色や背景色は管理画面には反映されません。</p>
   <?php require $context->part('extensions'); ?>
   <h2>ログ取得</h2>
   <p><a class="button download-button" href="<?= h($context->url('admin_room_log', 'download')) ?>">ルームログ全出力</a></p>

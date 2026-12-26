@@ -65,7 +65,9 @@
 .menu-items a::marker { color: var(--ink); }
 .menu-button { display: none; border: 3px solid var(--menu-color); border-radius: 0; font-weight: bold; }
 .admin-notes { margin-top: 3rem; font-size: .9rem; }
-.admin-notes p { margin: 1rem 0; }
+.admin-notes .admin-notice { margin: 0; font-size: inherit; }
+.admin-notes p { margin: 0; }
+.admin-notes p + p { margin-top: .75rem; }
 
 /* フッター */
 .site footer { grid-area: footer; }
@@ -102,7 +104,6 @@
   }
   .admin-notes { flex: 0 1 15rem; height: 3rem; overflow: auto; margin: 0; background: var(--paper); color: var(--ink); }
   .admin-notes h2 { line-height: 2rem; }
-  .admin-notes p { margin-inline: .5rem; }
   #id-index-top { height: calc(100% - .45rem); }
 }
 
@@ -335,19 +336,41 @@ form .actions { margin-top: 2rem; }
 .mailbox { padding-top: 2rem; }
 .page.letter-export:has(.letter-list) { padding-top: 4rem; }
 .keyword-actions { justify-content: space-around; gap: .5rem 0; }
-.letters .letter-message + .actions > .warning { margin-left: auto; }
 .letters textarea { resize: vertical; }
 .letter-list { padding: 0; list-style: none; }
 table.letter-list { min-width: 48rem; }
 .letter-notice { margin: 1rem 0; }
 
 /* 私書本文と出力HTML */
-.letter-message { margin: .5rem auto; padding: 2rem; background: #f8f8ff; border: 1px solid #746c74; border-radius: .3rem; }
-.letter-message dl { display: grid; grid-template-columns: 10rem minmax(0, 1fr); margin: 0; }
-.letter-message dt, .letter-message dd { padding: .3rem .5rem; margin: .25rem 0; border-bottom: 1px dotted #746c74; }
-.letter-message dt { font-weight: bold; }
-.letter-message h2 { padding: 1rem 0 0; }
-.letter-body { padding: 1rem 0; overflow-wrap: anywhere; }
+.letter-message {
+  margin: 1.25rem auto 0; border: 1px solid #d7d3ce; border-radius: 5px; overflow: hidden;
+  background: #fffefd; color: #202821; font-family: Meiryo, sans-serif; line-height: 1.7;
+}
+.letter-heading {
+  display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; align-items: center; gap: .75rem;
+  padding: .6875rem 1.5rem; background: #e3e6dd; color: #354335; border-bottom: 1px solid #d5dace;
+}
+.letter-heading h2 { font-size: 1.125rem; line-height: 1.5; letter-spacing: .04em; }
+.letter-heading time {
+  font: .8125rem/1.6 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums;
+  letter-spacing: .045em; word-spacing: .5rem; color: #505c53;
+}
+.letter-content { display: flex; align-items: flex-end; gap: 1rem; padding: 1rem 1.5rem 1.25rem; }
+.letter-content > :first-child { flex: 1; min-width: 0; }
+.letter-details { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin: 0 0 .6875rem; font-size: .875rem; }
+.letter-details > div { display: flex; align-items: baseline; gap: .5625rem; }
+.letter-details > div + div { padding-left: 1rem; border-left: 1px solid #c5c7c3; }
+.letter-details dt { flex: none; font-size: .75rem; color: #627066; }
+.letter-details dd { margin: 0; font-weight: 600; color: #243647; }
+.letter-body { line-height: 1.85; overflow-wrap: anywhere; }
+.letter-actions { display: flex; justify-content: flex-end; gap: .75rem; }
+.letter-actions .button {
+  min-width: 4rem; padding: .4375rem .6875rem; font-size: .8125rem; line-height: 1;
+  color: #354335; border-color: #adb9a9; background: transparent; box-shadow: none;
+}
+.letter-actions .button.warning { color: #893f38; border-color: #d9c1bb; }
+.letter-actions .button:hover { filter: none; opacity: 1; background: #e3e6dd; }
+.letter-actions .button.warning:hover { background: #f8e9e6; }
 .letter-message:target { outline: 2px solid var(--line); }
 
 /* 出力した私書の末尾には、索引で選んだ行に戻るリンクを1つだけ表示する。 */

@@ -5,7 +5,7 @@
 <section class="panel information">
   <h1>お知らせ一覧</h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。<br>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>
       「操作」のカラムは管理ユーザーのみ表示されます。<br>
       管理ユーザーはお知らせ一覧から「編集」「削除」が可能です。</p>
   <?php endif; ?>

@@ -5,8 +5,8 @@
 <section class="panel">
   <h1>チャットルーム入退室履歴</h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。</p>
-    <p>入退室履歴は「削除」のみ可能です。</p>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>
+      入退室履歴は「削除」のみ可能です。</p>
   <?php endif; ?>
   <?php if (!$records): ?><p>データがありません。</p>
   <?php else: ?>

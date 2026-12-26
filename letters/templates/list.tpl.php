@@ -8,7 +8,7 @@
 <section class="panel letters mailbox">
   <h1><?= h($heading) ?></h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。</p>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p>
   <?php endif; ?>
   <?php Template::render('letters/templates/parts/notice'); ?>
   <?php if ($letters): ?>

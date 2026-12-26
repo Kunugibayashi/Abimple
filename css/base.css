@@ -38,6 +38,16 @@ button, .button, .room-button {
 }
 button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8; text-decoration: none; }
 
+/* 本体・管理メニュー・ルームで共通の管理ユーザー専用案内 */
+.admin-notice {
+  margin: 1rem 0; padding: .6875rem 1rem; border-left: 4px solid #536675;
+  background: #e4e8eb; color: #243345; font-size: .9375rem; line-height: 1.7;
+}
+.admin-notice > strong:first-child { color: #35495b; }
+@media (max-width: 480px) {
+  .admin-notice { padding: .625rem .75rem; }
+}
+
 /* 本体とルームで共通の戻るボタン */
 .page-back-wrap {
   display: flex;

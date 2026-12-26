@@ -9,11 +9,12 @@ $showForm = $success === '' && ($action !== 'delete' || !$errors);
 ?>
 <section class="panel">
   <h1><?= h($title) ?></h1>
-  <p>管理ユーザーでログインしています。</p>
-  <?php if ($action === 'edit'): ?>
-    <p>roomdir を変更してもルームの画面URLは変わりません。CSS・画像・拡張機能などのファイルのURLが変わります。<br>
-      入室者がいる場合、<strong class="point">入室中の画面でエラーが発生することがあります。</strong></p>
-  <?php endif; ?>
+  <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong>
+    <?php if ($action === 'edit'): ?><br>
+      roomdir を変更してもルームの画面URLは変わりません。CSS・画像・拡張機能などのファイルのURLが変わります。<br>
+      入室者がいる場合、<strong class="point">入室中の画面でエラーが発生することがあります。</strong>
+    <?php endif; ?>
+  </p>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
   <?php if ($showForm): ?>
     <form method="post"<?= $action === 'delete' ? ' class="confirmation"' : '' ?>>

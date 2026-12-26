@@ -8,7 +8,7 @@
 ?>
 <section class="panel information">
   <h1><?= h($heading) ?></h1>
-  <p>管理ユーザーでログインしています。</p>
+  <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p>
   <?php Template::render('templates/parts/messages', compact('errors', 'success') + [
     'detailUrl' => $success !== '' && $action !== 'delete' ? 'view.php?id=' . $post['id'] : null,
   ]); ?>

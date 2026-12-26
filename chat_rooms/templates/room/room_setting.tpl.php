@@ -20,7 +20,7 @@
     <div class="watch-controls setting-controls" id="id-chat-controls">
       <h1>自由設定項目変更</h1>
       <p>タイトルとルーム説明が変更できます。入室者がいる場合は変更できません。</p>
-      <?php if ($isAdmin): ?><p>管理ユーザーでログインしています。</p><?php endif; ?>
+      <?php if ($isAdmin): ?><p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p><?php endif; ?>
       <?php Template::render('templates/parts/messages', compact('success', 'errors')); ?>
       <form method="post" class="entry-form">
         <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">

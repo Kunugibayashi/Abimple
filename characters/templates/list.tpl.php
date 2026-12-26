@@ -15,7 +15,7 @@
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php if ($admin): ?>
-    <p>管理ユーザーでログインしています。<?php if (!$personal): ?><br>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><?php if (!$personal): ?><br>
       「操作」「ユーザーID」「ユーザー名」のカラムは管理ユーザーのみ表示されます。<br>
       管理ユーザーは<strong class="point">すべての名簿の「編集」「削除」が可能</strong>です。<br>
       管理ユーザーは非表示にしているすべてのカラムが表示されます。

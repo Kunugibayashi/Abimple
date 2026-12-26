@@ -4,7 +4,7 @@
 ?>
 <article class="panel information">
   <h1>お知らせ</h1>
-  <?php if ($isAdmin): ?><p>管理ユーザーでログインしています。</p><?php endif; ?>
+  <?php if ($isAdmin): ?><p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p><?php endif; ?>
   <div class="information-view">
     <h2><?= h($post['title']) ?></h2>
     <div class="information-date"><?php Template::render('information/templates/parts/date', compact('post')); ?></div>

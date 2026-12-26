@@ -9,7 +9,7 @@
 ?>
 <section class="panel">
   <h1>ユーザー一覧</h1>
-  <p>管理ユーザーでログインしています。<br>
+  <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>
       管理ユーザーは<strong class="point">管理者以外のすべてのユーザーの「削除」が可能</strong>です。</p>
   <p>ユーザーは「削除」のみ可能です。</p>
   <form action="?page=1" method="post" class="user-search">

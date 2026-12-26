@@ -13,7 +13,7 @@
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php if (Administrator::isAdmin($user)): ?>
-    <p>管理ユーザーでログインしています。
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong>
       <?php if ($action === 'delete'): ?>
         <br>管理ユーザーは<strong class="point">すべてのキャラクターの削除が可能</strong>です。
       <?php elseif ($action !== 'view'): ?>

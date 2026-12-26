@@ -12,7 +12,7 @@
 <section class="panel letters">
   <h1>私書詳細</h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。<?php if ($isDelete): ?><br>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><?php if ($isDelete): ?><br>
       管理ユーザーは<strong class="point">すべての私書の「削除」が可能</strong>です。<?php endif; ?></p>
   <?php endif; ?>
   <?php if ($success !== ''): ?>
@@ -28,15 +28,14 @@
         <button type="submit" class="warning">はい</button>
       </form>
     <?php endif; ?>
-    <?php Template::render('letters/templates/parts/message', compact('letter')); ?>
-    <?php if (!$isDelete): ?>
-      <div class="actions">
-        <?php if ($canReply): ?>
-          <a class="button" href="send.php?to_character_id=<?= h($letter['from_character_id']) ?>&amp;from_character_id=<?= h($letter['to_character_id']) ?>&amp;from=inbox">返信</a>
-        <?php endif; ?>
-        <a class="button warning" href="<?= h($box) ?>_delete.php?id=<?= h($letter['id']) ?>">削除</a>
-      </div>
-    <?php endif; ?>
+    <?php
+    $replyUrl = !$isDelete && $canReply
+      ? 'send.php?to_character_id=' . (int) $letter['from_character_id']
+        . '&from_character_id=' . (int) $letter['to_character_id'] . '&from=inbox'
+      : null;
+    $deleteUrl = $isDelete ? null : $box . '_delete.php?id=' . (int) $letter['id'];
+    Template::render('letters/templates/parts/message', compact('letter', 'replyUrl', 'deleteUrl'));
+    ?>
   <?php endif; ?>
   <div class="page-back-wrap">
     <?php if ($isInbox && $isDelete && ($_GET['from'] ?? '') === 'public_list'): ?>

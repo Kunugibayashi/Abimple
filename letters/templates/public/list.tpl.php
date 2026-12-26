@@ -8,7 +8,7 @@
 <section class="panel letters">
   <h1>公開私書一覧</h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。<br>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>
       管理ユーザーは<strong class="point">すべての私書の「削除」が可能</strong>です。<br>
       私書を削除する場合は、詳細画面から「削除」を選択してください。</p>
   <?php endif; ?>

@@ -49,12 +49,23 @@
   .copyright { margin-top: .2rem; }
 }
 
+/* 私書の詳細と出力HTMLでは、日時と操作ボタンをそれぞれ次の行に移す。 */
+@media (max-width: 600px) {
+  .page:has(> .letters > .letter-message, > .letter-message) { padding: .875rem .625rem; }
+  .letter-heading { grid-template-columns: 1rem minmax(0, 1fr); padding: .75rem 1rem; gap: .25rem .5625rem; }
+  .letter-heading time { grid-column: 2; }
+  .letter-content { flex-direction: column; align-items: stretch; gap: .625rem; padding: .875rem 1rem; }
+  .letter-details { gap: .3125rem .75rem; }
+  .letter-details > div { flex: 1 1 auto; }
+  .letter-details > div + div { padding-left: 0; border: 0; }
+  .letter-body { font-size: .9375rem; }
+  .letter-actions .button { padding: .5625rem .75rem; }
+}
+
 @media (max-width: 480px) {
   .site-top :is(.news-row, .information-news li, .letter-list li) { flex-direction: column; align-items: stretch; }
   .page.site-top :is(.news-row, .information-news li, .letter-list li) > :is(a, span, time) { flex: auto; }
   .site-top :is(.news-row, .information-news li, .letter-list li) > .news-id { align-self: flex-start; }
-  .profile, .letter-message dl { grid-template-columns: minmax(0, 1fr); }
+  .profile { grid-template-columns: minmax(0, 1fr); }
   .profile dd { border-left: 1px solid #746c74; }
-  .letter-message { padding: 1rem; }
-  .letter-message dt { border: 0; }
 }

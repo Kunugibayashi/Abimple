@@ -7,7 +7,7 @@ $showForm = $success === '' && !$errors;
 ?>
 <section class="panel">
   <h1>チャットルーム入退室履歴削除</h1>
-  <p>管理ユーザーでログインしています。</p>
+  <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
   <?php if ($showForm): ?>
     <p><strong class="point"><?= h($record['room_title']) ?>：<?= h($record['message']) ?></strong> を削除します。</p>

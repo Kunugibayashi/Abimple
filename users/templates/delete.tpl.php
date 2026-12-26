@@ -9,7 +9,7 @@
 <section class="panel">
   <h1>ユーザー削除確認</h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。<br>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>
       管理ユーザーは<strong class="point">管理者以外のすべてのユーザーの「削除」が可能</strong>です。</p>
   <?php endif; ?>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>

@@ -5,7 +5,7 @@
 ?>
 <section class="panel">
   <h1>ログ削除確認</h1>
-  <p>管理ユーザーでログインしています。<br>
+  <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong><br>
     管理ユーザーは<strong class="point">ログの「削除」のみが可能</strong>です。<br>
     出力されたログファイルは chat_log_html/files/ 配下に保存されます。</p>
   <?php if ($message === LogWarehouse::NOT_FOUND_MESSAGE): ?>

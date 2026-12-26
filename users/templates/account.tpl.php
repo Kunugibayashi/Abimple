@@ -12,7 +12,7 @@ $showSiteTop = $user && !$canRegister;
 <section class="panel">
   <h1><?= h($title) ?></h1>
   <?php if (Administrator::isAdmin($user)): ?>
-    <p>管理ユーザーでログインしています。</p>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p>
   <?php elseif ($showSiteTop): ?>
     <p><?= h($user['user_name']) ?> さんでログインしています。</p>
   <?php endif; ?>

@@ -12,7 +12,7 @@
 <section class="panel letters">
   <h1>私書送信</h1>
   <?php if ($isAdmin): ?>
-    <p>管理ユーザーでログインしています。</p>
+    <p class="admin-notice"><strong>管理ユーザーでログインしています。</strong></p>
   <?php endif; ?>
   <?php Template::render('templates/parts/messages', compact('errors', 'success')); ?>
   <?php if ($senders && $success === ''): ?>
