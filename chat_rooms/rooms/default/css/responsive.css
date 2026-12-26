@@ -15,10 +15,10 @@
   .entry-colors { flex-direction: column; align-items: start; }
   .watch-controls > h1 { font-size: 1.4rem; }
   .room-entrance .entrance-info { padding: .5rem 0; }
-  /* 短い画面ではページ全体を縦に動かせるようにし、操作欄の途中で切らない。 */
-  .room-top:has(> .watch-logs) { height: auto; min-height: 99dvh; }
-  .room-top:has(> .watch-logs) > .watch-controls { max-height: none; }
-  .watch-logs { flex: 1 0 10rem; contain: size; }
+  /* 区切り線のない個別テンプレートでは、従来どおりページ全体をスクロールする。 */
+  .room-top:has(> .watch-logs):not(:has(> .chat-divider)) { height: auto; min-height: 99dvh; }
+  .room-top:not(:has(> .chat-divider)) > .watch-controls { max-height: none; }
+  .room-top:not(:has(> .chat-divider)) > .watch-logs { flex: 1 0 10rem; contain: size; }
   .room-entrance .entrance-info .room-title { max-height: 100vw; }
   .room-entrance .room-title h1 { font-size: 2rem; }
   .chat-title { padding-inline: .5rem; }

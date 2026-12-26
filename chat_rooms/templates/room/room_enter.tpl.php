@@ -18,7 +18,7 @@
     <?php if ($viewersInMenu): ?>
       <div class="room-links" id="id-viewers"<?= $top[3] === null ? ' hidden' : '' ?>>閲覧者：<span id="id-onlinecount"><?= h($top[3]) ?></span>人</div>
     <?php endif; ?>
-    <div class="watch-controls enter-controls">
+    <div class="watch-controls enter-controls" id="id-chat-controls">
       <h1>入室キャラクター選択</h1>
       <div class="entry-columns">
         <div class="entry-notes">

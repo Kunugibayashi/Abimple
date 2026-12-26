@@ -17,7 +17,7 @@
     <?php if ($viewersInMenu): ?>
       <div class="room-links" id="id-viewers"<?= $top[3] === null ? ' hidden' : '' ?>>閲覧者：<span id="id-onlinecount"><?= h($top[3]) ?></span>人</div>
     <?php endif; ?>
-    <div class="watch-controls setting-controls">
+    <div class="watch-controls setting-controls" id="id-chat-controls">
       <h1>自由設定項目変更</h1>
       <p>タイトルとルーム説明が変更できます。入室者がいる場合は変更できません。</p>
       <?php if ($isAdmin): ?><p>管理ユーザーでログインしています。</p><?php endif; ?>

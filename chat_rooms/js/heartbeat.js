@@ -119,9 +119,14 @@ function showLogSettings() {
     status.id = 'id-log-settings';
     heading.append(status);
   }
+  const lines = document.getElementById('id-lognum').value;
   const seconds = document.getElementById('id-logsec').value;
-  status.textContent = 'ログ表示' + document.getElementById('id-lognum').value + '行　ログ更新'
-    + seconds + '秒' + (seconds === '0' ? '（手動）' : '');
+  const linesLabel = document.createElement('strong');
+  const intervalLabel = document.createElement('strong');
+  linesLabel.textContent = 'ログ表示';
+  intervalLabel.textContent = 'ログ更新';
+  status.replaceChildren(linesLabel, lines + '行', document.createElement('br'),
+    intervalLabel, seconds + '秒' + (seconds === '0' ? '（手動）' : ''));
 }
 
 // 指定した秒数で自動更新を設定し直す。0秒なら手動更新にする。

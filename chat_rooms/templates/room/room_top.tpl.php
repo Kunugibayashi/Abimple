@@ -11,7 +11,7 @@
 <?php require $context->part('header'); ?>
 <body class="room room-entrance">
   <main class="room-top">
-    <div class="watch-controls">
+    <div class="watch-controls" id="id-chat-controls">
       <nav class="room-links">
         <?php if (CHAT_ROOM_SHOW_ONLINE === 1): ?>
           <span id="id-viewers"<?= $online === null ? ' hidden' : '' ?>>閲覧者：<span id="id-onlinecount"><?= h($online) ?></span>人</span>

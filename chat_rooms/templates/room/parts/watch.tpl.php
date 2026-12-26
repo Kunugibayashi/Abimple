@@ -3,8 +3,14 @@
 /** @var array|null $top */
 if ($top): ?>
   <?php [$settings, $participants, $logs, $online] = $top; ?>
+  <div id="id-chat-divider" class="chat-divider" role="separator" tabindex="0"
+       aria-orientation="horizontal" aria-controls="id-chat-controls" aria-label="上部の高さ"
+       title="上下にドラッグ、または上下キーで高さを変更"></div>
   <div class="watch-logs">
-    <h2 class="log-heading"><?php require $context->part('guide'); ?><small>ログ表示100行<br>ログ更新60秒</small></h2>
+    <h2 class="log-heading">
+      <?php require $context->part('guide'); ?>
+      <small><strong>ログ表示</strong>100行<br><strong>ログ更新</strong>60秒</small>
+    </h2>
     <p id="id-log-error" role="alert"></p>
     <?php if (CHAT_ROOM_SHOW_ONLINE === 1 && empty($viewersInMenu)): ?>
       <p id="id-viewers">閲覧者　<span id="id-onlinecount"><?= h($online) ?></span>人</p>
@@ -17,4 +23,5 @@ if ($top): ?>
   </div>
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/chat_log.js'))) ?>"></script>
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/heartbeat.js'))) ?>"></script>
+  <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/chat_divider.js'))) ?>"></script>
 <?php endif; ?>

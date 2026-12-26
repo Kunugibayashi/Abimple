@@ -17,7 +17,7 @@
     <?php if ($viewersInMenu): ?>
       <div class="room-links" id="id-viewers"<?= $top[3] === null ? ' hidden' : '' ?>>閲覧者：<span id="id-onlinecount"><?= h($top[3]) ?></span>人</div>
     <?php endif; ?>
-    <div class="watch-controls exit-controls">
+    <div class="watch-controls exit-controls" id="id-chat-controls">
       <section class="panel">
         <p class="success">退室しました。</p>
         <?php if ($notice !== ''): ?><p><?= h($notice) ?></p><?php endif; ?>
