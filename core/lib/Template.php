@@ -15,16 +15,7 @@ final class Template
       'title' => $title,
       'templatePath' => $template,
       'pageData' => $data,
-      'styles' => match (true) {
-        str_starts_with($template, 'characters/') => ['characters/css/characters.css'],
-        str_starts_with($template, 'information/') => ['information/css/information.css'],
-        str_starts_with($template, 'letters/') => ['letters/css/letters.css'],
-        str_starts_with($template, 'chat_rooms/') => ['chat_rooms/css/rooms.css'],
-        $template === 'templates/pages/top' => [
-          'information/css/information.css', 'letters/css/letters.css', 'chat_rooms/css/rooms.css', 'css/top.css',
-        ],
-        default => [],
-      },
+      'styles' => [],
     ]);
   }
 }

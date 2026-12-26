@@ -5,7 +5,7 @@
 /** @var string $tokenName */
 /** @var bool $imageEnabled */
 ?>
-<form method="post" enctype="multipart/form-data">
+<form class="character-form" method="post" enctype="multipart/form-data">
   <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
   <?php foreach ($fields as $key => [$label, $limit]): ?>
     <?php if (isset(CHARACTER_CHOICES[$key])): ?>

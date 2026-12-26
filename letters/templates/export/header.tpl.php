@@ -7,7 +7,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= h(SITE_TITLE) ?>　<?= h($heading) ?></title>
-  <?php Template::render('templates/parts/export_styles', ['feature' => 'letters']); ?>
+  <?php Template::render('templates/parts/export_styles'); ?>
 </head>
 <body>
   <main class="page letters">

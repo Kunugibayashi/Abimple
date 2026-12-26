@@ -41,7 +41,7 @@ final class LetterExport
       if (!$archive->addFromString($indexFile, $index) || !$archive->addFromString($messageFile, $body)) {
         throw new RuntimeException('私書のHTMLを保存できません。');
       }
-      SiteStyles::addToArchive($archive, 'letters');
+      SiteStyles::addToArchive($archive);
       if (!$archive->close()) {
         throw new RuntimeException('私書のZIPを保存できません。');
       }

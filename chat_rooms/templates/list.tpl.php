@@ -8,7 +8,7 @@
   <?php if (!$rooms): ?>
     <p>登録されたルームはありません。</p>
   <?php else: ?>
-    <table class="admin-table">
+    <table class="admin-table room-admin-table">
       <thead><tr><th>ID</th><th>ルーム識別子</th><th>掲載設定</th><th>表示順</th><th>操作</th></tr></thead>
       <tbody>
         <?php foreach ($rooms as $room): ?>

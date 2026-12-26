@@ -37,7 +37,7 @@ final class CharacterExport
           throw new RuntimeException('名簿の出力に失敗しました。');
         }
       }
-      SiteStyles::addToArchive($archive, 'characters');
+      SiteStyles::addToArchive($archive);
       if (!$archive->addFromString('index.html', self::html('index', compact('columns', 'rows'))) || !$archive->close()) {
         throw new RuntimeException('ZIPを保存できません。');
       }

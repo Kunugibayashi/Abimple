@@ -12,10 +12,10 @@ const SITE_ROOT = '/Abimple';
 const ADMIN_USERNAME = '';
 
 // CSS・JavaScript・ベル音の更新時に値を変更してください。
-const SITE_UPDATE = '202612240001';
+const SITE_UPDATE = '202612261050';
 
-// サイト本体のデザインテーマ（css/themes/ 内のフォルダ名を指定。例：template_1、template_2）
-const SITE_TEMPLATE = 'template_1';
+// サイト本体のデザインテーマ（css/themes/ 内のファイル名を拡張子なしで指定。例：template1、template2）
+const SITE_TEMPLATE = 'template1';
 
 // ページングの上限表示件数
 const PAGING_LIMIT = 25;

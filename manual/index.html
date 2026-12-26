@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abimple 設置手順</title>
   <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/layout.css">
-  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/themes/template1.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
@@ -33,7 +32,8 @@
     <p>CHARACTER_CHOICES の左側は登録・編集画面で選ぶ表示名、右側は保存値です。名簿の表示・検索・ZIPには保存値を使います。選択肢を削除しても、以前の登録内容は選び直すまで残ります。</p>
     <p>名簿の一括出力では、出力した人が閲覧できる項目をHTMLとCSSにまとめます。画像は含みません。管理ユーザーが出力すると非公開項目も含まれます。</p>
     <h2>サイトの案内ページ</h2>
-    <p>世界観は world/templates/world.tpl.php、利用規約は rule.tpl.php、Q&amp;A は qa.tpl.php の本文を編集します。メニューの項目は templates/parts/menu.tpl.php、外観は assets/css/user_edit.css で変更できます。</p>
+    <p>世界観は world/templates/world.tpl.php、利用規約は rule.tpl.php、Q&amp;A は qa.tpl.php の本文を編集します。メニューの項目は templates/parts/menu.tpl.php、外観は css/user_edit.css で変更できます。</p>
+    <p>本体のテーマは config.php の SITE_TEMPLATE に、css/themes/ 内のファイル名を拡張子なしで指定します。例えば template1.css を使う場合は template1 と指定します。各機能のデザインはテーマごとに1ファイルにまとめ、機能名のコメントで区切っています。</p>
     <h2>ルームの作成と管理</h2>
     <p>管理画面の「ルーム管理」で「ルーム作成」を選び、ルーム識別子、一覧への掲載、表示順序を指定します。識別子は半角英数字とアンダースコアの20文字以内です。default はひな形のため使用できません。</p>
     <p>chat_rooms/rooms と chat_rooms/tmp はPHPから書き込める状態にし、同じファイルシステムに置きます。新しい部屋には chat_rooms/rooms/default の内容を複製します。ひな形には使用中のDBやリンクを置かないでください。既存の部屋はひな形の変更後もそのままです。</p>
