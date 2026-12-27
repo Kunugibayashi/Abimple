@@ -57,6 +57,7 @@
 .room-title h1 { margin: .3rem 0 0; }
 .room-title > span { font-size: .85rem; }
 .room-members { display: flex; align-items: baseline; margin: .5rem .75rem; }
+#id-empty-log { margin-inline: .75rem; }
 .room-members h2 { flex: none; }
 .room a { color: inherit; }
 
