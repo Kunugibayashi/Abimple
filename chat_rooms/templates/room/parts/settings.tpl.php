@@ -66,18 +66,12 @@
     <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
     <label>ルームタイトル<span class="required">必須</span><input name="title" maxlength="100" value="<?= h($settings['title']) ?>"><small>最大100文字</small></label>
     <label>説明<span class="required">必須</span><textarea name="guide" rows="4" maxlength="2000"><?= h($settings['guide']) ?></textarea><small>最大2000文字</small></label>
-    <?php
-    $themeNames = [
-      'top' => ['default' => 'デフォルト', 'template_1' => 'シンプル四角', 'template_2' => 'シンプル背景あり', 'template_3' => 'シンプル四角背景あり'],
-      'log' => ['default' => 'デフォルト', 'template_1' => '背景色なし情報量重視'],
-    ];
-    ?>
     <div class="settings-pair">
       <?php foreach (['top' => 'トップ用テーマ', 'log' => 'ログ用テーマ'] as $type => $label): ?>
         <label><?= h($label) ?>
           <select name="<?= h($type) ?>_theme">
             <?php foreach (Room::themes($context, $type) as $theme): ?>
-              <option value="<?= h($theme) ?>"<?= $settings[$type . '_theme'] === $theme ? ' selected' : '' ?>><?= h($themeNames[$type][$theme] ?? $theme) ?></option>
+              <option value="<?= h($theme) ?>"<?= $settings[$type . '_theme'] === $theme ? ' selected' : '' ?>><?= h(Room::THEME_NAMES[$type][$theme] ?? $theme) ?></option>
             <?php endforeach; ?>
           </select>
         </label>
@@ -91,7 +85,7 @@
     </label>
     <label>公開区分
       <select name="secret_type">
-        <?php foreach ([0 => '公開', 2 => 'キーワード', 1 => 'シークレット'] as $value => $label): ?>
+        <?php foreach (Room::VISIBILITY_NAMES as $value => $label): ?>
           <option value="<?= h($value) ?>"<?= (int) $settings['secret_type'] === $value ? ' selected' : '' ?>><?= h($label) ?></option>
         <?php endforeach; ?>
       </select>
@@ -136,7 +130,7 @@
           </label>
           <label>結果の公開範囲
             <select name="<?= h($key) ?>_type">
-              <?php foreach ([2 => '全員', 1 => '本人のみ'] as $number => $type): ?>
+              <?php foreach (Room::GAME_RESULT_NAMES as $number => $type): ?>
                 <option value="<?= h($number) ?>"<?= (int) $settings[$key . '_type'] === $number ? ' selected' : '' ?>><?= h($type) ?></option>
               <?php endforeach; ?>
             </select>

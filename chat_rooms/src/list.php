@@ -8,5 +8,5 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
   http_response_code(405);
   exit;
 }
-$rooms = (new RoomsRepository($database))->getManagementList();
+$rooms = (new RoomsRepository($database))->getManagementOverview();
 Template::page('ルーム管理', 'chat_rooms/templates/list', compact('rooms'));

@@ -1,3 +1,28 @@
+/* ルーム設定一覧は画面幅が狭いときも、項目名と設定値をまとめて表示する。 */
+@media (max-width: 46rem) {
+  .page:has(.room-create) { padding: .875rem .625rem; }
+  .room-summary-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .room-summary header { flex-direction: column; align-items: stretch; padding: .625rem .75rem; }
+  .room-summary-fields { font-size: .9375rem; }
+  .room-summary-fields :is(dt, dd) { padding-inline: .25rem; }
+  .page .room-summary-games { display: block; width: auto; }
+  .room-summary-games thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .room-summary-games tbody { display: block; }
+  .room-summary-games tbody tr {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid #d5dace; padding-block: .375rem;
+  }
+  .room-summary-games :is(th, td) { padding: .125rem .25rem; }
+  .room-summary-games td:nth-child(3)::before, .room-summary-games td:nth-child(4)::before {
+    display: block; margin: .5rem -.125rem .25rem; padding: .1875rem .25rem;
+    font-weight: bold; font-size: .75rem; color: #354335; background: #e6eee3;
+  }
+  .room-summary-games td:nth-child(3)::before { content: "結果の公開範囲"; }
+  .room-summary-games td:nth-child(4)::before { content: "ボタン名"; }
+}
+
 /* ログ倉庫を表で表示する間も、参加者の欄に幅を残す。 */
 @media (46rem < width <= 66rem) {
   .archive-list .cell-action { width: 6rem; }

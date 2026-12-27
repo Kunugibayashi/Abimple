@@ -63,6 +63,55 @@ final class RoomsRepository
     )->fetchAll();
   }
 
+  // 設定の読み込みは管理画面だけで行い、入室時の多重入室確認には追加しない。
+  public function getManagementOverview(): array
+  {
+    $rooms = $this->getManagementList();
+    foreach ($rooms as $index => $room) {
+      $rooms[$index]['settings'] = null;
+      if ($room['state'] !== 'active') {
+        continue;
+      }
+      $id = (int) $room['id'];
+      try {
+        $rooms[$index]['settings'] = RoomLock::shared($id, function () use ($id, $room) {
+          $current = $this->find($id);
+          if (!$current || $current['room_directory'] !== $room['room_directory'] || !RoomContext::matches($current)) {
+            return null;
+          }
+          return $this->getSettingsSummary($id, $current['room_directory']);
+        });
+      } catch (RuntimeException $error) {
+        // 一部の設定が読めない場合も、他のルームの確認や台帳の操作は可能にする。
+        error_log(date('c') . " ルーム設定一覧の取得失敗 ID=$id" . PHP_EOL, 3, APP_ROOT . '/system_log/errors.log');
+      }
+    }
+    return $rooms;
+  }
+
+  private function getSettingsSummary(int $id, string $directory): ?array
+  {
+    // 候補の内容は取得せず、背景画像と追加CSSは設定の有無だけを返す。
+    [$connection, $table] = $this->database->readRoomTable($id, $directory, 'chat_rooms');
+    $columns = ['title', 'secret_type', 'allow_free_settings', 'auto_exit_minutes', 'reply_warning_minutes',
+      'top_theme', 'log_theme', 'color', 'background_color',
+      "TRIM(background_image) <> '' AS has_background_image", "TRIM(room_css) <> '' AS has_room_css"];
+    foreach (array_keys(Room::GAMES) as $key) {
+      $columns[] = $key . '_enabled';
+      $columns[] = $key . '_type';
+      $columns[] = $key . '_name';
+    }
+    $query = $connection->prepare('SELECT ' . implode(', ', $columns) . " FROM $table WHERE room_id = ?");
+    $query->execute([$id]);
+    $settings = $query->fetch();
+    $query->closeCursor();
+    if (!$settings) {
+      return null;
+    }
+    $settings['extensions'] = array_column(RoomExtensions::discover($directory), 'name');
+    return $settings;
+  }
+
   public function getPublished(): array
   {
     $table = $this->database->table('rooms');

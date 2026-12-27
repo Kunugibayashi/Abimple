@@ -3,6 +3,14 @@ declare(strict_types=1);
 
 final class Room
 {
+  // ルーム管理の設定一覧と、各ルームの編集画面で同じ表示名を使う。
+  public const THEME_NAMES = [
+    'top' => ['default' => 'デフォルト', 'template_1' => 'シンプル四角', 'template_2' => 'シンプル背景あり',
+      'template_3' => 'シンプル四角背景あり'],
+    'log' => ['default' => 'デフォルト', 'template_1' => '背景色なし情報量重視'],
+  ];
+  public const VISIBILITY_NAMES = [0 => '公開', 2 => 'キーワード', 1 => 'シークレット'];
+  public const GAME_RESULT_NAMES = [2 => '全員', 1 => '本人のみ'];
   public const GAMES = [
     'omikuji_1' => 'おみくじ1', 'omikuji_2' => 'おみくじ2', 'omikuji_3' => 'おみくじ3', 'deck' => '山札',
   ];

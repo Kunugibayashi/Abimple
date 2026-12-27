@@ -411,6 +411,61 @@ table.letter-list { min-width: 48rem; }
 .room-admin-table th:nth-last-child(-n+2) { width: 7rem; }
 .page .room-admin-table th { background: #e9dfe5; color: #392c1f; }
 
+.room-create { margin: 1rem 0; text-align: right; }
+.room-create ~ h2 { margin-top: 1.5rem; }
+.room-create .button {
+  padding: .5625rem 1.25rem; font-size: 1.0625rem; font-weight: bold;
+  background: #346d91; color: #fff; border-radius: .5rem;
+}
+.room-create .button:hover { background: #285675; filter: none; opacity: 1; text-decoration: underline; }
+.room-create .button:focus-visible { outline-color: #285675; }
+
+/* ルーム設定一覧。基本設定と抽選ボタンの列を揃える。 */
+.room-summary {
+  margin-top: 1.5rem; border: 1px solid #d7d3ce; border-radius: .375rem;
+  background: #fff; color: #202821; line-height: 1.5;
+}
+.room-summary header {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem;
+  padding: .625rem 1rem; background: #2f3a46; color: #fff;
+  border-radius: .375rem .375rem 0 0;
+}
+.room-summary h3 { margin: .25rem 0; min-width: 0; font-size: 1.125rem; }
+.room-summary h3 span { display: inline-block; max-width: 100%; font-size: .875rem; font-weight: normal; color: #d2dce6; }
+.room-summary-links { flex: none; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
+.room-summary-links .button { font-size: .875rem; padding: .3125rem .75rem; }
+.room-summary > p { margin: 1rem; }
+.room-summary-fields {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem .5rem .625rem; row-gap: .625rem; font-variant-numeric: tabular-nums;
+}
+.room-summary-fields dt, .room-summary-games thead th {
+  padding: .3125rem .5rem; font-size: .8125rem; font-weight: bold; background: #e6eee3; color: #354335;
+  box-shadow: inset 2px 0 #fff, inset -2px 0 #fff;
+}
+.room-summary-fields dd { margin: 0; padding: .4375rem .5rem; }
+.room-summary-state.is-disabled {
+  display: inline-block; max-width: 100%; padding: .0625rem .5rem;
+  border-radius: .25rem; line-height: 1.4; text-align: center;
+  color: #444b52; background: #e6e8eb;
+}
+.room-summary-flag, .room-summary-games :is(th, td):nth-child(2) { text-align: left; }
+.room-summary-mark {
+  display: inline-block; min-width: 1.5em; font-size: 1.125rem; font-weight: bold; line-height: 1.25;
+}
+.room-summary-mark.is-enabled { color: #215b39; }
+.room-summary-mark.is-disabled { color: #444b52; }
+.room-summary-extensions { grid-column: span 2; }
+.room-color-sample {
+  display: inline-block; width: 1em; height: 1em; vertical-align: -.125em;
+  border: 1px solid rgba(0, 0, 0, .3); border-radius: .125rem;
+}
+.page .room-summary-games { margin: 0 .5rem .5rem; width: calc(100% - 1rem); font-size: .9375rem; }
+.room-summary-games :is(th, td) { padding: .3125rem .5rem; white-space: normal; overflow: visible; }
+.room-summary-games tbody th { color: inherit; background: transparent; }
+.room-summary-games tbody tr:nth-child(odd) { background: transparent; }
+.room-summary-games tbody tr:nth-child(even) { background: #f5f4f1; }
+
 /**
  * ****************************************************************************
  * サイトトップ・新着情報

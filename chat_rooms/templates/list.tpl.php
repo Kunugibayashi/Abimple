@@ -7,10 +7,13 @@
     ここではチャットルームの追加、削除、表示順序の変更を行うことができます。<br>
     その他の詳細設定は各ルームごとの設定画面から行ってください。<br>
     管理者がささやきを閲覧できることを利用者に事前にお知らせください。</p>
-  <p><a href="signup.php">新規チャットルーム追加</a></p>
+  <div class="room-create">
+    <a class="button" href="signup.php"><span aria-hidden="true">＋</span> 新規チャットルーム追加</a>
+  </div>
   <?php if (!$rooms): ?>
     <p>データがありません。</p>
   <?php else: ?>
+    <h2>ルーム一覧</h2>
     <div class="table-wrap">
       <table class="admin-table room-admin-table">
         <thead><tr>
@@ -42,5 +45,12 @@
         </tbody>
       </table>
     </div>
+
+    <h2>ルーム設定一覧</h2>
+    <?php foreach ($rooms as $room): ?>
+      <?php Template::render('chat_rooms/templates/parts/room_settings_summary', [
+        'room' => $room, 'settings' => $room['settings'],
+      ]); ?>
+    <?php endforeach; ?>
   <?php endif; ?>
 </section>
