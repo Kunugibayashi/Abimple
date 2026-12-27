@@ -20,6 +20,7 @@
     <?php endif; ?>
     <div class="watch-controls enter-controls" id="id-chat-controls">
       <h1>入室キャラクター選択</h1>
+      <?php Template::render('templates/parts/messages', ['errors' => $errors, 'success' => '']); ?>
       <div class="entry-columns">
         <div class="entry-notes">
           <p>同じブラウザで複数の入室画面を開いた場合は、同じキャラクターでの重複入室にご注意ください。エラーとなった場合は画面を更新するか、前のページに戻ってください。</p>
@@ -30,7 +31,6 @@
           <?php if ($elsewhere): ?>
             <p>他ルームに『<?= h(implode('』『', $elsewhere)) ?>』で入室しています。<br>このキャラクターで入室することはできません。</p>
           <?php endif; ?>
-          <?php Template::render('templates/parts/messages', ['errors' => $errors, 'success' => '']); ?>
         </div>
         <?php if (!$user): ?>
           <p>入室する場合はログインし、名簿登録をしてください。</p>
