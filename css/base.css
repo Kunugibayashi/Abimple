@@ -38,6 +38,14 @@ button, .button, .room-button {
 }
 button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8; text-decoration: none; }
 
+/* サイト入場キーワード */
+.page .site-access {
+  max-width: 30rem;
+  margin: clamp(1rem, 10vh, 6rem) auto 0;
+  overflow-wrap: anywhere;
+}
+.page .site-access form > p { margin-top: 0; }
+
 /* 設置マニュアル・管理説明書・ダイス・HTMLタグ・ルーム管理の小見出し */
 .page :is(.guide-section, .panel.reference-guide, .panel.room-management, .room-settings) > h2 {
   margin-top: 2rem;

@@ -15,8 +15,7 @@ final class Auth
     }
     $account = $this->users->findByName($current['user_name']);
     if (!$account || (int) $account['id'] !== $current['id']) {
-      $_SESSION = [];
-      Session::renew();
+      Session::clearUser();
       return null;
     }
     return $current;

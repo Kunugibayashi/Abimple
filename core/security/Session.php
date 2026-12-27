@@ -8,11 +8,15 @@ final class Session
   // ============================================================
   //
   // $_SESSION
+  // ├─ site_access                       確認済みのサイト入場キーワードのハッシュ値
+  // │  キーワード変更時は再入力が必要です。ユーザーのログアウト時も入場状態は残します。
+  // │
   // ├─ user                              ログイン情報
   // │  ├─ id                             ユーザーID
   // │  └─ user_name                      ユーザー名
   // │
   // ├─ csrf_tokens                       不正送信防止トークン（一部抜粋）
+  // │  ├─ site_access                    サイト入場キーワードの送信
   // │  ├─ character_search               名簿検索
   // │  ├─ room_abc_enter_0               入室
   // │  ├─ room_abc_watch_0               閲覧
@@ -71,6 +75,7 @@ final class Session
   // ============================================================
   // 既存のログイン状態を引き継ぐため、定数の値は変更しません。
 
+  public const SITE_ACCESS = 'site_access';
   public const USER = 'user';
   public const CSRF_TOKENS = 'csrf_tokens';
   public const PREVIOUS_LIST = 'previous_list';
@@ -125,8 +130,19 @@ final class Session
     }
   }
 
+  // ユーザーの切り替え時にはサイトへの入場確認だけを引き継ぎます。
+  public static function clearUser(): void
+  {
+    $_SESSION = array_intersect_key($_SESSION, [self::SITE_ACCESS => true]);
+    self::renew();
+  }
+
   public static function end(): void
   {
+    if (isset($_SESSION[self::SITE_ACCESS])) {
+      self::clearUser();
+      return;
+    }
     $_SESSION = [];
     $parameters = session_get_cookie_params();
     unset($parameters['lifetime']);

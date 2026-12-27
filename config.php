@@ -8,11 +8,16 @@ declare(strict_types=1);
 const SITE_TITLE = 'Abimple';
 const SITE_ROOT = '/Abimple';
 
+// サイト入場キーワード
+// 利用者に知らせたキーワードをそのまま指定します。空文字なら入場制限を行いません。
+// ユーザーログインとは別に確認します。変更すると、入場済みの人も再入力が必要です。
+const SITE_KEYWORD = '';
+
 // 管理者本人がアカウントとなるユーザー名を指定します。空欄では管理権限を付与しません。
 const ADMIN_USERNAME = '';
 
 // CSS・JavaScript・ベル音の更新時に値を変更してください。
-const SITE_UPDATE = '202612271055';
+const SITE_UPDATE = '202612272054';
 
 // サイト本体のデザインテーマ（css/themes/ 内のファイル名を拡張子なしで指定。例：template1、template2）
 const SITE_TEMPLATE = 'template1';

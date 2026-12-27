@@ -107,7 +107,15 @@ if (!$secure && !isDirectLocalhostRequest($_SERVER)) {
 
 
 // ============================================================
-// 4. データベースとログイン管理の準備
+// 4. セッションとサイトへの入場確認
+// ============================================================
+// HTTPSと試験用のHTTPでセッションを分けます。未入場の場合はDBへの接続前に終了します。
+Session::start($secure);
+SiteAccess::check();
+
+
+// ============================================================
+// 5. データベースとログイン管理の準備
 // ============================================================
 // config.php の DB_DRIVER に従って SQLite または MySQL を使います。
 $database = Database::connect(APP_ROOT);
@@ -116,6 +124,4 @@ $database = Database::connect(APP_ROOT);
 // 毎回、必須テーブルの有無を確認し、設置完了ファイル（core/db/installed.lock）の設置IDをDBと照合します。
 (new Installation(APP_ROOT, $database))->start();
 
-// HTTPSと試験用のHTTPでセッションを分け、各ページでログイン状態を確認できるようにします。
-Session::start($secure);
 $auth = new Auth(new UserRepository($database));
