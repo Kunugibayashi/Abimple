@@ -58,12 +58,13 @@ const SITE_ROOT = '/Abimple';</code></pre>
   <section class="guide-section" id="id-characters">
     <h2>名簿の項目を変更する</h2>
     <p>名簿項目は <code>CHARACTER_FIELDS</code>、選択肢は <code>CHARACTER_CHOICES</code>、ダイスで利用できる自由設定は <code>CHARACTER_DICE_FIELDS</code> で指定します。</p>
-    <p>例として自由設定12を「攻撃力」という名前で表示し、ダイスの計算式で使えるようにする場合は、それぞれの配列の該当行を変更します。</p>
+    <p>初期設定では自由設定1～5はラジオボタン、6～15はセレクトボックス、16～20はテキストボックス、21～25はテキストエリアです。ダイスに使えるのは1～20です。</p>
+    <p>例として自由設定20を「攻撃力」という名前で表示し、ダイスの計算式で使えるようにする場合は、それぞれの配列の該当行を変更します。</p>
     <pre><code>// CHARACTER_FIELDS
-'free_12' =&gt; ['攻撃力', 20, true],
+'free_20' =&gt; ['攻撃力', 20, true],
 
 // CHARACTER_DICE_FIELDS
-'free_12' =&gt; true,</code></pre>
+'free_20' =&gt; true,</code></pre>
     <p>名簿に数値を登録すると、<a href="dice_info.php">ダイス</a>に <code>2d6+{攻撃力}</code> のように指定できます。</p>
   </section>
   <section class="guide-section" id="id-rooms">

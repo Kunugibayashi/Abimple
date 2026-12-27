@@ -50,6 +50,29 @@ trait ExtensionSession
     return array_intersect_key($this->character, array_flip(['id', 'full_name', 'color', 'background_color']));
   }
 
+  /**
+   * 入室確認済みの本人の名簿から、指定された自由設定の保存値を返します。
+   * 未設定は空文字、閲覧権限がない項目は null、未定義の項目はキーを返しません。
+   * '0' も保存値なので、未設定の判定には === '' を使います。
+   *
+   * @param list<string> $keys
+   * @return array<string, string|null>
+   */
+  public function getCharacterFields(array $keys): array
+  {
+    // RoomAccess が入室記録に設定したログイン名で、名簿画面と同じ公開範囲を適用します。
+    $visible = Character::fields($this->entry);
+    $freeFields = [...Character::SHORT_FREE_FIELDS, ...Character::LONG_FREE_FIELDS];
+    $values = [];
+    foreach ($keys as $key) {
+      if (!in_array($key, $freeFields, true) || !isset(CHARACTER_FIELDS[$key])) {
+        continue;
+      }
+      $values[$key] = isset($visible[$key]) ? $this->character[$key] : null;
+    }
+    return $values;
+  }
+
   // 表示・更新のどちらでも、自分の拡張機能と入室中のキャラクターの値だけを取得できます。
   public function getSession(string $name): mixed
   {

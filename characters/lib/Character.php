@@ -5,11 +5,12 @@ final class Character
 {
   // 非表示の項目もDBに用意し、表示名と公開範囲はconfig.phpで設定します。
   public const SHORT_FREE_FIELDS = [
-    'free_1', 'free_2', 'free_3', 'free_4',
-    'free_5', 'free_6', 'free_7', 'free_8',
-    'free_9', 'free_10', 'free_11', 'free_12',
+    'free_1', 'free_2', 'free_3', 'free_4', 'free_5',
+    'free_6', 'free_7', 'free_8', 'free_9', 'free_10',
+    'free_11', 'free_12', 'free_13', 'free_14', 'free_15',
+    'free_16', 'free_17', 'free_18', 'free_19', 'free_20',
   ];
-  public const LONG_FREE_FIELDS = ['free_13', 'free_14', 'free_15'];
+  public const LONG_FREE_FIELDS = ['free_21', 'free_22', 'free_23', 'free_24', 'free_25'];
 
   public static function isLongText(string $key): bool
   {
