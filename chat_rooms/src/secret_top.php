@@ -5,6 +5,10 @@ require_once dirname(__DIR__) . '/init.php';
 [$context, $repository] = openChatRoom($database);
 $settings = $repository->settings();
 if ($settings['secret_type'] === 0) {
+  // 公開ルームでも、独自の閲覧条件を満たさない場合はトップとの転送を繰り返さない。
+  if (!$repository->top(false, false)) {
+    throw new DomainException('このルームを閲覧する権限がありません。');
+  }
   header('Location: ' . $context->url('room_top'));
   exit;
 }

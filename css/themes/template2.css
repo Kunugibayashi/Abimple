@@ -370,7 +370,9 @@ table.letter-list { min-width: 48rem; }
 
 /* 公開一覧・受信箱・送信箱 */
 .letter-list th { background: #bccc9c; color: #61694d; }
+.letter-export:has(.letter-list[data-box="inbox"]) > h1,
 .letter-list[data-box="inbox"] th { background: #61694d; color: #e1ece1; }
+.letter-export:has(.letter-list[data-box="outbox"]) > h1,
 .letter-list[data-box="outbox"] th { background: #86854c; color: #e1ece1; }
 
 /**
