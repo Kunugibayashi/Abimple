@@ -3,6 +3,26 @@
 const backup = document.getElementById('id-backup-mes');
 const draft = chatForm.elements.message;
 
+// 通常チャットと拡張機能専用画面で、退室前に確認する。
+const exitDialog = document.getElementById('id-exit-dialog');
+if (exitDialog) {
+  const exitForm = exitDialog.closest('form');
+  const confirmButton = exitDialog.querySelector('.exit-confirm');
+
+  // 開いたときは「キャンセル」にフォーカスし、Escでも閉じられるようにする。
+  exitForm.querySelector('.exit-button').addEventListener('click', () => exitDialog.showModal());
+  exitDialog.querySelector('button[type="button"]').addEventListener('click', () => exitDialog.close());
+
+  // 確認画面の「退室する」を押したときだけ、選択中の退室メッセージ設定を送信する。
+  exitForm.addEventListener('submit', event => {
+    if (!exitDialog.open || event.submitter !== confirmButton) {
+      event.preventDefault();
+      return;
+    }
+    exitDialog.close();
+  });
+}
+
 // 発言欄が空のときだけ、送信前に控えた本文を復元する。
 document.getElementById('id-restore-message').addEventListener('click', () => {
   if (draft.value !== '') {

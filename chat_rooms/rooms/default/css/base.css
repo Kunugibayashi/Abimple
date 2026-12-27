@@ -95,7 +95,18 @@
 .chat-name { display: flex; align-items: center; min-width: 0; }
 .speaker-label { flex: 0 0 7rem; }
 .room-members .participant { font-size: .8rem; font-weight: normal; padding: .2rem; border-radius: .2rem; }
-.room .exit-button {
+/* 退室確認はルームの配色に合わせ、確定ボタンだけを退室ボタンと同じ色にする。 */
+.exit-dialog {
+  width: min(22rem, calc(100% - 2rem)); margin: auto; padding: 1.25rem;
+  border: 1px solid currentColor; border-radius: .5rem;
+  color: var(--chat-color); background: var(--chat-background-color);
+  font-size: 1rem; text-align: center;
+}
+.exit-dialog::backdrop { background: rgb(0 0 0 / .4); }
+.exit-dialog h2 { margin: 0; font-size: 1.125rem; }
+.exit-dialog p { margin: .75rem 0 1.25rem; }
+.exit-dialog-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+.room .exit-button, .room .exit-confirm {
   padding: .4rem 1rem; border: 2px solid currentColor; border-radius: .4rem;
   font-size: 1rem; font-weight: bold; white-space: nowrap;
   color: var(--exit-button-color, #fff); background-color: var(--exit-button-background, #983635);

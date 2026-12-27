@@ -115,3 +115,9 @@ button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8
 .html-help { position: relative; display: inline-block; }
 .html-help [role="tooltip"] { display: none; position: absolute; left: 0; top: 100%; z-index: 10; width: min(24rem, 70vw); padding: .6rem; background: Canvas; color: CanvasText; border: 1px solid; overflow-wrap: anywhere; }
 .html-help:is(:hover, :focus) [role="tooltip"] { display: block; }
+
+/* 発言ボタンへ移動する際に案内が重ならないよう、リンクの上に表示する。 */
+.chat-form .html-help [role="tooltip"] {
+  top: auto; bottom: 100%; pointer-events: none;
+  width: min(24rem, 65vw);
+}
