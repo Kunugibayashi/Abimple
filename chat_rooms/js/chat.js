@@ -71,6 +71,11 @@ function positionChatMenu(menu) {
 }
 
 for (const menu of chatMenus) {
+  // toggle の通知は初回の描画より遅れることがあるため、開く直前に位置を決める。
+  menu.querySelector('summary').addEventListener('click', () => {
+    if (!menu.open) positionChatMenu(menu);
+  });
+
   // 別のメニューを開いたときは閉じ、内部の操作では開いたままにする。
   menu.addEventListener('toggle', () => {
     if (!menu.open) return;
@@ -79,14 +84,16 @@ for (const menu of chatMenus) {
       if (other !== menu) other.open = false;
     }
   });
-
-  // キーボードで閉じたときは、元の見出しにフォーカスを戻す。
-  menu.addEventListener('keydown', event => {
-    if (event.key !== 'Escape' || !menu.open) return;
-    menu.open = false;
-    menu.querySelector('summary').focus();
-  });
 }
+
+// 抽選中にボタンが無効になってフォーカスが外れても、Escで閉じて見出しに戻す。
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing) return;
+  const menu = document.querySelector('.chat-menu[open]');
+  if (!menu) return;
+  menu.open = false;
+  menu.querySelector('summary').focus();
+});
 
 // メニュー外を押したときや、キーボード操作で外に移動したときは閉じる。
 function closeOtherChatMenus(event) {

@@ -32,6 +32,7 @@
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/chat_log.js'))) ?>"></script>
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/heartbeat.js'))) ?>"></script>
   <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/chat.js'))) ?>"></script>
+  <script src="<?= h(assetUrl(siteUrl('chat_rooms/js/game.js'))) ?>"></script>
   <?php require $context->part('extension_scripts'); ?>
 </body>
 </html>
