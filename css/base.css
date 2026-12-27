@@ -38,6 +38,33 @@ button, .button, .room-button {
 }
 button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8; text-decoration: none; }
 
+/* 設置マニュアル・管理説明書・ダイス・HTMLタグ・ルーム管理の小見出し */
+.page :is(.guide-section, .panel.reference-guide, .panel.room-management, .room-settings) > h2 {
+  margin-top: 2rem;
+  padding: .25rem 0 .25rem .75rem;
+  border-left: 6px solid var(--bar);
+  border-bottom: 1px solid #a3ac9e;
+  background: transparent;
+  color: var(--bar);
+  font-size: 1.125rem;
+}
+
+/* HTMLタグとChatダイスの説明にある表の項目名 */
+.reference-guide .guide-table thead th {
+  background-color: #d5dace;
+  color: var(--bar);
+  font-size: .9375rem;
+  font-weight: bold;
+}
+
+/* 設置マニュアルと管理説明書の設定例 */
+.guide-section pre {
+  padding: 1rem;
+  border-radius: .25rem;
+  background: var(--tint);
+  white-space: pre-wrap;
+}
+
 /* 本体・管理メニュー・ルームで共通の管理ユーザー専用案内 */
 .admin-notice {
   margin: 1rem 0; padding: .6875rem 1rem; border-left: 4px solid #536675;

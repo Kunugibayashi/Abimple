@@ -3,58 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Abimple 設置手順</title>
+  <title>Abimple 設置マニュアル</title>
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/themes/template1.css">
   <link rel="stylesheet" href="../css/responsive.css">
 </head>
 <body>
   <main class="page installation-manual">
-    <h1>Abimple 設置手順</h1>
-    <p>PHP 8.3、mbstring、DOM、選択したDBのPDOドライバー、Apache 2.4の .htaccess によるアクセス制御が必要です。</p>
-    <p>公開時やLAN内の別端末からの利用にはHTTPSが必要です。同じPCからプロキシを通さずに試す場合だけ、HTTPで localhost を指定できます（例 http://localhost/AbimpleNew/）。ポート番号も指定できます。IPアドレスでのHTTPアクセスは許可しません。</p>
-    <ol>
-      <li>新規設置用の空のディレクトリを用意します。旧サイトのHTMLログは先に別の場所に保存してください。</li>
-      <li>本体の config.php でサイト名と SITE_ROOT（例 /AbimpleNew）を設定します。ドメイン直下は空文字を指定します。</li>
-      <li>DB_DRIVER に sqlite または mysql を指定します。SQLite 3（pdo_sqlite）ではほかのDB設定は使いません。MySQL 8.0（pdo_mysql、InnoDB、utf8mb4）では事前にDBとアカウントを1つずつ用意し、接続先・ポート・DB名・ユーザー名・パスワード・接頭辞を指定します。</li>
-      <li>.htaccess を含む一式をアップロードし、各 db ディレクトリと system_log にPHPから書き込めるようにします。使用中のDBと設置完了ファイルは配布物に含めません。</li>
-      <li>トップを初めて開くと初期化します。core/db/installed.lock とDBは対応させて保管し、外部から直接取得できないことを確認してください。</li>
-    </ol>
-    <h2>ユーザーと名簿</h2>
-    <p>管理者が自身のアカウントを登録した後、config.php の ADMIN_USERNAME に登録したユーザー名を指定します。空欄のままでは管理権限を付与しません。</p>
-    <p>名簿・私書・ログ倉庫のZIP出力にはPHPのzipが必要です。character_html/images と tmp への書き込みと、外部からの直接配信禁止を確認してください。</p>
-    <h2>MySQLの接頭辞</h2>
-    <p>DB_TABLE_PREFIX に半角英小文字・数字・単独のアンダースコアを使います。空文字、先頭・末尾のアンダースコアは使用できません。区切りの __ は本体が追加します。</p>
-    <p>winter_event を指定すると、winter_event__users など winter_event__ で始まるすべてのテーブル名がこのサイト専用になります。新規設置時に1件でも重複があれば作成を中止します。別サイトには未使用の接頭辞を指定してください。</p>
-    <p>設置後も他のプログラムでこの範囲の名前を使わないでください。ルーム削除時に誤って削除されるおそれがあります。接頭辞や区切りを含むテーブル名全体の上限は64文字です。</p>
-    <h2>名簿の設定</h2>
-    <p>config.php の CHARACTER_FIELDS で項目名と一般公開の有無を設定します。名前・文字色・背景色は常に使います。画像の利用は CHARACTER_IMAGE_ENABLED で切り替えます。管理ユーザーには非表示の項目と画像も表示されます。</p>
-    <p>CHARACTER_CHOICES の左側は登録・編集画面で選ぶ表示名、右側は保存値です。名簿の表示・検索・ZIPには保存値を使います。選択肢を削除しても、以前の登録内容は選び直すまで残ります。</p>
-    <p>名簿の一括出力では、出力した人が閲覧できる項目をHTMLとCSSにまとめます。画像は含みません。管理ユーザーが出力すると非公開項目も含まれます。</p>
-    <h2>サイトの案内ページ</h2>
-    <p>世界観は world/templates/world.tpl.php、利用規約は rule.tpl.php、Q&amp;A は qa.tpl.php の本文を編集します。メニューの項目は templates/parts/menu.tpl.php、外観は css/user_edit.css で変更できます。</p>
-    <p>本体のテーマは config.php の SITE_TEMPLATE に、css/themes/ 内のファイル名を拡張子なしで指定します。例えば template1.css を使う場合は template1 と指定します。各機能のデザインはテーマごとに1ファイルにまとめ、機能名のコメントで区切っています。</p>
-    <h2>ルームの作成と管理</h2>
-    <p>管理画面の「ルーム管理」で「ルーム作成」を選び、ルーム識別子、一覧への掲載、表示順序を指定します。識別子は半角英数字とアンダースコアの20文字以内です。default はひな形のため使用できません。</p>
-    <p>chat_rooms/rooms と chat_rooms/tmp はPHPから書き込める状態にし、同じファイルシステムに置きます。新しい部屋には chat_rooms/rooms/default の内容を複製します。ひな形には使用中のDBやリンクを置かないでください。既存の部屋はひな形の変更後もそのままです。</p>
-    <p>「管理画面へ」から部屋の名前、公開区分、配色、テーマを変更できます。テーマは各室の css/themes/top と css/themes/log に置きます。設置者が編集する room.css、chat_log.css、custom.css はテーマの後に、管理画面の追加CSSは最後に読み込まれます。</p>
-    <p>一覧への掲載を止めてもURLを知っている人はアクセスできます。閲覧を制限するには公開区分と入室キーワードを設定してください。識別子を変更するとURLが変わります。</p>
-    <p>ルームを削除すると、個別に編集したファイルと拡張機能のデータも消えます。必要なものは先に保存してください。「削除未完了」の場合は保存先の権限や使用中のファイルを確認し、管理一覧から再度削除してください。</p>
-    <h2>退室とログの管理</h2>
-    <p>自動退室の時間を分単位で指定します。0 では自動退室しません。通信が途絶えた人は入室者一覧から管理者が強制退室させられます。自動退室と強制退室では退室文を表示しません。</p>
-    <p>最後の人が退室した時点で公開ルームなら、最初の入室からの会話の公開分をログ倉庫に保存します。途中で公開に切り替えると切り替え前の発言も含まれます。キーワードルームではログとキーワードを保持し、シークレット部屋ではルーム内の全ログとキーワードを消去します。</p>
-    <p>管理画面の「再保存」は以前の公開会話を倉庫に保存します。シークレット部屋の削除が終わっていない場合は利用停止となります。原因を解消して「再実行」を押し、処理の完了を確認してください。</p>
-    <p>管理者はルーム内に残っている全員のささやきを取得できます。利用者にあらかじめお知らせください。各自がダウンロードしたファイルやサーバーのバックアップはルーム内のログ削除では消えません。</p>
-    <p>chat_log_html/files への書き込みと直接配信の禁止を確認してください。運営終了前にログ倉庫の「一括DL」で索引と保存済みのHTMLを取得できます。ZIPを展開し、同じフォルダにある index.html を開いてください。</p>
-    <h2>ルームごとの拡張機能</h2>
-    <p>内容を確認した拡張機能のフォルダを各室の extensions に置きます。フォルダ直下に extension.php があることを確認します。default に追加すると、その後に作る部屋へ複製されます。既存の部屋には個別に追加してください。</p>
-    <p>取り外すときは対象フォルダだけを extensions の外へ移します。専用DBは残ります。同じ識別名の機能を再設置するときは既存のデータに対応する版を使ってください。ルーム自体を削除すると、取り外し済みの機能のDBも消えます。</p>
-    <h2>私書の公開設定</h2>
-    <p>config.php の SITE_LETTER_OPEN は、0 で停止、1 で公開私書あり、2 で個別のみになります。初期値は 1 です。</p>
-    <p>1 では受信箱にある全員の私書を、未ログインの人も本文まで読めます。2 から 1 に変更すると、変更前の受信分も公開されます。送信時に個別の公開区分を指定する機能はありません。</p>
-    <p>私書は名簿一覧で宛先を選んで送ります。受信箱と送信箱からそれぞれ自分の私書をZIPで保存できます。片方の箱で削除しても相手の記録は残ります。公開私書箱には受信箱に残っている内容が表示されます。</p>
-    <h2>起動が中止されたら</h2>
-    <p>設定と保存先を確認してください。既存のDBが残っている場合は自動で初期化しません。完了ファイルを紛失した場合は同じサイトのバックアップから対応するファイルを復元します。新規設置をやり直す場合は空の保存先と、MySQLでは未使用の接頭辞を用います。</p>
+    <article class="panel">
+      <h1>Abimple 設置マニュアル</h1>
+      <nav class="guide-menu" aria-label="目次">
+        <ul>
+          <li><a href="#id-prepare">設置先を準備する</a></li>
+          <li><a href="#id-site">サイト名と設置先のパスを設定する</a></li>
+          <li><a href="#id-sqlite">SQLiteを使う場合</a></li>
+          <li><a href="#id-mysql">MySQLを使う場合</a></li>
+          <li><a href="#id-upload">ファイルをアップロードする</a></li>
+          <li><a href="#id-start">管理ユーザーを登録する</a></li>
+          <li><a href="#id-privacy">私書と名簿の公開範囲を決める</a></li>
+          <li><a href="#id-rooms">チャットルームを追加する</a></li>
+          <li><a href="#id-logs">退室時のログの扱いを確認する</a></li>
+          <li><a href="#id-design">案内ページとデザインを変更する</a></li>
+          <li><a href="#id-extensions">ルームに拡張機能を追加する</a></li>
+          <li><a href="#id-trouble">サイトが起動しないときは</a></li>
+        </ul>
+      </nav>
+
+      <section class="guide-section" id="id-prepare">
+        <h2>設置先を準備する</h2>
+        <p>新規設置には空のディレクトリを用意します。旧サイトから切り替える場合は、先にログ倉庫の「一括DL」で必要なHTMLログを手元に保存してください。</p>
+        <ul>
+          <li>PHP 8.3系で、<code>mbstring</code>、<code>DOM</code> と、使用するデータベースのPDOドライバーを有効にします。名簿・私書・ログ倉庫のZIP出力には <code>zip</code> も必要です。</li>
+          <li>Apache 2.4系など、<code>.htaccess</code> でアクセスを制限できる環境を用意します。</li>
+          <li>サイトの公開や、同じLAN内の別の端末からの利用にはHTTPSが必要です。</li>
+        </ul>
+        <p>同じPCで試す場合に限り、プロキシを通さずに <code>http://localhost/Abimple/</code> で接続できます。ポート番号も指定できます。IPアドレスを指定したHTTP接続はできません。</p>
+      </section>
+
+      <section class="guide-section" id="id-site">
+        <h2>サイト名と設置先のパスを設定する</h2>
+        <p>Abimpleの直下にある <code>config.php</code> を開きます。以下の設定例は、ファイル内の同じ名前の行を書き換えて使ってください。</p>
+        <p>例えば、サイト名が「港町」で、設置先が <code>https://example.com/Abimple/</code> の場合は次のように設定します。</p>
+        <pre><code>const SITE_TITLE = '港町';
+const SITE_ROOT = '/Abimple';</code></pre>
+        <p><code>SITE_ROOT</code> にはドメイン名を含めず、先頭にだけスラッシュを付けます。ドメイン直下の <code>https://example.com/</code> に設置する場合は空文字にします。</p>
+        <pre><code>const SITE_ROOT = '';</code></pre>
+        <p>続いて、<a href="#id-sqlite">SQLite</a> と <a href="#id-mysql">MySQL</a> のうち、使用するデータベースの設定だけを行います。</p>
+      </section>
+
+      <section class="guide-section" id="id-sqlite">
+        <h2>SQLiteを使う場合</h2>
+        <p>SQLite 3と <code>pdo_sqlite</code> が利用できれば、初期設定のまま使えます。データベースのファイルは初回起動時に作成されます。</p>
+        <pre><code>const DB_DRIVER = 'sqlite';</code></pre>
+        <p>MySQLの契約や接続先の設定は不要です。「<a href="#id-upload">ファイルをアップロードする</a>」に進んでください。</p>
+      </section>
+
+      <section class="guide-section" id="id-mysql">
+        <h2>MySQLを使う場合</h2>
+        <p>MySQL 8.0系（InnoDB、utf8mb4）と <code>pdo_mysql</code> を使用します。サーバーの管理画面でデータベースと接続用のアカウントを1つずつ用意します。ルームごとにアカウントを作る必要はありません。</p>
+        <p><code>config.php</code> の「データベース」で、接続先とポート番号、データベース名、ユーザー名、パスワードを設置先に合わせます。</p>
+        <pre><code>const DB_DRIVER = 'mysql';
+const DB_HOST = 'localhost';
+const DB_PORT = 3306;
+const DB_NAME = 'データベース名';
+const DB_USER = 'ユーザー名';
+const DB_PASSWORD = 'パスワード';</code></pre>
+        <p>「システム設定」にあるテーブル名の接頭辞は、通常は変更不要です。</p>
+        <pre><code>const DB_TABLE_PREFIX = 'abimple_system';</code></pre>
+        <p>区切りの <code>__</code> は自動で付きます。初期値では <code>abimple_system__users</code> など、<code>abimple_system__</code> で始まるすべてのテーブル名がこのサイト専用です。新規設置時に、この範囲に既存のテーブルが1件でもあれば作成を中止します。</p>
+        <p>同じデータベースに複数のサイトを設置するときは、新規設置時にサイトごとに異なる接頭辞を指定します。例えば <code>winter_event</code> と指定すると、<code>winter_event__</code> で始まる名前がそのサイト専用になります。</p>
+        <p>使える文字は半角英小文字・数字・アンダースコアです。空文字、先頭・末尾のアンダースコア、連続するアンダースコアは使えません。接頭辞と区切りを含むテーブル名全体の上限は64文字です。</p>
+        <p><strong class="point">設置後は接頭辞を変更しないでください。</strong>ほかのサイトやプログラムでも、この範囲の名前を使わないでください。ルームを削除するときに、ほかのテーブルも一緒に削除されるおそれがあります。</p>
+      </section>
+
+      <section class="guide-section" id="id-upload">
+        <h2>ファイルをアップロードする</h2>
+        <p>編集した <code>config.php</code> と、各ディレクトリの <code>.htaccess</code> を含む一式をアップロードします。使用中のDBや設置完了ファイルを新規設置先にコピーしないでください。</p>
+        <p>次の保存先で、PHPからファイルやディレクトリを作成・変更・削除できることを確認します。</p>
+        <ul>
+          <li>設置情報とエラー記録　<code>core/db/</code>、<code>system_log/</code></li>
+          <li>SQLiteの保存先　<code>users/db/</code>、<code>characters/db/</code>、<code>information/db/</code>、<code>letters/db/</code>、<code>chat_rooms/db/</code>、各ルームの <code>db/</code></li>
+          <li>ルームと作業用ファイル　<code>chat_rooms/rooms/</code>、<code>chat_rooms/tmp/</code>（両方を同じファイルシステムに置きます）</li>
+          <li>名簿画像と一時ファイル　<code>character_html/images/</code>、<code>tmp/</code></li>
+          <li>私書のZIP出力　<code>letter_inbox_html/</code>、<code>letter_outbox_html/</code></li>
+          <li>ログ倉庫　<code>chat_log_html/files/</code></li>
+        </ul>
+        <p>DB、設置情報、エラー記録、名簿画像、一時ファイル、私書やログの保存ファイルを、外部からURLの直接指定で取得できないことを確認してください。</p>
+      </section>
+
+      <section class="guide-section" id="id-start">
+        <h2>管理ユーザーを登録する</h2>
+        <ol>
+          <li>設置先のトップページを開きます。初回はテーブルと設置完了ファイル <code>core/db/installed.lock</code> が自動で作成されます。</li>
+          <li>「ユーザー登録」から、管理に使うアカウントを自分で登録します。</li>
+          <li><code>config.php</code> の <code>ADMIN_USERNAME</code> に、登録したユーザー名を正確に入力し、ファイルを再度アップロードします。空欄のままでは管理権限が付きません。</li>
+        </ol>
+        <pre><code>const ADMIN_USERNAME = 'sampleGM';</code></pre>
+        <p>そのユーザーでログインし、サイトトップの下部に「管理画面」が表示されることを確認してください。管理画面の操作は<a href="src/manual.php">管理説明書</a>で確認できます。</p>
+        <p>バックアップを取るときは、<code>core/db/installed.lock</code> と対応するデータベースを一緒に保存します。</p>
+      </section>
+
+      <section class="guide-section" id="id-privacy">
+        <h2>私書と名簿の公開範囲を決める</h2>
+        <p><strong class="point">初期設定では、ログインしていない人も全員の受信箱の私書を本文まで読めます。</strong>公開前に <code>config.php</code> の <code>SITE_LETTER_OPEN</code> を確認してください。</p>
+        <ul>
+          <li><code>0</code>　私書を停止します。</li>
+          <li><code>1</code>　公開私書箱を利用できます。以前に受信した私書も公開されます。</li>
+          <li><code>2</code>　個別のやり取りだけにします。</li>
+        </ul>
+        <p>私書は名簿一覧から宛先を選んで送ります。送信ごとの公開設定はありません。受信箱と送信箱は別々にZIPで保存でき、片方で削除しても相手の記録は残ります。公開私書箱には受信箱に残っている内容が表示されます。</p>
+        <p><code>CHARACTER_FIELDS</code> では名簿の項目名・文字数・表示の有無を指定します。管理ユーザーには非表示の項目も表示されます。名前・文字色・背景色は常に使います。自由設定は1～12のうち、<code>CHARACTER_DICE_FIELDS</code> で <code>true</code> にした項目だけをダイスに使えます。</p>
+        <p><code>CHARACTER_CHOICES</code> の選択肢は左側が登録・編集時の表示名、右側が保存値です。名簿の表示・検索・ZIPには保存値を使います。選択肢を削除しても、以前の登録内容は選び直すまで残ります。</p>
+        <p>プロフィール画像は <code>CHARACTER_IMAGE_ENABLED</code> で切り替えます。<code>false</code> にすると管理ユーザーだけが登録・表示できます。画像1枚の上限は <code>CHARACTER_IMAGE_LIMIT</code> で指定します（初期値は2 MiB）。</p>
+        <p>名簿の一括出力には、出力した人が閲覧できる項目が含まれます。管理ユーザーが出力したZIPには非公開項目も含まれます。画像は含まれません。</p>
+      </section>
+
+      <section class="guide-section" id="id-rooms">
+        <h2>チャットルームを追加する</h2>
+        <ol>
+          <li>「管理画面」から「ルーム管理」を開き、「新規チャットルーム追加」を押します。</li>
+          <li>「roomdir」にディレクトリ名を入力します。半角英数字とアンダースコアを使い、20文字以内にします。ひな形の名前 <code>default</code> は使えません。</li>
+          <li>「一覧に表示するか」と「表示順序」を設定して「登録」を押します。表示順序は小さい番号ほど上になります。</li>
+          <li>「一覧に戻る」を押し、対象のルームの「管理画面へ」を開きます。ルームタイトル、公開区分、テーマなどを設定して「更新」を押します。</li>
+        </ol>
+        <p>「ルーム設定一覧」で、非掲載のルームも含めて公開区分や自動退室・発言警告の時間、おみくじ・山札のボタン名と公開範囲などを見比べられます。「トップへ」で各ルームの入口を確認できます。</p>
+        <p><strong class="point">「表示しない」にしても、URLを知っている人はアクセスできます。</strong>閲覧を制限する場合は、公開区分と入室キーワードを設定してください。</p>
+        <p>新しいルームには <code>chat_rooms/rooms/default/</code> が複製されます。ひな形には使用中のDBやシンボリックリンクを置かないでください。ひな形を変更しても作成済みのルームには反映されません。</p>
+        <p>「roomdir」を変更してもルーム画面のURLは変わりません。CSS・画像・拡張機能などのURLは変わるため、入室者がいないときに変更してください。</p>
+      </section>
+
+      <section class="guide-section" id="id-logs">
+        <h2>退室時のログの扱いを確認する</h2>
+        <p>ルームごとに「自動退室までの時間」と「発言警告までの時間」を分単位で設定します。それぞれ <code>0</code> で無効になります。</p>
+        <p>発言警告は、入室後または自分の通常発言後に、ほかの参加者が最初に通常発言をしてからの時間を計ります。指定時間を過ぎると本人の発言欄に警告が出ます。通常発言を送ると解除されます。ささやきやダイスは計測の対象外です。</p>
+        <p>通信が途絶えた人は、管理ユーザーが「入室者一覧」から強制退室させられます。自動退室・強制退室では退室文を表示しません。最後の人が退室した時点の公開区分で、ログの扱いが決まります。</p>
+        <ul>
+          <li><strong>公開ルーム</strong>　今回の入室から退室までの公開分をログ倉庫に保存します。途中で公開に変更すると、変更前の通常発言も公開対象になります。</li>
+          <li><strong>キーワードルーム</strong>　ログとキーワードを残します。空室時に管理ユーザーがキーワードを設定します。</li>
+          <li><strong>シークレット部屋</strong>　ルーム内の全ログを削除し、キーワードをリセットします。空室時に利用者がキーワードを設定できます。</li>
+        </ul>
+        <p>公開ログの保存に失敗したときは、原因を解消してルームの管理画面で「再保存」を押します。シークレット部屋は削除が完了するまで利用できません。「再実行」を押して削除の完了を確認してください。</p>
+        <p>管理ユーザーは、ルーム内に残っている全員のささやきを取得できます。あらかじめ利用者にお知らせください。ルーム内のログを削除しても、ダウンロード済みのファイルやサーバーのバックアップは残ります。</p>
+        <p>運営終了前に、ログ倉庫の「一括DL」で保存済みのHTMLと索引を取得できます。ZIPを展開して <code>index.html</code> を開いてください。</p>
+        <p>ルームを削除すると、個別に編集したファイルや拡張機能のデータも消えます。ログ倉庫に保存済みのHTMLは残ります。「削除未完了」と表示されたら、保存先の権限や使用中のファイルを確認し、管理一覧から再度削除してください。</p>
+      </section>
+
+      <section class="guide-section" id="id-design">
+        <h2>案内ページとデザインを変更する</h2>
+        <p>案内ページの本文は <code>world/templates/</code> の中で編集します。世界観は <code>world.tpl.php</code>、利用規約は <code>rule.tpl.php</code>、Q&amp;Aは <code>qa.tpl.php</code> です。メニューは <code>templates/parts/menu.tpl.php</code> で変更できます。</p>
+        <p>本体のテーマを変更するには、<code>config.php</code> の <code>SITE_TEMPLATE</code> に <code>css/themes/</code> 内のファイル名を拡張子なしで指定します。</p>
+        <pre><code>const SITE_TEMPLATE = 'template2';</code></pre>
+        <p>本体の各機能のデザインは <code>template1.css</code> と <code>template2.css</code> にテーマごとにまとめています。機能名のコメントを目印に編集できます。独自の指定は <code>css/user_edit.css</code> に記述します。</p>
+        <p>各ルームのテーマは <code>chat_rooms/rooms/</code> 内の対象ルームにある <code>css/themes/top/</code> と <code>css/themes/log/</code> に置きます。テーマの後に画面に応じて <code>room.css</code>、<code>chat_log.css</code>、<code>custom.css</code> を、最後に管理画面の追加CSSを読み込みます。</p>
+        <p>CSS・JavaScript・ベル音を更新したら、<code>config.php</code> の <code>SITE_UPDATE</code> の値も変更します。</p>
+      </section>
+
+      <section class="guide-section" id="id-extensions">
+        <h2>ルームに拡張機能を追加する</h2>
+        <p>内容を確認した拡張機能のフォルダを、対象ルームの <code>extensions/</code> に置きます。拡張機能のフォルダの直下に <code>extension.php</code> があることを確認してください。</p>
+        <p>新しく作るすべてのルームで使う場合は、<code>chat_rooms/rooms/default/extensions/</code> に置きます。作成済みのルームには個別に追加してください。</p>
+        <p>取り外すときは対象のフォルダだけを <code>extensions/</code> の外へ移します。専用のDBは残るため、同じ識別名で再設置するときは既存のデータに対応する版を使います。ルーム自体を削除すると、取り外した機能のDBも削除されます。</p>
+      </section>
+
+      <section class="guide-section" id="id-trouble">
+        <h2>サイトが起動しないときは</h2>
+        <p>表示されたメッセージに合わせて、次の項目を確認します。</p>
+        <ul>
+          <li>「HTTPSでアクセスしてください。」と表示されたら、URLの先頭が <code>https://</code> になっているか確認します。</li>
+          <li>DBに接続できないときは <code>DB_DRIVER</code> とPDOドライバーを確認します。MySQLでは接続先・ポート番号・データベース名・ユーザー名・パスワードも確認します。</li>
+          <li>初期化が途中で止まったときは、<code>.htaccess</code> のアップロード漏れと、<a href="#id-upload">保存先の書き込み権限</a>を確認します。</li>
+          <li>新規設置時に既存のデータが見つかった場合は、空の保存先を用意します。MySQLでは未使用の接頭辞を選びます。</li>
+        </ul>
+        <p>運用中のサイトで設置情報が一致しないときは、DBの接続先と <code>core/db/installed.lock</code> の組み合わせを確認します。設置完了ファイルを紛失した場合は、同じサイトのバックアップから対応するファイルを復元してください。</p>
+      </section>
+    </article>
   </main>
 </body>
 </html>
