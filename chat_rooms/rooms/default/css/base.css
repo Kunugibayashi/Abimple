@@ -112,6 +112,39 @@
 .chat-title .exit-form select, .chat-title .exit-button {
   min-height: 1.75rem; padding: 0 .5rem; font-size: .875rem;
 }
+/* チャット設定とダイス等。ルームの配色を使い、発言欄やログの高さは変えない。 */
+.chat-menu > summary {
+  list-style: none; cursor: pointer; font-weight: bold; white-space: nowrap;
+  padding-block: .25rem;
+}
+.chat-menu > summary::-webkit-details-marker { display: none; }
+.chat-menu > summary::before { content: "▼"; margin-right: .25rem; font-size: .8em; }
+.chat-menu[open] > summary::before { content: "▲"; }
+.chat-menu > summary:hover { text-decoration: underline; }
+.chat-menu-body {
+  position: fixed; z-index: 20; margin: 0; padding: .875rem 1rem;
+  top: var(--menu-top, 0px); right: clamp(.5rem, var(--menu-right, .5rem), max(.5rem, 100% - 22.5rem));
+  width: min(22rem, 100% - 1rem); max-height: calc(100dvh - var(--menu-top, 0px) - .5rem);
+  overflow: auto; overscroll-behavior: contain; text-align: left; font-size: 1rem;
+  background: var(--chat-background-color); color: var(--chat-color);
+  border: 1px solid; border-radius: 0 0 .4rem .4rem; box-shadow: 0 .25rem .75rem #0002;
+}
+.chat-settings > * { margin: 0; }
+.chat-colors, .chat-preferences { display: grid; gap: .5rem; }
+.chat-colors label, .chat-preferences label {
+  display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center;
+}
+.chat-colors label { grid-template-columns: 7rem minmax(0, 1fr) 2.5rem; }
+.chat-colors input[type="color"] { justify-self: end; width: 2.25rem; padding: 0; }
+.chat-colors button { justify-self: end; }
+.chat-settings :is([data-color-code], select, [name="memo"]) { min-width: 0; width: 100%; }
+.chat-preferences { margin-block: .75rem; padding-block: .75rem; border-block: 1px dotted; }
+.chat-memo-field { display: block; }
+.chat-memo-field input { display: block; margin-top: .25rem; }
+.chat-memo-field small { font-size: .8rem; opacity: .75; }
+.menu-result { position: sticky; bottom: 0; margin: 0; background: var(--chat-background-color); }
+.menu-result:empty { display: none; }
+.menu-result:not(:empty) { padding-block: .375rem; font-weight: bold; }
 .room button:disabled { cursor: wait; opacity: .55; }
 .chat-record { overflow-wrap: anywhere; }
 .chat-record.whisper { font-size: .9rem; padding-inline-start: 2rem; }
@@ -137,9 +170,6 @@
 .edit-list textarea { display: block; width: 100%; height: 3.625rem; resize: vertical; }
 .edit-message [role="status"] { display: inline-block; overflow-wrap: anywhere; }
 
-.room.is-compact #id-color-form, .room.is-compact .chat-detail, .room.is-compact .game-actions { display: none; }
-.room.is-compact .chat-form { gap: .4rem; margin: .4rem 0; }
-.room.is-compact .room-top { margin-top: 0; }
 .chat-memo { white-space: pre-wrap; }
 .room-heading, .speaker { display: inline-block; position: relative; }
 .room-heading .room-guide, .speaker .chat-memo {
@@ -151,7 +181,6 @@
 .room-heading:is(:hover, :focus-within) .room-guide, .speaker:is(:hover, :focus-within) .chat-memo { display: block; }
 
 .game-actions, .game-form { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-.game-actions { margin: 1rem 0; }
 .game-form { min-width: 0; }
 .room .game-form button { font-size: 1rem; }
 .room .game-form:not(.dice-form) button { width: 100%; }
@@ -217,18 +246,17 @@
 }
 .chat-form #id-reply-warning:not([hidden]) { display: block; }
 
-.chat-form input[name="memo"] { width: 100%; }
 .chat-form .chat-tools { width: 100%; }
-.chat-controls .game-actions {
+.chat-menu-body.game-actions {
   flex-direction: column; flex-wrap: nowrap; justify-content: flex-start;
-  align-items: stretch; gap: 0; margin: 1rem 1.5rem; font-size: .8rem;
+  align-items: stretch; gap: .375rem; font-size: .875rem;
 }
 .game-actions .game-form { flex: none; max-width: 100%; justify-content: center; }
-.game-actions .dice-form { flex-direction: column; align-items: stretch; gap: 0; font-size: 1rem; }
+.game-actions .dice-form { flex-direction: column; align-items: stretch; gap: .375rem; font-size: 1rem; }
 .game-actions h3, .dice-form label {
   margin: 0 0 .2rem; border-bottom: 1px dotted; font-size: 1.2rem; font-weight: bold;
 }
-.game-actions h3 { margin-top: 1rem; }
+.game-actions h3 { margin-top: .5rem; }
 .dice-form input { width: 100%; min-width: 0; }
 .dice-form .dice-note { font-size: .75rem; opacity: .6; }
 .dice-form button { align-self: flex-end; }
@@ -238,11 +266,6 @@
   .entry-columns .entry-form { padding-right: 2rem; margin-block: 1rem 0; row-gap: .8rem; }
   .entrance-details { align-self: stretch; }
   .entrance-details .room-button { place-self: end; margin-bottom: .375rem; }
-  .room:not(.is-compact) .chat-controls {
-    display: grid; grid-template-columns: minmax(0, 1fr) 16rem;
-    grid-template-rows: auto auto; align-content: start;
-  }
-  .chat-title { grid-column: 1 / -1; }
   /* 項目名7remと入力欄10remを一組にし、空き幅に応じて組ごとに折り返す。 */
   .chat-fields { gap: .5rem 2rem; }
   .chat-name, .chat-fields > label { width: 17rem; max-width: 100%; }
@@ -250,8 +273,6 @@
     display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: center;
   }
   .chat-fields select { width: 8rem; }
-  #id-color-form > label { grid-template-columns: 7rem minmax(0, 8rem) 2rem; }
-  #id-color-form input[type="color"] { width: 1.75rem; margin-left: .25rem; padding: 0; }
   .chat-form > label > span { grid-row: 1 / 3; }
   .chat-form > label :is(textarea, small) { grid-column: 2; }
   .entry-form > label small { grid-column: 2; }

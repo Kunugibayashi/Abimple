@@ -60,9 +60,48 @@ draft.addEventListener('keydown', event => {
   }
 });
 
-// 通常表示と簡易表示を切り替え、ボタンのタイトルに次の切り替え先を表示する。
-document.getElementById('id-display-mode').addEventListener('click', event => {
-  const compact = document.body.classList.toggle('is-compact');
-  event.currentTarget.setAttribute('aria-pressed', String(compact));
-  event.currentTarget.title = compact ? '通常表示' : '簡易表示';
-});
+// 高さ調整した発言欄の外にもメニューを開けるよう、画面内で見出しの下に配置する。
+const chatMenus = document.querySelectorAll('.chat-menu');
+function positionChatMenu(menu) {
+  const bar = menu.closest('.chat-title') ?? menu.parentElement;
+  const bottom = bar.getBoundingClientRect().bottom;
+  const right = menu.getBoundingClientRect().right;
+  menu.style.setProperty('--menu-top', Math.max(0, bottom) + 'px');
+  menu.style.setProperty('--menu-right', (document.documentElement.clientWidth - right) + 'px');
+}
+
+for (const menu of chatMenus) {
+  // 別のメニューを開いたときは閉じ、内部の操作では開いたままにする。
+  menu.addEventListener('toggle', () => {
+    if (!menu.open) return;
+    positionChatMenu(menu);
+    for (const other of chatMenus) {
+      if (other !== menu) other.open = false;
+    }
+  });
+
+  // キーボードで閉じたときは、元の見出しにフォーカスを戻す。
+  menu.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !menu.open) return;
+    menu.open = false;
+    menu.querySelector('summary').focus();
+  });
+}
+
+// メニュー外を押したときや、キーボード操作で外に移動したときは閉じる。
+function closeOtherChatMenus(event) {
+  for (const menu of chatMenus) {
+    if (menu.open && !menu.contains(event.target)) menu.open = false;
+  }
+}
+document.addEventListener('click', closeOtherChatMenus);
+document.addEventListener('focusin', closeOtherChatMenus);
+
+// 画面幅やヘッダーの折り返しが変わったときに表示位置を合わせる。
+function alignChatMenus() {
+  for (const menu of chatMenus) {
+    if (menu.open) positionChatMenu(menu);
+  }
+}
+window.addEventListener('resize', alignChatMenus);
+document.getElementById('id-chat-controls')?.addEventListener('scroll', alignChatMenus);

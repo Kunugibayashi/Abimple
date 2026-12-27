@@ -27,11 +27,6 @@
           <section class="extension-panel" aria-label="<?= h($item['name']) ?>"><?= $item['html'] ?></section>
         <?php endforeach; ?>
       </div>
-      <section class="game-actions" aria-label="ダイスと抽選">
-        <?php require $context->part('dice'); ?>
-        <?php require $context->part('omikuji'); ?>
-        <?php require $context->part('deck'); ?>
-      </section>
     </div>
     <div id="id-chat-divider" class="chat-divider" role="separator" tabindex="0"
          aria-orientation="horizontal" aria-controls="id-chat-controls" aria-label="発言欄の高さ"

@@ -68,9 +68,19 @@ function markPresenceUnavailable(operation) {
   if (online) online.textContent = '―';
 }
 
+// 開いているメニューの操作結果はその場に、送信後に閉じた場合は発言欄に表示する。
+function chatResultArea(operation) {
+  if (operation === 'logs' || operation === 'presence') return logError;
+  if (operation === 'game' || operation === 'color') {
+    const panel = operation === 'game' ? '.game-actions' : '.chat-settings';
+    return document.querySelector('.chat-menu[open] ' + panel + ' .menu-result') ?? resultArea;
+  }
+  return resultArea;
+}
+
 // 先行する送信・更新を反映してから、次の差分を問い合わせる。
 function communicate(url, data, operation = 'logs', {refreshOnError = false} = {}) {
-  const target = ['logs', 'presence'].includes(operation) ? logError : resultArea;
+  if (operation === 'game' || operation === 'color') chatResultArea(operation).textContent = '';
 
   // 前の通信が終わってから送信し、操作の種類に応じて画面を更新する。
   pending = pending.then(async () => {
@@ -87,6 +97,7 @@ function communicate(url, data, operation = 'logs', {refreshOnError = false} = {
       const response = await fetch(url, {method: 'POST', body: data, signal: controller.signal});
       if (response.status === 403 || response.status === 404) disconnect();
       const result = await response.json();
+      const target = chatResultArea(operation);
       if (!response.ok || result.code !== 0) {
         markPresenceUnavailable(operation);
         showChatError(target, result.errorMessage);
@@ -111,7 +122,7 @@ function communicate(url, data, operation = 'logs', {refreshOnError = false} = {
       }
     } catch {
       markPresenceUnavailable(operation);
-      showChatError(target, ['speak', 'game'].includes(operation)
+      showChatError(chatResultArea(operation), ['speak', 'game'].includes(operation)
         ? '発言の送信結果を確認できません。ログを確認してください。'
         : stopped ? 'ルームトップから開き直してください。' : '通信できません。再度お試しください。');
     } finally {

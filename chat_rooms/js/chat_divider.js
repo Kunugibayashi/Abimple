@@ -113,7 +113,7 @@
   observer.observe(layout);
   observer.observe(divider);
   if (viewerBar) observer.observe(viewerBar);
-  // 簡易表示への切り替えなどで自動の高さが変わったときにも現在値を更新する。
+  // ヘッダーの折り返しなどで自動の高さが変わったときにも現在値を更新する。
   observer.observe(controls);
   syncRatio();
 }
