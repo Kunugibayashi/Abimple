@@ -5,6 +5,7 @@
 /** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
 /** @var array[] $logs */
 /** @var bool $isAdmin */
+/** @var array[] $extensions */
 ?>
 <!doctype html>
 <html lang="ja">
@@ -24,6 +25,9 @@
         <header class="room-title">
           <h1><?= h($settings['title']) ?></h1>
           <?php require $context->part('extensions'); ?>
+          <?php foreach ($extensions as $panel): ?>
+            <div class="extension-top-panel"><?= $panel['html'] ?></div>
+          <?php endforeach; ?>
         </header>
         <div class="entrance-details">
           <p class="room-guide"><?= nl2br(h($settings['guide'])) ?></p>
@@ -37,5 +41,10 @@
     require $context->part('watch');
     ?>
   </main>
+  <?php foreach ($extensions as $panel): ?>
+    <?php foreach ($panel['js'] as $url => $file): ?>
+      <script src="<?= h(assetUrl($url)) ?>"></script>
+    <?php endforeach; ?>
+  <?php endforeach; ?>
 </body>
 </html>

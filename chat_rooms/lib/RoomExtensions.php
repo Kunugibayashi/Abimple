@@ -72,7 +72,7 @@ final class RoomExtensions
         }
         $root = $parent . '/' . $folder;
         $url = siteUrl('chat_rooms/rooms/' . rawurlencode($directory) . '/extensions/' . rawurlencode($folder) . '/');
-        $item = compact('id', 'name', 'root', 'url') + ['css' => [], 'js' => []];
+        $item = compact('id', 'name', 'root', 'url') + ['css' => [], 'js' => [], 'top_css' => [], 'top_js' => []];
         // 同一の更新に参加するIDは、サーバー上の定義からのみ受け付ける。
         $item['with'] = $data['with'] ?? [];
         if (!is_array($item['with'])) {
@@ -81,18 +81,23 @@ final class RoomExtensions
         foreach ($item['with'] as $participant) {
           TableName::validate($participant);
         }
-        foreach (['panel', 'panel_data'] as $key) {
+        foreach (['panel', 'panel_data', 'top_panel', 'guide', 'admin', 'admin_action', 'initialize'] as $key) {
           if (array_key_exists($key, $data)) {
             $item[$key] = self::file($root, $data[$key], '.php');
           }
         }
-        foreach (['css', 'js'] as $key) {
+        // 公開指定がない説明ページはログイン中の利用者だけに公開する。
+        $item['guide_access'] = $data['guide_access'] ?? 'login';
+        if (!in_array($item['guide_access'], ['public', 'login'], true)) {
+          continue;
+        }
+        foreach (['css', 'js', 'top_css', 'top_js'] as $key) {
           $assets = $data[$key] ?? [];
           if (!is_array($assets)) {
             throw new RuntimeException();
           }
           foreach ($assets as $relative) {
-            $item[$key][$url . $relative] = self::file($root, $relative, '.' . $key);
+            $item[$key][$url . $relative] = self::file($root, $relative, '.' . str_replace('top_', '', $key));
           }
         }
         foreach (['page', 'action'] as $key) {
@@ -129,6 +134,9 @@ final class RoomExtensions
     $extension['page_url'] = $context->url('extension') . $query;
     $extension['action_url'] = $context->url('extension', 'api') . $query;
     $extension['chat_url'] = $context->visitUrl('room_chat', $entry);
+    if (isset($item['guide'])) {
+      $extension['guide_url'] = ExtensionPages::url($context, $item['id'], 'guide');
+    }
     ob_start();
     try {
       if ($part === 'panel') {

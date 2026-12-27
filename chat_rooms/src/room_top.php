@@ -9,5 +9,8 @@ if (!$top) {
   exit;
 }
 [$settings, $participants, $logs, $online] = $top;
-$isAdmin = Administrator::isAdmin($auth->currentUser());
-Room::render('room_top', compact('context', 'settings', 'participants', 'logs', 'online', 'isAdmin'));
+$user = $auth->currentUser();
+$isAdmin = Administrator::isAdmin($user);
+$installed = RoomExtensions::discover($context->directory);
+$extensions = ExtensionPages::topPanels($context, $settings, $user, $installed);
+Room::render('room_top', compact('context', 'settings', 'participants', 'logs', 'online', 'isAdmin', 'installed', 'extensions'));

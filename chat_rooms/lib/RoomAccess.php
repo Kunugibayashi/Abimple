@@ -116,12 +116,22 @@ final class RoomAccess
     ksort($items, SORT_STRING);
     $lifecycle = RoomLifecycle::forRoom($room);
     $related = ['chat_entries', 'chat_secrets', 'chat_logs'];
-    $check = static fn($pdo, $tables, $settings) =>
-      self::checkExtension($room, $pdo, $tables, $settings, $user, $character, $visit, $items);
-    $lifecycle->run($related, $check);
+    // 発言権限も独自初期化の前と、実際に更新する時点の両方で確認する。
+    $check = static function (PDO $pdo, array $tables, array $settings) use ($room, $user, $character, $visit, $items, $update) {
+      [$entry, $owner] = self::checkExtension($room, $pdo, $tables, $settings, $user, $character, $visit, $items);
+      if ($update && !self::canSpeak($room, $owner, $settings)) {
+        throw new DomainException('このルームでは発言できません。');
+      }
+      return [$entry, $owner];
+    };
+    $settings = $lifecycle->run($related, static function (PDO $pdo, array $tables, array $settings) use ($check) {
+      $check($pdo, $tables, $settings);
+      return $settings;
+    });
     $names = [];
     foreach ($items as $item) {
       $key = $item['id'];
+      ExtensionPages::initialize($room, $item, $settings);
       $names[$key] = ExtensionStorage::prepare($room, $item);
       if ($names[$key]) {
         $related[] = 'extension:' . $key;
@@ -134,9 +144,6 @@ final class RoomAccess
       $room, $items, $names, $check, $operation, $id, $update
     ) {
       [$entry, $owner] = $check($pdo, $tables, $settings);
-      if ($update && !self::canSpeak($room, $owner, $settings)) {
-        throw new DomainException('このルームでは発言できません。');
-      }
       $context = $room->forExtension($pdo, $tables, $entry, $owner, $settings, $items, $names, $id, $update);
       $value = $operation($context, $items[$id]);
       return ['value' => $value, 'session' => $context->checkResult()];

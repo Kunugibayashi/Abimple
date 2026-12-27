@@ -21,7 +21,8 @@ final class Session
   // │  ├─ room_abc_heartbeat_15          ログ更新・入室維持
   // │  ├─ room_abc_edit_123_15           発言編集（ログID 123）
   // │  ├─ room_abc_dice_15               ダイス
-  // │  ├─ room_abc_extension_battle_15   拡張機能
+  // │  ├─ room_abc_extension_battle_15   入室者による拡張機能の操作
+  // │  ├─ extension_admin_abc_battle     拡張機能の管理設定更新（ルーム・機能別、入室不要）
   // │  ├─ room_abc_exit_15               退室
   // │  └─ room_settings_abc_force_exit_15  管理者による強制退室
   // │
