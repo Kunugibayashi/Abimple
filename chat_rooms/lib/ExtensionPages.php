@@ -144,6 +144,10 @@ final class ExtensionPages
     $settings = $page === 'guide' ? self::guideSettings($context) : (new RoomRepository($context))->settings();
     $room = self::roomInfo($context, $settings);
     $extension = self::links($context, $item, $user);
+    if ($page === 'guide') {
+      // 公開の説明ページ内で表示を切り替えるため、ログインの有無だけを渡す。
+      $extension['is_logged_in'] = $user !== null;
+    }
     try {
       self::initialize($context, $item, $settings);
       $connection = $context->database->connection('rooms');
