@@ -150,14 +150,38 @@ trait ExtensionSession
     return $this->sessionValues;
   }
 
-  // 複数の拡張は parts[id] にサーバーで生成した前後のHTMLを渡す。
-  public function addExtensionLog(array $data, int $recipientId = 0): void
+  // 保存が完了するまでは失敗扱いにし、拡張側で例外を捕捉しても部分的に確定させない。
+  private function beginLog(): void
   {
     $this->checkResult();
     $this->failed = true;
     if (!$this->update) {
       throw new DomainException('表示中の発言はできません。');
     }
+  }
+
+  // 入室中の更新処理から、ルーム全員に向けた編集不可のシステム発言を追加する。
+  public function addSystemLog(string $message): void
+  {
+    $this->beginLog();
+    if (!mb_check_encoding($message, 'UTF-8') || str_contains($message, "\0")) {
+      throw new InvalidArgumentException('発言に使用できない文字が含まれています。');
+    }
+    if (preg_match('/^\s*$/uD', $message)) {
+      throw new InvalidArgumentException('発言が存在しません。');
+    }
+    ChatMessage::validateLength($message);
+    // タグも文字として表示する。保存済みのHTMLとして再検証できる形式にそろえる。
+    $before = h($message);
+    ChatMessage::format($before, true);
+    ChatLogRepository::insertSystem($this->connection, $this->tables, $this->entry, $before);
+    $this->failed = false;
+  }
+
+  // 複数の拡張は parts[id] にサーバーで生成した前後のHTMLを渡す。
+  public function addExtensionLog(array $data, int $recipientId = 0): void
+  {
+    $this->beginLog();
     $text = $data['message'] ?? '';
     if ($text !== '') {
       ChatMessage::validate($text);

@@ -19,9 +19,7 @@ final class EntryRepository
   {
     $suffix = 'が' . $action . 'しました。';
     $message = '<span class="fullname">' . h($entry['full_name']) . '</span>' . $suffix;
-    $connection->prepare("INSERT INTO {$tables['chat_logs']}
-      (entry_key, character_id, full_name, message_before, message, message_after) VALUES (?, ?, ?, ?, '', '')")
-      ->execute([$entry['entry_key'], $entry['character_id'], CHAT_LOG_SYSTEM_NAME, $message]);
+    ChatLogRepository::insertSystem($connection, $tables, $entry, $message);
     if ($settings['secret_type'] === 0) {
       $history = $tables['entry_exit_history'];
       $connection->prepare("INSERT INTO $history (room_id,room_title,message) VALUES (?,?,?)")

@@ -19,10 +19,9 @@ final class ChatLogExport
     array_push($styles, 'room', 'chat_log', 'responsive', 'custom');
     foreach ($styles as $name) {
       if ($name === 'room') {
-        foreach (RoomExtensions::discover($directory) as $item) {
-          foreach ($item['css'] as $file) {
-            $css .= file_get_contents($file) . "\n";
-          }
+        $installed = RoomExtensions::discover($directory);
+        foreach (RoomExtensions::styles($installed, $installed) as $file) {
+          $css .= file_get_contents($file) . "\n";
         }
       }
       $file = $root . '/css/' . $name . '.css';

@@ -1,7 +1,7 @@
 <?php
 /** @var RoomContext $context */
 /** @var array $settings */
-/** @var array[]|null $extensions */
+/** @var array<string, string>|null $extensionStyles */
 $styles = ['base'];
 foreach (['top', 'log'] as $type) {
   $theme = $settings[$type . '_theme'];
@@ -25,10 +25,8 @@ if ($image !== '' && !str_starts_with($image, '/') && !str_starts_with($image, '
   }</style>
   <?php foreach ($styles as $style): ?>
     <?php if ($style === 'room'): ?>
-      <?php foreach ($extensions ?? [] as $item): ?>
-        <?php foreach ($item['css'] as $url => $file): ?>
-          <link rel="stylesheet" href="<?= h(assetUrl($url)) ?>">
-        <?php endforeach; ?>
+      <?php foreach ($extensionStyles ?? [] as $url => $file): ?>
+        <link rel="stylesheet" href="<?= h(assetUrl($url)) ?>">
       <?php endforeach; ?>
     <?php endif; ?>
     <link rel="stylesheet" href="<?= h(assetUrl($context->asset('css/' . $style . '.css'))) ?>">

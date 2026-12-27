@@ -60,11 +60,6 @@ final class GameRepository
       . h($entry['full_name']) . '</span>　';
     $before = $prefix . $content;
     ChatMessage::format($before, true);
-    $this->connection->prepare("INSERT INTO {$this->tables['chat_logs']}
-      (entry_key, character_id, full_name, recipient_id, recipient_name, message_before, message, message_after)
-      VALUES (?, ?, ?, ?, ?, ?, '', '')")->execute([
-        $entry['entry_key'], $entry['character_id'], CHAT_LOG_SYSTEM_NAME, $private ? $entry['character_id'] : 0,
-        $private ? $entry['full_name'] : '', $before,
-      ]);
+    ChatLogRepository::insertSystem($this->connection, $this->tables, $entry, $before, $private);
   }
 }

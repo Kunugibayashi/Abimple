@@ -104,6 +104,11 @@ final class Room
       $data['screenId'] = $page === 'extension' ? $data['extensions'][0]['id'] : null;
       $data['query'] = $data['context']->visitQuery($data['entry'], $data['screenId']);
     }
+    // 閲覧を許可されたログだけに適用する。閲覧用の画面では操作欄や初期化処理を呼ばない。
+    if ($page === 'room_top' || !empty($data['top']) || !empty($data['canView'])) {
+      $installed = $data['installed'] ?? RoomExtensions::discover($data['context']->directory);
+      $data['extensionStyles'] = RoomExtensions::styles($data['extensions'] ?? [], $installed);
+    }
     Template::render(self::template($data['context']->directory, $page), $data);
   }
 

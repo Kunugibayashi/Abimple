@@ -9,13 +9,18 @@ final class ChatMessage
 
   public static function validate(string $message): void
   {
+    self::validateLength($message);
+    self::format($message);
+  }
+
+  public static function validateLength(string $message): void
+  {
     if ($message === '') {
       throw new InvalidArgumentException('発言が存在しません。');
     }
     if (mb_strlen($message) > 3000) {
       throw new InvalidArgumentException('発言は3000文字以内で入力してください。');
     }
-    self::format($message);
   }
 
   // 出力時にも各欄を独立して検証し、許可した要素と属性だけで組み直す。

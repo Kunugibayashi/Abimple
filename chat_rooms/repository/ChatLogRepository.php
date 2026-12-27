@@ -37,6 +37,18 @@ final class ChatLogRepository
     return $query->fetchAll();
   }
 
+  // 入退室・ゲーム・拡張機能で共通のシステム発言。履歴や発言警告は変更しない。
+  public static function insertSystem(PDO $connection, array $tables, array $entry, string $before,
+    bool $private = false): void
+  {
+    $connection->prepare("INSERT INTO {$tables['chat_logs']}
+      (entry_key, character_id, full_name, recipient_id, recipient_name, message_before, message, message_after)
+      VALUES (?, ?, ?, ?, ?, ?, '', '')")->execute([
+        $entry['entry_key'], $entry['character_id'], CHAT_LOG_SYSTEM_NAME, $private ? $entry['character_id'] : 0,
+        $private ? $entry['full_name'] : '', $before,
+      ]);
+  }
+
   public function speak(array $entry, string $message, int $recipientId): void
   {
     if (preg_match('/^\s*$/uD', $message)) {

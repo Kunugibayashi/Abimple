@@ -72,7 +72,7 @@ final class RoomExtensions
         }
         $root = $parent . '/' . $folder;
         $url = siteUrl('chat_rooms/rooms/' . rawurlencode($directory) . '/extensions/' . rawurlencode($folder) . '/');
-        $item = compact('id', 'name', 'root', 'url') + ['css' => [], 'js' => [], 'top_css' => [], 'top_js' => []];
+        $item = compact('id', 'name', 'root', 'url');
         // 同一の更新に参加するIDは、サーバー上の定義からのみ受け付ける。
         $item['with'] = $data['with'] ?? [];
         if (!is_array($item['with'])) {
@@ -91,14 +91,19 @@ final class RoomExtensions
         if (!in_array($item['guide_access'], ['public', 'login'], true)) {
           continue;
         }
-        foreach (['css', 'js', 'top_css', 'top_js'] as $key) {
+        foreach (['css', 'js', 'top_css', 'top_js', 'log_css'] as $key) {
+          $item[$key] = [];
           $assets = $data[$key] ?? [];
           if (!is_array($assets)) {
             throw new RuntimeException();
           }
           foreach ($assets as $relative) {
-            $item[$key][$url . $relative] = self::file($root, $relative, '.' . str_replace('top_', '', $key));
+            $item[$key][$url . $relative] = self::file($root, $relative, str_ends_with($key, 'css') ? '.css' : '.js');
           }
+        }
+        // 旧定義では入室前後に共通指定されたCSSだけをログ用として扱う。
+        if (!array_key_exists('log_css', $data)) {
+          $item['log_css'] = array_intersect_key($item['css'], $item['top_css']);
         }
         foreach (['page', 'action'] as $key) {
           if (is_file($root . '/src/' . $key . '.php')) {
@@ -111,6 +116,20 @@ final class RoomExtensions
       }
     }
     return $active;
+  }
+
+  // 画面固有のCSSに、各拡張のログ用CSSを識別名順で加える。URLの重複は除く。
+  public static function styles(array $panels, array $installed): array
+  {
+    $styles = [];
+    foreach ($panels as $panel) {
+      $styles += $panel['css'];
+    }
+    $logStyles = [];
+    foreach ($installed as $item) {
+      $logStyles += $item['log_css'];
+    }
+    return array_diff_key($styles, $logStyles) + $logStyles;
   }
 
   public static function token(RoomContext $context, string $id, int $visit): string
@@ -156,10 +175,11 @@ final class RoomExtensions
     require $template;
   }
 
-  public static function panels(RoomContext $room, array $user, int $character, int $visit): array
+  public static function panels(RoomContext $room, array $user, int $character, int $visit,
+    ?array $installed = null): array
   {
     $panels = [];
-    foreach (self::discover($room->directory) as $item) {
+    foreach ($installed ?? self::discover($room->directory) as $item) {
       if (!isset($item['panel']) && !$item['css'] && !$item['js']) {
         continue;
       }
