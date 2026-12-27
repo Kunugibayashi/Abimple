@@ -129,8 +129,13 @@
   padding-block: .25rem;
 }
 .chat-menu > summary::-webkit-details-marker { display: none; }
-.chat-menu > summary::before { content: "▼"; margin-right: .25rem; font-size: .8em; }
-.chat-menu[open] > summary::before { content: "▲"; }
+/* 記号は文字として表示し、開閉しても見出しの開始位置を揃える。 */
+.chat-menu > summary::before {
+  content: "▶\FE0E"; font-variant-emoji: text;
+  display: inline-block; width: 1em; text-align: center;
+  margin-right: .25rem; font-size: .8em;
+}
+.chat-menu[open] > summary::before { content: "▼"; }
 .chat-menu > summary:hover { text-decoration: underline; }
 .chat-menu-body {
   position: fixed; z-index: 20; margin: 0; padding: .875rem 1rem;
