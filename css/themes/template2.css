@@ -321,8 +321,6 @@ form .actions { margin-top: 2rem; }
  * ****************************************************************************
  */
 
-.mailbox { padding-top: 2rem; }
-.page.letter-export:has(.letter-list) { padding-top: 4rem; }
 .keyword-actions { justify-content: space-around; gap: .5rem 0; }
 .letters textarea { resize: vertical; }
 .letter-list { padding: 0; list-style: none; }
