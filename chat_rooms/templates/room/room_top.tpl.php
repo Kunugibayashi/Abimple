@@ -32,7 +32,6 @@
       <div class="entrance-info">
         <header class="room-title">
           <h1><?= h($settings['title']) ?></h1>
-          <?php require $context->part('extensions'); ?>
           <?php foreach ($extensions as $panel): ?>
             <div class="extension-top-panel"><?= $panel['html'] ?></div>
           <?php endforeach; ?>
