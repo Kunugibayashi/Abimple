@@ -83,6 +83,11 @@ button:hover, .button:hover, .room-button:hover { filter: invert(1); opacity: .8
   .admin-notice { padding: .625rem .75rem; }
 }
 
+/* ルーム管理の拡張機能。設定ボタンと名称が折り返すときも間隔を保つ。 */
+.room-extension-actions {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem;
+}
+
 /* 本体とルームで共通の戻るボタン */
 .page-back-wrap {
   display: flex;

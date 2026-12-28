@@ -64,5 +64,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
   }
 }
+// 管理画面のある拡張機能だけに、対象ルームの設定画面へのリンクを付ける。
+$installed = RoomExtensions::discover($context->directory);
+foreach ($installed as $id => $item) {
+  if (isset($item['admin'])) {
+    $installed[$id]['admin_url'] = ExtensionPages::url($context, $item['id'], 'admin');
+  }
+}
 $deckSnapshot = $errors && isset($originalDeck) ? $originalDeck : hash('sha256', $settings['deck_text']);
-Room::render('admin', $entries->management() + compact('context', 'settings', 'tokenName', 'success', 'errors', 'deckSnapshot'));
+Room::render('admin', $entries->management() + compact('context', 'settings', 'tokenName', 'success', 'errors', 'deckSnapshot', 'installed'));
