@@ -86,6 +86,11 @@ final class RoomExtensions
             $item[$key] = self::file($root, $data[$key], '.php');
           }
         }
+        // ヘッダーにはリンク名だけを指定する。無効な名前は他の機能に影響させない。
+        $label = $data['top_header'] ?? null;
+        if (is_string($label) && preg_match('/\S/u', $label) && !preg_match('/[\x00-\x1f\x7f]/', $label)) {
+          $item['top_header'] = trim($label);
+        }
         // 公開指定がない説明ページはログイン中の利用者だけに公開する。
         $item['guide_access'] = $data['guide_access'] ?? 'login';
         if (!in_array($item['guide_access'], ['public', 'login'], true)) {

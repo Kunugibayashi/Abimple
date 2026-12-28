@@ -5,6 +5,7 @@
 /** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
 /** @var array[] $logs */
 /** @var bool $isAdmin */
+/** @var array<int, array{label: string, url: string}> $headerLinks */
 /** @var array[] $extensions */
 ?>
 <!doctype html>
@@ -14,6 +15,13 @@
   <main class="room-top">
     <div class="watch-controls" id="id-chat-controls">
       <nav class="room-links">
+        <?php if ($headerLinks): ?>
+          <div class="extension-header-links">
+            <?php foreach ($headerLinks as $link): ?>
+              <a href="<?= h($link['url']) ?>"><?= h($link['label']) ?></a>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
         <?php if (CHAT_ROOM_SHOW_ONLINE === 1): ?>
           <span id="id-viewers"<?= $online === null ? ' hidden' : '' ?>>閲覧者：<span id="id-onlinecount"><?= h($online) ?></span>人</span>
         <?php endif; ?>

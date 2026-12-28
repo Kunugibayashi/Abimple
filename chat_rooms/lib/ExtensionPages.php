@@ -87,6 +87,22 @@ final class ExtensionPages
     });
   }
 
+  // 閲覧許可後のルームトップ専用。リンクだけなら拡張の初期化や部品の描画は不要。
+  public static function topHeaderLinks(RoomContext $context, ?array $user, array $installed): array
+  {
+    $headers = [];
+    foreach ($installed as $item) {
+      if (!isset($item['top_header'])) {
+        continue;
+      }
+      $links = self::links($context, $item, $user);
+      if (isset($links['guide_url'])) {
+        $headers[] = ['label' => $item['top_header'], 'url' => $links['guide_url']];
+      }
+    }
+    return $headers;
+  }
+
   // ルームトップの閲覧許可後に呼ぶ。描画できた部品の素材だけを読み込む。
   public static function topPanels(RoomContext $context, array $settings, ?array $user, array $installed): array
   {

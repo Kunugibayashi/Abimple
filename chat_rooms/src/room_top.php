@@ -12,5 +12,6 @@ if (!$top) {
 $user = $auth->currentUser();
 $isAdmin = Administrator::isAdmin($user);
 $installed = RoomExtensions::discover($context->directory);
+$headerLinks = ExtensionPages::topHeaderLinks($context, $user, $installed);
 $extensions = ExtensionPages::topPanels($context, $settings, $user, $installed);
-Room::render('room_top', compact('context', 'settings', 'participants', 'logs', 'online', 'isAdmin', 'installed', 'extensions'));
+Room::render('room_top', compact('context', 'settings', 'participants', 'logs', 'online', 'isAdmin', 'installed', 'headerLinks', 'extensions'));

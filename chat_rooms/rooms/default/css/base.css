@@ -83,6 +83,11 @@
   color: var(--chat-background-color); background: var(--chat-color);
 }
 .room-top .room-links[hidden] { display: none; }
+/* 入室前の拡張リンクだけを左に寄せ、本体の操作は折り返しても右に揃える。 */
+.room-links .extension-header-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: inherit;
+  min-width: 0; margin-right: auto; overflow-wrap: anywhere;
+}
 .room-links:has(> #id-onlinecount) { gap: .2rem; }
 .entrance-details .room-button { place-self: center; }
 
