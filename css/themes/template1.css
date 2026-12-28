@@ -173,21 +173,6 @@ form .actions { margin-top: 2rem; }
  * ****************************************************************************
  */
 /* 案内ページ・説明書の記載例 */
-.guide-menu { margin-block: 2rem; }
-.guide-section { margin: 4rem 0; }
-/* 設置マニュアルの目次と手順 */
-.installation-manual :is(ul, ol) {
-  border: 1px solid #b8bcb3;
-  border-radius: .25rem;
-  padding: .75rem .875rem .75rem 2rem;
-  line-height: 1.6;
-}
-.installation-manual li::marker { color: #697362; }
-.installation-manual .guide-section li + li { margin-top: .375rem; }
-.installation-manual .guide-menu ul { max-width: 48rem; columns: 2 20rem; column-gap: 2rem; }
-.installation-manual .guide-menu li { break-inside: avoid; }
-.installation-manual .guide-menu a { display: block; padding-block: .125rem; font-weight: normal; }
-
 .page .guide-table td { white-space: normal; }
 .page .guide-table { min-width: 36rem; }
 .tag-list th:not(:last-child) { width: 12.5%; }

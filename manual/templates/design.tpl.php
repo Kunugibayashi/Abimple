@@ -3,7 +3,7 @@
   <p>おおまかなデザインの確認が可能です。テンプレート選択の目安にしてください。</p>
   <p>選択中のテーマ　<code><?= h(SITE_TEMPLATE) ?></code></p>
   <h2>見出しと本文</h2>
-  <p>本文の文字色と行間、<strong>強調した文字</strong>、<a href="manual.php">管理説明書へのリンク</a>の表示例です。</p>
+  <p>本文の文字色と行間、<strong>強調した文字</strong>、<a href="manual.php">管理マニュアルへのリンク</a>の表示例です。</p>
   <p class="note">補足説明の表示例です。</p>
   <?php Template::render('templates/parts/messages', [
     'success' => '登録完了のお知らせの表示例です。',

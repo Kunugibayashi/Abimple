@@ -1,5 +1,5 @@
 <article class="panel">
-  <h1>管理説明書</h1>
+  <h1>管理マニュアル</h1>
   <nav class="guide-menu" aria-label="目次">
     <ul>
       <li><a href="#id-start">はじめに</a></li>
@@ -11,13 +11,14 @@
       <li><a href="#id-viewers">チャットルーム閲覧者数の表示非表示を切り替える</a></li>
       <li><a href="#id-characters">名簿の項目を変更する</a></li>
       <li><a href="#id-rooms">チャットルームを追加する</a></li>
+      <li><a href="#id-extensions">拡張機能を追加・管理する</a></li>
       <li><a href="#id-settings">チャットルームの設定を変更する</a></li>
       <li><a href="#id-notices">お知らせを登録する</a></li>
     </ul>
   </nav>
   <section class="guide-section" id="id-start">
     <h2>はじめに</h2>
-    <p>設置時の設定は <a href="../index.html">設置マニュアル</a> をご覧ください。サイト共通の設定ファイルは <code>config.php</code> です。</p>
+    <p>設置時の設定は <a href="<?= h(assetUrl(siteUrl('manual/index.html'))) ?>">設置マニュアル</a> をご覧ください。サイト共通の設定ファイルは <code>config.php</code> です。</p>
     <pre><code>const SITE_TITLE = 'サイトタイトル';
 const SITE_ROOT = '/Abimple';</code></pre>
     <p>ユーザー登録後、登録したユーザー名を <code>config.php</code> の <code>ADMIN_USERNAME</code> に設定してください。このユーザーでログインすると管理画面を使用できます。</p>
@@ -72,11 +73,25 @@ const SITE_ROOT = '/Abimple';</code></pre>
     <p>「ルーム管理」の「新規チャットルーム追加」で、roomdir（ディレクトリ名）、一覧に表示するか、表示順序を設定して登録します。<code>chat_rooms/rooms/default/</code> が新しいルームに複製されます。</p>
     <p>「ルーム管理」で非掲載の部屋を含めて登録状況を確認できます。「ルーム一覧」は掲載中の部屋を表示します。管理者がささやきを閲覧できることを、あらかじめ利用者にお知らせください。</p>
   </section>
+  <section class="guide-section" id="id-extensions">
+    <h2>拡張機能を追加・管理する</h2>
+    <p>拡張機能の説明書で動作環境と事前設定を確認してから、使いたいルームの <code>extensions/</code> に拡張機能のフォルダを置きます。本体が自動で認識するので、有効化のための登録操作は不要です。</p>
+    <p>「ルーム管理」で確認した <code>roomdir</code> が <code>arena</code> の場合、配置先は <code>chat_rooms/rooms/arena/extensions/</code> です。新しいルームにあらかじめ入れておく場合は、ひな形の <code>chat_rooms/rooms/default/extensions/</code> に置きます。作成済みのルームには反映されません。</p>
+    <p>フォルダの配置例は、設置マニュアルの「<a href="<?= h(assetUrl(siteUrl('manual/index.html'))) ?>#id-extensions">ルームに拡張機能を追加する</a>」をご覧ください。</p>
+    <p><strong>導入の確認と設定の変更</strong></p>
+    <p>「ルーム管理」から対象のルームの「管理画面へ」を開きます。キャラクターで入室する必要はありません。</p>
+    <ul>
+      <li>設定画面がある場合は「拡張機能」欄の「拡張機能名の設定」を押して変更します。設定画面がない場合は名前だけが表示されます。</li>
+      <li>名前もボタンも表示されない場合は、配置先と、拡張機能のフォルダの直下に <code>extension.php</code> があるかを確認してください。</li>
+      <li>ルームトップのヘッダーには、拡張機能が指定した説明リンクのうち閲覧できるものだけが表示されます。</li>
+    </ul>
+    <p><strong>取り外しと保存データ</strong></p>
+    <p>対象ルームの <code>extensions/</code> から、取り外す機能のフォルダだけを外へ移します。保存データは残るため、同じ識別名で再設置するときは既存のデータに対応する版を使ってください。</p>
+    <p><strong class="point">ルームを削除すると、取り外した拡張機能も含めて、そのルーム専用のデータが削除されます。</strong>サイト全体で共有しているデータは残ります。</p>
+  </section>
   <section class="guide-section" id="id-settings">
     <h2>チャットルームの設定を変更する</h2>
     <p>各ルームの管理画面で、タイトル、説明、トップとログのデザイン、公開区分、文字色、背景色、おみくじ、山札などを設定し、「更新」を押してください。</p>
-    <p>拡張機能の設定は、入室せずに各ルームの管理画面の「拡張機能」欄から「拡張機能名の設定」を開いて変更できます。設定画面のない機能は名前だけが表示されます。</p>
-    <p>ルームトップのヘッダーには、各拡張機能が指定した説明リンクのうち、閲覧できるものだけが表示されます。</p>
   </section>
   <section class="guide-section" id="id-notices">
     <h2>お知らせを登録する</h2>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Abimple 設置マニュアル</title>
-  <link rel="stylesheet" href="../css/base.css">
-  <link rel="stylesheet" href="../css/themes/template1.css">
-  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/base.css?up=202612290722">
+  <link rel="stylesheet" href="../css/themes/template1.css?up=202612290722">
+  <link rel="stylesheet" href="../css/responsive.css?up=202612290722">
 </head>
 <body>
   <main class="page installation-manual">
@@ -102,7 +102,7 @@ const DB_PASSWORD = 'パスワード';</code></pre>
           <li><code>config.php</code> の <code>ADMIN_USERNAME</code> に、登録したユーザー名を正確に入力し、ファイルを再度アップロードします。空欄のままでは管理権限が付きません。</li>
         </ol>
         <pre><code>const ADMIN_USERNAME = 'sampleGM';</code></pre>
-        <p>そのユーザーでログインし、サイトトップの下部に「管理画面」が表示されることを確認してください。管理画面の操作は<a href="src/manual.php">管理説明書</a>で確認できます。</p>
+        <p>そのユーザーでログインし、サイトトップの下部に「管理画面」が表示されることを確認してください。管理画面の操作は<a href="src/manual.php">管理マニュアル</a>で確認できます。</p>
         <p>バックアップを取るときは、<code>core/db/installed.lock</code> と対応するデータベースを一緒に保存します。</p>
       </section>
 
@@ -163,11 +163,32 @@ const DB_PASSWORD = 'パスワード';</code></pre>
 
       <section class="guide-section" id="id-extensions">
         <h2>ルームに拡張機能を追加する</h2>
-        <p>内容を確認した拡張機能のフォルダを、対象ルームの <code>extensions/</code> に置きます。拡張機能のフォルダの直下に <code>extension.php</code> があることを確認してください。</p>
-        <p>新しく作るすべてのルームで使う場合は、<code>chat_rooms/rooms/default/extensions/</code> に置きます。作成済みのルームには個別に追加してください。</p>
-        <p>ルームトップのヘッダーには、拡張機能が指定した説明リンクのうち、閲覧できるものだけが表示されます。複数のリンクが並ぶ場合もあります。</p>
-        <p>設定画面がある場合は、入室せずにチャットルーム管理画面の「拡張機能」欄から「拡張機能名の設定」を開けます。設定画面がない場合は名前だけが表示されます。</p>
-        <p>取り外すときは対象のフォルダだけを <code>extensions/</code> の外へ移します。専用のDBは残るため、同じ識別名で再設置するときは既存のデータに対応する版を使います。ルームを削除すると、取り外した機能も含め、そのルーム専用のデータが削除されます。拡張機能がサイト全体で共有しているデータは残ります。</p>
+        <p>内容を確認した拡張機能を、使いたいルームの <code>extensions/</code> にフォルダごと置くと、本体が自動で認識します。管理画面での有効化登録は不要です。設置前に、拡張機能の説明書で対応するデータベースや必要な事前設定を確認してください。</p>
+        <p><strong>作成済みのルームに追加する場合</strong></p>
+        <p>「ルーム管理」で対象のルームの <code>roomdir</code> を確認します。例えば、<code>roomdir</code> が <code>arena</code> のルームに、拡張機能 <code>sample</code> を追加する場合は次のように配置します。</p>
+        <pre><code>Abimple/
+└─ chat_rooms/
+   └─ rooms/
+      └─ arena/
+         └─ extensions/
+            └─ sample/
+               └─ extension.php</code></pre>
+        <p><strong>今後作成するすべてのルームに追加する場合</strong></p>
+        <p>ルームを作成する前に、ひな形の <code>chat_rooms/rooms/default/extensions/</code> に置きます。作成済みのルームには個別に追加してください。</p>
+        <pre><code>Abimple/
+└─ chat_rooms/
+   └─ rooms/
+      └─ default/
+         └─ extensions/
+            └─ sample/
+               └─ extension.php</code></pre>
+        <ul>
+          <li>図の <code>sample/</code> は例です。実際には配布された拡張機能のフォルダを、中のファイルを省かずにアップロードします。</li>
+          <li>フォルダの直下に <code>extension.php</code> があることを確認してください。複数の拡張機能を使う場合は、各フォルダを同じ <code>extensions/</code> の下に並べます。</li>
+          <li>「ルーム管理」で対象のルームの「管理画面へ」を開き、「拡張機能」欄に名前または設定ボタンが表示されれば、本体が認識しています。</li>
+        </ul>
+        <p>設定画面がある場合は、入室せずに「拡張機能名の設定」から変更できます。取り外すときは対象のフォルダだけを <code>extensions/</code> の外に移します。取り外しただけでは保存データは消えません。</p>
+        <p>設定の変更や取り外し、ルーム削除時のデータの扱いは、管理マニュアルの「<a href="src/manual.php#id-extensions">拡張機能を追加・管理する</a>」をご覧ください。</p>
       </section>
 
       <section class="guide-section" id="id-trouble">

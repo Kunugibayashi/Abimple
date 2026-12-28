@@ -173,8 +173,6 @@ form .actions { margin-top: 2rem; }
  * ****************************************************************************
  */
 /* 案内ページ・説明書の記載例 */
-.guide-menu { margin-block: 2rem; }
-.guide-section { margin: 4rem 0; }
 .page .guide-table td { white-space: normal; }
 .page .guide-table { min-width: 36rem; }
 .tag-list th:not(:last-child) { width: 12.5%; }

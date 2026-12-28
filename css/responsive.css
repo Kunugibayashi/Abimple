@@ -48,7 +48,7 @@
   .archive-id::before { content: "ID "; }
   .archive-download { margin-inline-start: auto; }
 
-  .installation-manual, .page:has(.archive-list) { padding: .5rem; }
+  .page:has(.guide-menu, .archive-list) { padding: .5rem; }
   .site-top :is(.news-row, .information-news li, .letter-list li) { flex-wrap: wrap; }
   .page form { padding: 1rem; }
   .site {
@@ -88,7 +88,7 @@
 }
 
 @media (max-width: 480px) {
-  .installation-manual .guide-menu ul { padding-inline: 2.125rem .75rem; }
+  .guide-menu ul { padding-inline: 2.125rem .75rem; }
   .page :is(.guide-section, .panel.reference-guide, .panel.room-management, .room-settings) > h2 {
     padding-left: .5rem; text-wrap: balance;
   }

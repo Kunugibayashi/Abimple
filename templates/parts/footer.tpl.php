@@ -11,7 +11,7 @@
       <a href="<?= h(siteUrl('admin.php')) ?>">管理画面</a>
     <?php endif; ?>
     <?php if (!$isAdminPage): ?>
-      <a href="<?= h(siteUrl('manual/index.html')) ?>" target="indexTop">設置マニュアル</a>
+      <a href="<?= h(assetUrl(siteUrl('manual/index.html'))) ?>" target="indexTop">設置マニュアル</a>
     <?php endif; ?>
     <?php if ($user): ?>
       <a href="<?= h(siteUrl('users/src/logout.php')) ?>" target="indexTop">ログアウト</a>

@@ -2,7 +2,8 @@
   <div class="menu-group">
     <h2>Manual</h2>
     <div class="menu-items">
-      <a href="<?= h(siteUrl('manual/src/manual.php')) ?>" target="indexTop">管理説明書</a>
+      <a href="<?= h(assetUrl(siteUrl('manual/index.html'))) ?>" target="indexTop">設置マニュアル</a>
+      <a href="<?= h(siteUrl('manual/src/manual.php')) ?>" target="indexTop">管理マニュアル</a>
       <a href="<?= h(siteUrl('manual/src/design.php')) ?>" target="indexTop">デザイン確認</a>
     </div>
   </div>
