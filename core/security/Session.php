@@ -73,7 +73,7 @@ final class Session
   // ============================================================
   // セッション変数の定義
   // ============================================================
-  // 既存のログイン状態を引き継ぐため、定数の値は変更しません。
+  // 既存のログイン状態を引き継ぐため、定数の値は変更しない。
 
   public const SITE_ACCESS = 'site_access';
   public const USER = 'user';
@@ -112,7 +112,7 @@ final class Session
     unset($_SESSION[self::CSRF_TOKENS]);
   }
 
-  // 拡張機能を指定しない場合は、退室するキャラクターの全拡張機能を対象にします。
+  // 拡張機能を指定しない場合は、退室するキャラクターの全拡張機能を対象にする。
   public static function clearExtensions(string $roomKey, int $characterId, ?string $extensionId = null): void
   {
     $ids = $extensionId === null ? array_keys($_SESSION[self::EXTENSIONS][$roomKey] ?? []) : [$extensionId];

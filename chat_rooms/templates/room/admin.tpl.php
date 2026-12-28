@@ -1,7 +1,7 @@
 <?php
 /** @var RoomContext $context */
 /** @var array $settings */
-/** @var array[] $installed */
+/** @var array<string, array{name: string, admin_url?: string}> $installed */
 /** @var array<int, array{id: int, full_name: string, last_seen_at: string}> $members */
 /** @var array<int, array{entry_key: string, secret_type: int, ended_at: string}> $failures */
 /** @var string $tokenName */

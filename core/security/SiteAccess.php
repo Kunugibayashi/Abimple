@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 final class SiteAccess
 {
-  // 各画面・APIの処理を始める前に、サイトへの入場を確認します。
+  // 各画面・APIの処理を始める前に、サイトへの入場を確認する。
   public static function check(): void
   {
     if (SITE_KEYWORD === '') {
@@ -11,14 +11,14 @@ final class SiteAccess
       return;
     }
 
-    // キーワードを変更すると以前の確認は無効になります。入力した文字列は保存しません。
+    // キーワードを変更すると以前の確認は無効になる。入力した文字列は保存しない。
     $version = hash('sha256', SITE_KEYWORD);
     if (($_SESSION[Session::SITE_ACCESS] ?? null) === $version) {
       return;
     }
     unset($_SESSION[Session::SITE_ACCESS]);
 
-    // 通信中にキーワードが変わった場合も、入室維持や発言を実行しません。
+    // 通信中にキーワードが変わった場合も、入室維持や発言を実行しない。
     $script = realpath($_SERVER['SCRIPT_FILENAME']);
     if ($script && dirname($script) === APP_ROOT . DIRECTORY_SEPARATOR . 'chat_rooms' . DIRECTORY_SEPARATOR . 'api') {
       http_response_code(403);
@@ -27,7 +27,7 @@ final class SiteAccess
       exit;
     }
 
-    // 入場フォームは必ずサイトトップに送信します。入場前に送られた他の操作は再実行しません。
+    // 入場フォームは必ずサイトトップに送信する。入場前に送られた他の操作は再実行しない。
     $errors = [];
     $isTop = $script === APP_ROOT . DIRECTORY_SEPARATOR . 'index.php';
     if ($isTop && $_SERVER['REQUEST_METHOD'] === 'POST') {

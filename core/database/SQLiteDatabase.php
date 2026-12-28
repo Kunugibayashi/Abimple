@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 final class SQLiteDatabase extends Database
 {
-  // PHP 8.4以降はドライバー固有の定数を使い、8.3では従来のPDO定数を使います。
+  // PHP 8.4以降はドライバー固有の定数を使い、8.3では従来のPDO定数を使う。
   public const ATTR_OPEN_FLAGS = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::ATTR_OPEN_FLAGS : PDO::SQLITE_ATTR_OPEN_FLAGS;
   public const OPEN_READWRITE = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::OPEN_READWRITE : PDO::SQLITE_OPEN_READWRITE;
   private const OPEN_READONLY = PHP_VERSION_ID >= 80400 ? Pdo\Sqlite::OPEN_READONLY : PDO::SQLITE_OPEN_READONLY;

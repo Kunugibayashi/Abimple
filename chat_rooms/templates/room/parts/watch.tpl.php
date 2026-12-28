@@ -1,6 +1,7 @@
 <?php
 /** @var RoomContext $context */
 /** @var array|null $top */
+/** @var bool $viewersInMenu */
 if ($top): ?>
   <?php [$settings, $participants, $logs, $online] = $top; ?>
   <div id="id-chat-divider" class="chat-divider" role="separator" tabindex="0"

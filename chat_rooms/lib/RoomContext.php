@@ -56,7 +56,7 @@ final class RoomContext
   {
     $characterId = (int) $entry['character_id'];
     $previous = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
-    // 同じ入室への復帰では保持し、別の入室に切り替わるときだけ前回の値を破棄します。
+    // 同じ入室への復帰では保持し、別の入室に切り替わるときだけ前回の値を破棄する。
     if ($previous && ($previous['room_key'] !== $this->key || $previous['visit_key'] !== $entry['visit_key'])) {
       RoomEntry::clearVisitData($previous['room_key'], $characterId, $previous);
     }

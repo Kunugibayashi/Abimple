@@ -6,7 +6,8 @@
 /** @var array[] $logs */
 /** @var bool $isAdmin */
 /** @var list<array{label: string, url: string}|array{name: string, links: list<array{label: string, url: string}>}> $headerLinks */
-/** @var array[] $extensions */
+/** @var list<array{html: string, css: array<string, string>, js: array<string, string>}> $extensions */
+/** @var array<string, string>|null $extensionStyles */
 ?>
 <!doctype html>
 <html lang="ja">
@@ -19,12 +20,13 @@
           <div class="extension-header-links">
             <?php foreach ($headerLinks as $header): ?>
               <?php if (isset($header['links'])): ?>
-                <span class="extension-header-group"><?= h($header['name']) ?>【<?php
-                  foreach ($header['links'] as $index => $link):
-                    echo $index ? '｜' : '';
-                    ?><a href="<?= h($link['url']) ?>"><?= h($link['label']) ?></a><?php
-                  endforeach;
-                ?>】</span>
+                <?php
+                $guideLinks = [];
+                foreach ($header['links'] as $link) {
+                  $guideLinks[] = sprintf('<a href="%s">%s</a>', h($link['url']), h($link['label']));
+                }
+                ?>
+                <span class="extension-header-group"><?= h($header['name']) ?>【<?= implode('｜', $guideLinks) ?>】</span>
               <?php else: ?>
                 <a href="<?= h($header['url']) ?>"><?= h($header['label']) ?></a>
               <?php endif; ?>

@@ -7,6 +7,7 @@
 /** @var string $deckSnapshot */
 /** @var string[] $errors */
 /** @var string $success */
+/** @var array<string, array{name: string, admin_url?: string}>|null $installed */
 ?>
 <section class="panel room-management">
   <h1>チャットルーム管理画面</h1>

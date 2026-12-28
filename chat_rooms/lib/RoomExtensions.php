@@ -3,6 +3,10 @@ declare(strict_types=1);
 
 final class RoomExtensions
 {
+  // ============================================================
+  // 拡張機能の読み込み
+  // ============================================================
+
   // 設置者のPHPだけを実行する。リクエストの値をファイル名に連結しない。
   public static function file(string $root, string $relative, string $suffix): string
   {
@@ -23,6 +27,7 @@ final class RoomExtensions
     return $path;
   }
 
+  // PHPの戻り値を配列で受け取り、途中で出力があれば読み込みを中止する。
   public static function load(string $file, ?RoomContext $context = null): array
   {
     ob_start();
@@ -37,8 +42,12 @@ final class RoomExtensions
     }
   }
 
+  // ============================================================
+  // ルームトップの説明リンク
+  // ============================================================
+
   // 本体が決める対象室・拡張機能・本人確認用の値は説明リンクから指定させない。
-  private static function validGuideParams(mixed $params): bool
+  private static function isValidGuideParams(mixed $params): bool
   {
     if (!is_array($params)) {
       return false;
@@ -58,7 +67,8 @@ final class RoomExtensions
     return true;
   }
 
-  private static function headerLabel(mixed $label): ?string
+  // 空白だけの見出しや制御文字を含む見出しは表示しない。
+  private static function normalizeHeaderLabel(mixed $label): ?string
   {
     if (!is_string($label) || !preg_match('/\S/u', $label) || preg_match('/[\x00-\x1f\x7f]/', $label)) {
       return null;
@@ -67,10 +77,10 @@ final class RoomExtensions
   }
 
   // 文字列は従来の単独リンク。配列は定義順を保ち、不正な項目だけを省く。
-  private static function topHeader(mixed $definition): string|array|null
+  private static function normalizeTopHeader(mixed $definition): string|array|null
   {
     if (!is_array($definition)) {
-      return self::headerLabel($definition);
+      return self::normalizeHeaderLabel($definition);
     }
     if (!array_is_list($definition)) {
       return null;
@@ -80,15 +90,20 @@ final class RoomExtensions
       if (!is_array($link) || array_diff_key($link, ['label' => true, 'params' => true])) {
         continue;
       }
-      $label = self::headerLabel($link['label'] ?? null);
+      $label = self::normalizeHeaderLabel($link['label'] ?? null);
       $params = array_key_exists('params', $link) ? $link['params'] : [];
-      if ($label !== null && self::validGuideParams($params)) {
+      if ($label !== null && self::isValidGuideParams($params)) {
         $links[] = ['label' => $label, 'params' => $params];
       }
     }
     return $links ?: null;
   }
 
+  // ============================================================
+  // 導入済みの拡張機能とスタイルシート
+  // ============================================================
+
+  // このルームの定義を識別名順に読み込む。同じ識別名が複数ある場合はすべて除外する。
   public static function discover(string $directory): array
   {
     $parent = APP_ROOT . '/chat_rooms/rooms/' . $directory . '/extensions';
@@ -138,7 +153,7 @@ final class RoomExtensions
             $item[$key] = self::file($root, $data[$key], '.php');
           }
         }
-        $header = self::topHeader($data['top_header'] ?? null);
+        $header = self::normalizeTopHeader($data['top_header'] ?? null);
         if ($header !== null) {
           $item['top_header'] = $header;
         }
@@ -188,11 +203,17 @@ final class RoomExtensions
     return array_diff_key($styles, $logStyles) + $logStyles;
   }
 
+  // ============================================================
+  // 入室後の操作欄と専用画面
+  // ============================================================
+
+  // 入室記録と拡張機能ごとに、CSRFトークンの保存名を分ける。
   public static function token(RoomContext $context, string $id, int $visit): string
   {
     return RoomEntry::token($context, 'extension_' . $id, $visit);
   }
 
+  // 入室者用の操作欄または専用画面を描画する。追加データは操作欄だけで取得する。
   public static function render(RoomContext $context, array $item, string $part): string
   {
     $panelData = $part === 'panel' && isset($item['panel_data'])
@@ -225,12 +246,14 @@ final class RoomExtensions
     }
   }
 
+  // 操作欄のテンプレートに渡す変数を引数に限定する。
   private static function panel(string $template, array $room, array $character, array $members,
     array $extension, string $extensionUrl, string $csrfToken, array $panelData): void
   {
     require $template;
   }
 
+  // 入室を確認して各操作欄を描画する。失敗しても他の機能の表示は続ける。
   public static function panels(RoomContext $room, array $user, int $character, int $visit,
     ?array $installed = null): array
   {
@@ -250,6 +273,7 @@ final class RoomExtensions
     return $panels;
   }
 
+  // 管理者向けの記録を残し、利用者に表示する案内を返す。
   public static function failure(RoomContext $room, array $item, string $field = '', string $reason = '利用停止'): string
   {
     $time = date('Y-m-d H:i:s');

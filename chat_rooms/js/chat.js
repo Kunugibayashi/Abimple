@@ -80,8 +80,9 @@ draft.addEventListener('keydown', event => {
   }
 });
 
-// 高さ調整した発言欄の外にもメニューを開けるよう、画面内で見出しの下に配置する。
 const chatMenus = document.querySelectorAll('.chat-menu');
+
+// 高さ調整した発言欄の外にもメニューを開けるよう、画面内で見出しの下に配置する。
 function positionChatMenu(menu) {
   const bar = menu.closest('.chat-title') ?? menu.parentElement;
   const bottom = bar.getBoundingClientRect().bottom;

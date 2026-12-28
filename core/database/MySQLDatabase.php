@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 final class MySQLDatabase extends Database
 {
-  // PHP 8.4以降はドライバー固有の定数を使い、8.3では従来のPDO定数を使います。
+  // PHP 8.4以降はドライバー固有の定数を使い、8.3では従来のPDO定数を使う。
   private const ATTR_MULTI_STATEMENTS = PHP_VERSION_ID >= 80400
     ? Pdo\Mysql::ATTR_MULTI_STATEMENTS : PDO::MYSQL_ATTR_MULTI_STATEMENTS;
 

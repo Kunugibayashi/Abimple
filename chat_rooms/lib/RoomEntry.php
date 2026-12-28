@@ -13,14 +13,14 @@ final class RoomEntry
     return $query->fetchAll();
   }
 
-  // 退室確定後に、その入室に対して現在のPHPセッションで発行したトークンだけを削除します。
+  // 退室確定後に、その入室に対して現在のPHPセッションで発行したトークンだけを削除する。
   public static function clearVisitData(string $roomKey, int $characterId, array $visit): void
   {
     $visitId = (int) $visit['id'];
     if ($visitId <= 0) {
       return;
     }
-    // 管理者が他の利用者を強制退室させた場合も、対象のボタン用トークンを破棄します。
+    // 管理者が他の利用者を強制退室させた場合も、対象のボタン用トークンを破棄する。
     unset($_SESSION[Session::CSRF_TOKENS]['room_settings_' . $roomKey . '_force_exit_' . $visitId]);
 
     $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
@@ -29,7 +29,7 @@ final class RoomEntry
       return;
     }
 
-    // 操作名には発言編集や拡張機能のIDも含まれるため、前後の区切りを含めて照合します。
+    // 操作名には発言編集や拡張機能のIDも含まれるため、前後の区切りを含めて照合する。
     $prefix = self::tokenPrefix($roomKey);
     $suffix = '_' . $visitId;
     foreach (array_keys($_SESSION[Session::CSRF_TOKENS] ?? []) as $name) {
@@ -68,7 +68,7 @@ final class RoomEntry
           self::clearVisitData($visit['room_key'], (int) $characterId, $visit);
           continue;
         }
-        // 期限を過ぎても、DBで退室が確定するまではトークンを残します。
+        // 期限を過ぎても、DBで退室が確定するまではトークンを残す。
         if ($minutes > 0 && $entry['last_seen_at'] <= gmdate('Y-m-d H:i:s', time() - $minutes * 60)) {
           Session::clearExtensions($visit['room_key'], (int) $characterId);
           continue;

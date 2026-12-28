@@ -36,7 +36,7 @@
     $canEdit = $personal || $admin;
     $showOwner = $admin && !$personal;
     $showLetter = !$personal && $user && Letter::isEnabled();
-    $columns = array_filter($fields, static fn($field) => $field[1] !== 10000);
+    $columns = array_filter($fields, static fn(string $key) => !Character::isLongText($key), ARRAY_FILTER_USE_KEY);
     ?>
     <div class="table-wrap">
       <table class="record-list roster<?= $personal ? ' personal-roster' : '' ?>">

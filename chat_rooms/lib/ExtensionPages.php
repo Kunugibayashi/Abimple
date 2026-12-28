@@ -4,6 +4,11 @@ declare(strict_types=1);
 // 入室記録を使わない拡張機能の入口。入室者用の RoomContext は拡張側に渡さない。
 final class ExtensionPages
 {
+  // ============================================================
+  // 入室不要のページのURLと公開範囲
+  // ============================================================
+
+  // 説明・管理画面と設定更新のURLは、本体の入口を使って組み立てる。
   public static function url(RoomContext $context, string $id, string $page): string
   {
     $area = $page === 'admin_action' ? 'api' : 'src';
@@ -11,18 +16,20 @@ final class ExtensionPages
     return $context->url($name, $area) . '&extension_id=' . rawurlencode($id);
   }
 
+  // ルームを閲覧できる利用者に、説明ページの公開条件を適用する。
   private static function canRead(array $item, ?array $user): bool
   {
     return isset($item['guide']) && ($item['guide_access'] === 'public' || $user !== null);
   }
 
-  private static function roomInfo(RoomContext $context, array $settings): array
+  // 入室前の表示に必要なルームIDとタイトルだけを渡す。
+  private static function getRoomInfo(RoomContext $context, array $settings): array
   {
     return ['id' => $context->id, 'title' => $settings['title']];
   }
 
   // PHPに渡すのは表示用の情報と対象機能のURLだけ。入室者用のURLやトークンは含めない。
-  private static function links(RoomContext $context, array $item, ?array $user): array
+  private static function getLinks(RoomContext $context, array $item, ?array $user): array
   {
     $id = $item['id'];
     $links = ['id' => $id, 'name' => $item['name'], 'top_url' => $context->url('room_top')];
@@ -38,11 +45,15 @@ final class ExtensionPages
     return $links;
   }
 
+  // ============================================================
+  // 初期化とPHPの実行
+  // ============================================================
+
   // 本体のサイト共通接続を使用する。独自の表の作成は必ず更新開始前に済ませる。
   public static function initialize(RoomContext $context, array $item, array $settings): void
   {
     if (isset($item['initialize'])) {
-      self::execute($item['initialize'], self::roomInfo($context, $settings),
+      self::execute($item['initialize'], self::getRoomInfo($context, $settings),
         ['id' => $item['id'], 'name' => $item['name']], $context->database->connection('rooms'));
     }
   }
@@ -87,15 +98,19 @@ final class ExtensionPages
     });
   }
 
+  // ============================================================
+  // ルームトップのリンクと表示欄
+  // ============================================================
+
   // 閲覧許可後のルームトップ専用。リンクだけなら拡張の初期化や部品の描画は不要。
-  public static function topHeaderLinks(RoomContext $context, ?array $user, array $installed): array
+  public static function getTopHeaderLinks(RoomContext $context, ?array $user, array $installed): array
   {
     $headers = [];
     foreach ($installed as $item) {
       if (!isset($item['top_header'])) {
         continue;
       }
-      $guideUrl = self::links($context, $item, $user)['guide_url'] ?? null;
+      $guideUrl = self::getLinks($context, $item, $user)['guide_url'] ?? null;
       if ($guideUrl === null) {
         continue;
       }
@@ -115,7 +130,7 @@ final class ExtensionPages
   }
 
   // ルームトップの閲覧許可後に呼ぶ。描画できた部品の素材だけを読み込む。
-  public static function topPanels(RoomContext $context, array $settings, ?array $user, array $installed): array
+  public static function getTopPanels(RoomContext $context, array $settings, ?array $user, array $installed): array
   {
     $panels = [];
     foreach ($installed as $item) {
@@ -124,8 +139,8 @@ final class ExtensionPages
       }
       try {
         self::initialize($context, $item, $settings);
-        $html = self::render($item['top_panel'], self::roomInfo($context, $settings),
-          self::links($context, $item, $user), $item['url']);
+        $html = self::render($item['top_panel'], self::getRoomInfo($context, $settings),
+          self::getLinks($context, $item, $user), $item['url']);
         $panels[] = ['html' => $html, 'css' => $item['top_css'], 'js' => $item['top_js']];
       } catch (Throwable) {
         RoomExtensions::failure($context, $item, '', '入室前の表示失敗');
@@ -134,8 +149,28 @@ final class ExtensionPages
     return $panels;
   }
 
+  // ============================================================
+  // 既存の拡張機能との互換性
+  // ============================================================
+
+  // 旧名でヘッダーリンクを取得する。名前付き引数も維持する。
+  public static function topHeaderLinks(RoomContext $context, ?array $user, array $installed): array
+  {
+    return self::getTopHeaderLinks($context, $user, $installed);
+  }
+
+  // 旧名でルームトップの表示欄を取得する。名前付き引数も維持する。
+  public static function topPanels(RoomContext $context, array $settings, ?array $user, array $installed): array
+  {
+    return self::getTopPanels($context, $settings, $user, $installed);
+  }
+
+  // ============================================================
+  // 説明ページと管理画面
+  // ============================================================
+
   // 説明ページはルームトップと同じ閲覧条件。ログや参加者の取得・入室維持は行わない。
-  private static function guideSettings(RoomContext $context): array
+  private static function getGuideSettings(RoomContext $context): array
   {
     return RoomLifecycle::forRoom($context)->run(['chat_secrets'],
       static function (PDO $connection, array $tables, array $settings) use ($context) {
@@ -168,9 +203,9 @@ final class ExtensionPages
     if ($update) {
       Csrf::verify($tokenName);
     }
-    $settings = $page === 'guide' ? self::guideSettings($context) : (new RoomRepository($context))->settings();
-    $room = self::roomInfo($context, $settings);
-    $extension = self::links($context, $item, $user);
+    $settings = $page === 'guide' ? self::getGuideSettings($context) : (new RoomRepository($context))->settings();
+    $room = self::getRoomInfo($context, $settings);
+    $extension = self::getLinks($context, $item, $user);
     if ($page === 'guide') {
       // 公開の説明ページ内で表示を切り替えるため、ログインの有無だけを渡す。
       $extension['is_logged_in'] = $user !== null;

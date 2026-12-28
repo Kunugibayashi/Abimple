@@ -7,6 +7,7 @@
 /** @var string $tokenName */
 /** @var string[] $errors */
 /** @var string $success */
+/** @var array<string, string>|null $extensionStyles */
 ?>
 <!doctype html>
 <html lang="ja">

@@ -10,6 +10,9 @@
 /** @var array<int, array{character_id: int, full_name: string}> $recipients */
 /** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
 /** @var array[] $logs */
+/** @var array<string, string>|null $extensionStyles */
+/** @var string $query */
+/** @var array{minutes: int, elapsed: int}|null $replyWarning */
 ?>
 <!doctype html>
 <html lang="ja">

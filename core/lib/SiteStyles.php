@@ -14,7 +14,7 @@ final class SiteStyles
     ];
   }
 
-  // 名簿と私書の出力では、HTMLから参照するCSSとZIPに同梱するCSSをそろえます。
+  // 名簿と私書の出力では、HTMLから参照するCSSとZIPに同梱するCSSをそろえる。
   public static function addToArchive(ZipArchive $archive): void
   {
     foreach (self::files() as $file) {

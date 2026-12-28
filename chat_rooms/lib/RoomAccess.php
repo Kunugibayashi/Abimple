@@ -15,8 +15,8 @@ final class RoomAccess
   public static function visit(RoomContext $context, array $user, ?array $entry, int $characterId, int $visitId): array
   {
     $saved = $_SESSION[Session::ROOM_ENTRIES][$characterId] ?? null;
-    // 別の利用者の操作で退室が確定した場合は、本人の次の入室確認で破棄します。
-    // 古いタブからの通信で、新しい入室の値を消さないようにします。
+    // 別の利用者の操作で退室が確定した場合は、本人の次の入室確認で破棄する。
+    // 古いタブからの通信で、新しい入室の値を消さないようにする。
     if ($saved && $saved['room_key'] === $context->key && $saved['id'] === $visitId
         && (!$entry || $entry['visit_key'] !== $saved['visit_key'])) {
       RoomEntry::clearVisitData($context->key, $characterId, $saved);
@@ -149,7 +149,7 @@ final class RoomAccess
       return ['value' => $value, 'session' => $context->checkResult()];
     });
 
-    // DBの確定後に、対象の拡張機能とキャラクターの値だけを反映します。
+    // DBの確定後に、対象の拡張機能とキャラクターの値だけを反映する。
     if ($update) {
       if ($result['session']) {
         $_SESSION[Session::EXTENSIONS][$room->key][$id][$character] = $result['session'];

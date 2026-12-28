@@ -8,6 +8,7 @@
 /** @var array[] $characters */
 /** @var string $tokenName */
 /** @var string[] $errors */
+/** @var array<string, string>|null $extensionStyles */
 ?>
 <!doctype html>
 <html lang="ja">

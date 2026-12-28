@@ -21,8 +21,8 @@ $showForm = $success === '' && ($action !== 'delete' || !$errors);
       <input type="hidden" name="token" value="<?= h(Csrf::token($tokenName)) ?>">
       <?php if ($action === 'delete'): ?>
         <p><strong class="point"><?= h($values['room_directory']) ?></strong>（ID <?= h($values['id']) ?>）を削除します。</p>
-        <p>ルーム内のファイル、設定、入室記録、発言、拡張機能の専用データも<strong class="point">すべて削除</strong>します。未保存の会話は再保存できなくなります。</p>
-        <p>ログ倉庫に保存済みのHTMLは残ります。</p>
+        <p>ルーム内のファイル、設定、入室記録、発言、このルーム専用の拡張機能データを<strong class="point">すべて削除</strong>します。未保存の会話は再保存できなくなります。</p>
+        <p>ログ倉庫に保存済みのHTMLと、拡張機能がサイト全体で共有しているデータは残ります。</p>
         <p>よろしいですか？</p>
       <?php else: ?>
         <label>roomdir<span class="required">必須</span>

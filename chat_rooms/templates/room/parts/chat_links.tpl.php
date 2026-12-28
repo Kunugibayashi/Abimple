@@ -4,6 +4,8 @@
 /** @var string $query */
 /** @var int|null $online */
 /** @var bool $canView */
+/** @var int $visitId */
+/** @var array $settings */
 ?>
 <div class="chat-tools">
   <?php if (CHAT_ROOM_SHOW_ONLINE === 1): ?>

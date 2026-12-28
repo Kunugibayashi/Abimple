@@ -3,6 +3,7 @@
 /** @var int $exitType */
 /** @var string $notice */
 /** @var array|null $top */
+/** @var array<string, string>|null $extensionStyles */
 ?>
 <!doctype html>
 <html lang="ja">

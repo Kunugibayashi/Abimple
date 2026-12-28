@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 final class Character
 {
-  // 非表示の項目もDBに用意し、表示名と公開範囲はconfig.phpで設定します。
+  // 非表示の項目もDBに用意し、表示名と公開範囲はconfig.phpで設定する。
   public const SHORT_FREE_FIELDS = [
     'free_1', 'free_2', 'free_3', 'free_4', 'free_5',
     'free_6', 'free_7', 'free_8', 'free_9', 'free_10',

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 abstract class Database implements DatabaseInterface
 {
-  // キーはサイト共通の必須テーブル。ルーム・拡張機能の表は含めません。
+  // キーはサイト共通の必須テーブル。ルーム・拡張機能の表は含めない。
   protected const TABLES = [
     'system_settings' => 'core',
     'users' => 'users',
