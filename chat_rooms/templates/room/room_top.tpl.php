@@ -5,7 +5,7 @@
 /** @var array<int, array{full_name: string, character_id?: int, color?: string, background_color?: string}> $participants */
 /** @var array[] $logs */
 /** @var bool $isAdmin */
-/** @var array<int, array{label: string, url: string}> $headerLinks */
+/** @var list<array{label: string, url: string}|array{name: string, links: list<array{label: string, url: string}>}> $headerLinks */
 /** @var array[] $extensions */
 ?>
 <!doctype html>
@@ -17,8 +17,17 @@
       <nav class="room-links">
         <?php if ($headerLinks): ?>
           <div class="extension-header-links">
-            <?php foreach ($headerLinks as $link): ?>
-              <a href="<?= h($link['url']) ?>"><?= h($link['label']) ?></a>
+            <?php foreach ($headerLinks as $header): ?>
+              <?php if (isset($header['links'])): ?>
+                <span class="extension-header-group"><?= h($header['name']) ?>【<?php
+                  foreach ($header['links'] as $index => $link):
+                    echo $index ? '｜' : '';
+                    ?><a href="<?= h($link['url']) ?>"><?= h($link['label']) ?></a><?php
+                  endforeach;
+                ?>】</span>
+              <?php else: ?>
+                <a href="<?= h($header['url']) ?>"><?= h($header['label']) ?></a>
+              <?php endif; ?>
             <?php endforeach; ?>
           </div>
         <?php endif; ?>

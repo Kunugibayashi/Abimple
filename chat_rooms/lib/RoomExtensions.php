@@ -37,6 +37,58 @@ final class RoomExtensions
     }
   }
 
+  // 本体が決める対象室・拡張機能・本人確認用の値は説明リンクから指定させない。
+  private static function validGuideParams(mixed $params): bool
+  {
+    if (!is_array($params)) {
+      return false;
+    }
+    $reserved = ['room_id', 'extension_id', 'character_id', 'visit_id', 'user_id', 'token', 'csrf_token'];
+    foreach ($params as $key => $value) {
+      if (!is_string($key) || !preg_match('/\A[a-z][a-z0-9_]*\z/', $key) || in_array($key, $reserved, true)) {
+        return false;
+      }
+      if (is_int($value)) {
+        continue;
+      }
+      if (!is_string($value) || !preg_match('/\A[^\p{Cc}]*\z/u', $value)) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  private static function headerLabel(mixed $label): ?string
+  {
+    if (!is_string($label) || !preg_match('/\S/u', $label) || preg_match('/[\x00-\x1f\x7f]/', $label)) {
+      return null;
+    }
+    return trim($label);
+  }
+
+  // 文字列は従来の単独リンク。配列は定義順を保ち、不正な項目だけを省く。
+  private static function topHeader(mixed $definition): string|array|null
+  {
+    if (!is_array($definition)) {
+      return self::headerLabel($definition);
+    }
+    if (!array_is_list($definition)) {
+      return null;
+    }
+    $links = [];
+    foreach ($definition as $link) {
+      if (!is_array($link) || array_diff_key($link, ['label' => true, 'params' => true])) {
+        continue;
+      }
+      $label = self::headerLabel($link['label'] ?? null);
+      $params = array_key_exists('params', $link) ? $link['params'] : [];
+      if ($label !== null && self::validGuideParams($params)) {
+        $links[] = ['label' => $label, 'params' => $params];
+      }
+    }
+    return $links ?: null;
+  }
+
   public static function discover(string $directory): array
   {
     $parent = APP_ROOT . '/chat_rooms/rooms/' . $directory . '/extensions';
@@ -86,10 +138,9 @@ final class RoomExtensions
             $item[$key] = self::file($root, $data[$key], '.php');
           }
         }
-        // ヘッダーにはリンク名だけを指定する。無効な名前は他の機能に影響させない。
-        $label = $data['top_header'] ?? null;
-        if (is_string($label) && preg_match('/\S/u', $label) && !preg_match('/[\x00-\x1f\x7f]/', $label)) {
-          $item['top_header'] = trim($label);
+        $header = self::topHeader($data['top_header'] ?? null);
+        if ($header !== null) {
+          $item['top_header'] = $header;
         }
         // 公開指定がない説明ページはログイン中の利用者だけに公開する。
         $item['guide_access'] = $data['guide_access'] ?? 'login';

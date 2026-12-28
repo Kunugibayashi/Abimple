@@ -95,10 +95,21 @@ final class ExtensionPages
       if (!isset($item['top_header'])) {
         continue;
       }
-      $links = self::links($context, $item, $user);
-      if (isset($links['guide_url'])) {
-        $headers[] = ['label' => $item['top_header'], 'url' => $links['guide_url']];
+      $guideUrl = self::links($context, $item, $user)['guide_url'] ?? null;
+      if ($guideUrl === null) {
+        continue;
       }
+      if (is_string($item['top_header'])) {
+        $headers[] = ['label' => $item['top_header'], 'url' => $guideUrl];
+        continue;
+      }
+      // 同じ説明ページに検証済みの引数だけを加える。表示内容の選択は拡張機能が行う。
+      $links = [];
+      foreach ($item['top_header'] as $link) {
+        $query = http_build_query($link['params'], '', '&', PHP_QUERY_RFC3986);
+        $links[] = ['label' => $link['label'], 'url' => $guideUrl . ($query === '' ? '' : '&' . $query)];
+      }
+      $headers[] = ['name' => $item['name'], 'links' => $links];
     }
     return $headers;
   }
