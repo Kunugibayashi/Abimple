@@ -58,6 +58,14 @@ final class ExtensionPages
     }
   }
 
+  // 最終退室時は入室者の情報を渡さず、対象室とこの機能専用の表だけを案内する。
+  public static function resetSecret(PDO $connection, int $roomId, array $item): void
+  {
+    $file = RoomExtensions::file($item['root'], $item['secret_reset'], '.php');
+    $extension = ['id' => $item['id'], 'name' => $item['name'], 'tables' => $item['tables']];
+    self::execute($file, ['id' => $roomId], $extension, $connection);
+  }
+
   // 拡張内の変数と本体のバッファ管理用変数は、別々の関数内で扱う。
   private static function capture(callable $operation): string
   {

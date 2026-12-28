@@ -124,10 +124,44 @@ final class RoomLifecycle
     });
   }
 
+  // 再実行時に拡張機能が外されていても、未削除のまま利用停止を解除しない。
+  private function prepareSecretReset(array $end, array &$related): array
+  {
+    $items = array_filter(RoomExtensions::discover($this->directory),
+      static fn(array $item) => array_key_exists('secret_reset', $item));
+    $snapshot = ChatParticipants::snapshot($end['participants']);
+    $required = $snapshot['secret_reset'] ?? [];
+    if (array_diff($required, array_keys($items))) {
+      throw new RuntimeException('削除に必要な拡張機能を確認できません。');
+    }
+    // 削除が失敗しても対象を復元できるよう、終了記録に識別名だけを先に残す。
+    $hasPending = $this->storage->transaction($this->directory, [], static function (
+      PDO $connection, array $tables
+    ) use ($snapshot, $required, $items, $end) {
+      if ($required !== array_keys($items)) {
+        $snapshot['secret_reset'] = array_keys($items);
+        $connection->prepare("UPDATE {$tables['chat_ends']} SET participants = ? WHERE entry_key = ?")
+          ->execute([json_encode($snapshot, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE), $end['entry_key']]);
+      }
+      return $connection->query("SELECT 1 FROM {$tables['chat_ends']} WHERE secret_type = 0 AND state = 'failed'")->fetchColumn();
+    });
+    if ($hasPending) {
+      $related[] = 'chat_log_files';
+    }
+    foreach ($items as $id => $item) {
+      $items[$id]['tables'] = $this->storage->prepareExtension($this->directory, $item);
+      if ($items[$id]['tables']) {
+        $related[] = 'extension:' . $id;
+      }
+    }
+    return $items;
+  }
+
   private function finish(array $end): void
   {
     $type = (int) $end['secret_type'];
     $related = ['chat_logs'];
+    $resets = [];
     try {
       if ((int) $end['room_id'] !== $this->roomId || !in_array($type, [0, 1, 2], true)) {
         throw new RuntimeException('退室時のルーム情報を確認できません。');
@@ -136,14 +170,11 @@ final class RoomLifecycle
         $related[] = 'chat_log_files';
       } elseif ($type === 1) {
         $related[] = 'chat_secrets';
-        $hasPending = $this->storage->transaction($this->directory, [], static fn(PDO $connection, array $tables) =>
-          $connection->query("SELECT 1 FROM {$tables['chat_ends']} WHERE secret_type = 0 AND state = 'failed'")->fetchColumn()
-        );
-        if ($hasPending) {
-          $related[] = 'chat_log_files';
-        }
+        $resets = $this->prepareSecretReset($end, $related);
       }
-      $this->storage->transaction($this->directory, $related, function (PDO $connection, array $tables, array $settings) use ($end, $type, $related) {
+      $this->storage->transaction($this->directory, $related, function (
+        PDO $connection, array $tables, array $settings
+      ) use ($end, $type, $related, $resets) {
         $logs = $tables['chat_logs'];
         $ends = $tables['chat_ends'];
         if ($type === 1) {
@@ -152,6 +183,9 @@ final class RoomLifecycle
           }
           $connection->exec("DELETE FROM $logs");
           $connection->exec("DELETE FROM $ends");
+          foreach ($resets as $item) {
+            ExtensionPages::resetSecret($connection, $this->roomId, $item);
+          }
           $reset = $connection->prepare("UPDATE {$tables['chat_secrets']} SET keyword_hash = '', revision = revision + 1 WHERE room_id = ?");
           $reset->execute([$this->roomId]);
           if (!$reset->rowCount()) {

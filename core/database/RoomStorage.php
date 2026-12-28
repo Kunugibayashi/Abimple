@@ -123,6 +123,12 @@ final class RoomStorage
     }
   }
 
+  // 他室の自動退室を処理するときも、この室のIDと接続から専用テーブル名を決める。
+  public function prepareExtension(string $directory, array $item): array
+  {
+    return ExtensionStorage::prepareTables($this->database, $this->id, $directory, $item);
+  }
+
   public function transaction(string $directory, array $related, callable $operation): mixed
   {
     $tables = $this->tables();

@@ -153,6 +153,10 @@ final class RoomExtensions
             $item[$key] = self::file($root, $data[$key], '.php');
           }
         }
+        // 削除用PHPは実行時に検証する。ファイル不備を「削除指定なし」として扱わない。
+        if (array_key_exists('secret_reset', $data)) {
+          $item['secret_reset'] = $data['secret_reset'];
+        }
         $header = self::normalizeTopHeader($data['top_header'] ?? null);
         if ($header !== null) {
           $item['top_header'] = $header;

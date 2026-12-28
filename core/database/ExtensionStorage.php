@@ -6,6 +6,12 @@ final class ExtensionStorage
   // schema/{sqlite,mysql}/tables.php は [表名 => [列名 => 列定義]] を返す。
   public static function prepare(RoomContext $room, array $item): array
   {
+    return $room->storage->prepareExtension($room->directory, $item);
+  }
+
+  // 入室中と最終退室時で共通。テーブル作成は必ず更新トランザクションの前に済ませる。
+  public static function prepareTables(DatabaseInterface $database, int $roomId, string $directory, array $item): array
+  {
     $schema = 'schema/' . DB_DRIVER . '/tables.php';
     if (!is_dir($item['root'] . '/schema')) {
       return [];
@@ -19,7 +25,7 @@ final class ExtensionStorage
       if (!$columns || !is_array($columns)) {
         throw new RuntimeException();
       }
-      $name = $mysql ? TableName::mysql(DB_TABLE_PREFIX, $table, $room->id, $id) : $table;
+      $name = $mysql ? TableName::mysql(DB_TABLE_PREFIX, $table, $roomId, $id) : $table;
       $parts = [];
       $types = [];
       foreach ($columns as $column => $definition) {
@@ -37,9 +43,9 @@ final class ExtensionStorage
       return [];
     }
     if ($mysql) {
-      $connection = $room->database->connection('rooms');
+      $connection = $database->connection('rooms');
     } else {
-      $path = self::path($room->directory, $id);
+      $path = self::path($directory, $id);
       $connection = new PDO('sqlite:' . $path);
       if ($connection->query('PRAGMA journal_mode')->fetchColumn() !== 'delete') {
         throw new RuntimeException();
