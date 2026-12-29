@@ -14,10 +14,17 @@
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas: "header" "frame" "footer";
-  --menu-color: var(--bar);
+  --menu-color: var(--bar);  /* 通常画面のメニュー見出しの背景色と開閉ボタンの枠線色 */
 }
-.admin-site { --menu-color: #2f3a46; }
-.workspace { display: contents; }
+
+.admin-site {
+  --menu-color: #2f3a46;  /* 管理画面のメニュー見出しの背景色と開閉ボタンの枠線色 */
+}
+
+.workspace {
+  display: contents;
+}
+
 #id-index-top {
   grid-area: frame;
   min-height: 0;
@@ -35,20 +42,49 @@
   min-width: 0;
   overflow: auto;
 }
-.masthead h1 { margin: 0; font-size: 2rem; }
-.brand { color: transparent; -webkit-text-stroke: .03rem var(--ink); letter-spacing: .05rem; }
-.brand:hover { color: var(--ink); text-decoration: none; }
-.account-status { font-size: .8rem; opacity: .5; }
+
+.masthead h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.brand {
+  color: transparent;
+  -webkit-text-stroke: .03rem var(--ink);
+  letter-spacing: .05rem;
+}
+
+.brand:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.account-status {
+  font-size: .8rem;
+  opacity: .5;
+}
 
 /* メニュー */
-.menu { grid-area: menu; min-height: 0; }
-.menu-group { min-width: 0; }
-.menu h2 { margin: 0; font-size: 1rem; }
+.menu {
+  grid-area: menu;
+  min-height: 0;
+}
+
+.menu-group {
+  min-width: 0;
+}
+
+.menu h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
 .menu-group h2, .menu h2 button {
   text-align: left;
   color: var(--bar-text);
   background: var(--menu-color);
 }
+
 .menu h2 button {
   display: block;
   width: 100%;
@@ -58,24 +94,77 @@
   box-shadow: none;
   font: inherit;
 }
-.menu h2 button::first-letter { font-size: 200%; }
-.menu h2 button:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
-.menu-items { padding-inline: 2rem .5rem; }
-.menu-items > * { display: list-item; }
-.menu-items a::marker { color: var(--ink); }
-.menu-button { display: none; border: 3px solid var(--menu-color); border-radius: 0; font-weight: bold; }
-.admin-notes { margin-top: 3rem; font-size: .9rem; }
-.admin-notes .admin-notice { margin: 0; font-size: inherit; }
-.admin-notes p { margin: 0; }
-.admin-notes p + p { margin-top: .75rem; }
+
+.menu h2 button::first-letter {
+  font-size: 200%;
+}
+
+.menu h2 button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+.menu-items {
+  padding-inline: 2rem .5rem;
+}
+
+.menu-items > * {
+  display: list-item;
+}
+
+.menu-items a::marker {
+  color: var(--ink);
+}
+
+.menu-button {
+  display: none;
+  border: 3px solid var(--menu-color);
+  border-radius: 0;
+  font-weight: bold;
+}
+
+/* 管理画面の注意事項 */
+.admin-notes {
+  margin-top: 3rem;
+  font-size: .9rem;
+}
+
+.admin-notes .admin-notice {
+  margin: 0;
+  font-size: inherit;
+}
+
+.admin-notes p {
+  margin: 0;
+}
+
+.admin-notes p + p {
+  margin-top: .75rem;
+}
 
 /* フッター */
-.site footer { grid-area: footer; }
-.footer-links { display: flex; gap: .3rem 2rem; flex-wrap: wrap; font-size: .6rem; }
-.copyright { display: block; color: var(--ink); opacity: .5; font-size: .5rem; }
+.site footer {
+  grid-area: footer;
+}
+
+.footer-links {
+  display: flex;
+  gap: .3rem 2rem;
+  flex-wrap: wrap;
+  font-size: .6rem;
+}
+
+.copyright {
+  display: block;
+  color: var(--ink);
+  opacity: .5;
+  font-size: .5rem;
+}
 
 /* 本文の余白 */
-.page { padding: 2rem; }
+.page {
+  padding: 2rem;
+}
 
 /* 上部の見出しから各メニューを開く。 */
 @media (min-width: 46.01rem) {
@@ -83,28 +172,79 @@
     grid-template-areas: "header" "footer" "menu" "frame";
     grid-template-rows: min(8rem, 20%) auto auto minmax(0, 1fr);
   }
+
   .site footer {
-    display: flex; align-items: center; justify-content: center;
-    gap: 2rem; min-height: 3rem; padding-bottom: .75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    min-height: 3rem;
+    padding-bottom: .75rem;
   }
+
   .menu {
-    --dropdown: 1;
+    --dropdown: 1;  /* 1 のとき、menu.js が上部メニューを開閉する。 */
     padding-inline: 1rem;
-    display: flex; justify-content: center;
-    color: var(--bar-text); background: #232523;
+    display: flex;
+    justify-content: center;
+    color: var(--bar-text);
+    background: #232523;
   }
-  .menu-group { position: relative; flex: 0 1 15rem; }
-  .menu h2 button { height: 3rem; padding: 1rem .5rem 0; line-height: 1; }
-  .menu-items, .menu-items a, .menu-items a::marker { color: inherit; }
-  .menu-items { padding: 0; margin-inline: auto; width: min(10rem, 100%); background: #232523; }
-  .menu-items > * { display: block; padding: .5rem; margin-inline: 1rem; border-radius: 1rem; }
+
+  .menu-group {
+    position: relative;
+    flex: 0 1 15rem;
+  }
+
+  .menu h2 button {
+    height: 3rem;
+    padding: 1rem .5rem 0;
+    line-height: 1;
+  }
+
+  .menu-items, .menu-items a, .menu-items a::marker {
+    color: inherit;
+  }
+
+  .menu-items {
+    padding: 0;
+    margin-inline: auto;
+    width: min(10rem, 100%);
+    background: #232523;
+  }
+
+  .menu-items > * {
+    display: block;
+    padding: .5rem;
+    margin-inline: 1rem;
+    border-radius: 1rem;
+  }
+
   .menu-ready .menu-items {
-    position: absolute; top: 100%; inset-inline: 0; z-index: 1;
-    max-height: 50vh; overflow: auto;
+    position: absolute;
+    top: 100%;
+    inset-inline: 0;
+    z-index: 1;
+    max-height: 50vh;
+    overflow: auto;
   }
-  .admin-notes { flex: 0 1 15rem; height: 3rem; overflow: auto; margin: 0; background: var(--paper); color: var(--ink); }
-  .admin-notes h2 { line-height: 2rem; }
-  #id-index-top { height: calc(100% - .45rem); }
+
+  .admin-notes {
+    flex: 0 1 15rem;
+    height: 3rem;
+    overflow: auto;
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .admin-notes h2 {
+    line-height: 2rem;
+  }
+
+  #id-index-top {
+    height: calc(100% - .45rem);
+  }
 }
 
 /**
@@ -119,7 +259,10 @@
   color: var(--bar-text);
   padding: .5rem;
 }
-.page h2 a { color: inherit; }
+
+.page h2 a {
+  color: inherit;
+}
 
 /* 入力フォームと操作ボタン */
 .page form {
@@ -128,102 +271,374 @@
   background: var(--tint);
   margin: 1rem auto;
 }
-.page .panel > p + form:not(.user-search, .confirmation) { margin-top: 2rem; }
-.page .panel > .errors + form:not(.confirmation) { margin-top: 3rem; }
-.page label { display: block; font-weight: bold; margin: 1rem 0; }
+
+.page .panel > p + form:not(.user-search, .confirmation) {
+  margin-top: 2rem;
+}
+
+.page .panel > .errors + form:not(.confirmation) {
+  margin-top: 3rem;
+}
+
+.page label {
+  display: block;
+  font-weight: bold;
+  margin: 1rem 0;
+}
+
 .page :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), textarea, select) {
-  display: block; width: 100%; margin-block: .25rem;
+  display: block;
+  width: 100%;
+  margin-block: .25rem;
 }
-.page .color-fields { display: flex; align-items: center; gap: 2px; }
-.page .color-fields input[type="color"] { width: 2rem; height: 2rem; flex: none; padding: 0; }
-.page .color-fields input[type="text"] { flex: 1; min-width: 0; }
-.page form:not(.actions, .user-search) > button[type="submit"] { display: block; margin: 1rem auto; }
-.page form.confirmation { padding: 0; background: none; }
-.page label:has(+ small) { margin-bottom: 0; }
-.page .point, .admin-notes .point { color: #8b0000; }
-.page .export-wrap { text-align: right; }
-.page .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.page .pagination { display: flex; flex-wrap: wrap; gap: .5rem 1rem; justify-content: center; margin-top: 1rem; }
-.page .pagination, .page .page-summary { font-size: .8rem; }
-.pagination [aria-current] { color: #8b0000; }
-.page small { font-size: .8rem; font-weight: normal; opacity: .6; }
-.page .note { margin: 1rem 0; }
+
+/* 文字色・背景色の入力欄 */
+.page .color-fields {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.page .color-fields input[type="color"] {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  padding: 0;
+}
+
+.page .color-fields input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 送信ボタンと確認フォーム */
+.page form:not(.actions, .user-search) > button[type="submit"] {
+  display: block;
+  margin: 1rem auto;
+}
+
+.page form.confirmation {
+  padding: 0;
+  background: none;
+}
+
+.page label:has(+ small) {
+  margin-bottom: 0;
+}
+
+/* 注意書き・出力操作・読み上げ用の表示 */
+.page .point, .admin-notes .point {
+  color: #8b0000;
+}
+
+.page .export-wrap {
+  text-align: right;
+}
+
+.page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ページ送りと件数表示 */
+.page .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.page .pagination, .page .page-summary {
+  font-size: .8rem;
+}
+
+.pagination [aria-current] {
+  color: #8b0000;
+}
+
+/* 補足説明と必須・任意・HTMLの表示 */
+.page small {
+  font-size: .8rem;
+  font-weight: normal;
+  opacity: .6;
+}
+
+.page .note {
+  margin: 1rem 0;
+}
+
 .required, .optional, .html-mark {
-  display: inline-block; margin-left: .5rem; padding: 2px 4px; line-height: 1;
-  font-size: .5rem; font-weight: bold; color: var(--bar-text); border-radius: 5px; background: #61694d;
+  display: inline-block;
+  margin-left: .5rem;
+  padding: 2px 4px;
+  line-height: 1;
+  font-size: .5rem;
+  font-weight: bold;
+  color: var(--bar-text);
+  border-radius: 5px;
+  background: #61694d;
 }
-.required { background: #8b0000; }
-.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1rem; margin: 1rem 0; }
-form .actions { margin-top: 2rem; }
+
+.required {
+  background: #8b0000;
+}
+
+/* 操作ボタンの並び */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1rem;
+  margin: 1rem 0;
+}
+
+form .actions {
+  margin-top: 2rem;
+}
 
 /* エラーと完了メッセージ */
-.errors { color: #8b0000; margin: 2rem 0; padding: 0; list-style: none; font-weight: bold; text-align: center; }
-.success a { color: inherit; }
-.success { margin: 2rem 0; text-align: center; font-weight: bold; color: #61694d; }
+.errors {
+  color: #8b0000;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+.success a {
+  color: inherit;
+}
+
+.success {
+  margin: 2rem 0;
+  text-align: center;
+  font-weight: bold;
+  color: #61694d;
+}
 
 /* 削除・ログアウト、ダウンロード、一覧やトップに戻るボタン */
-.button, button.warning { background-origin: border-box; text-align: center; }
-.button.warning, button.warning, .delete-account, .information .delete { background-color: #8b0000; color: white; }
-.download-button { font-size: .8rem; }
-.page .page-back-wrap { margin-top: 4rem; }
+.button, button.warning {
+  background-origin: border-box;
+  text-align: center;
+}
+
+.button.warning, button.warning, .delete-account, .information .delete {
+  background-color: #8b0000;
+  color: white;
+}
+
+.download-button {
+  font-size: .8rem;
+}
+
+.page .page-back-wrap {
+  margin-top: 4rem;
+}
 
 /**
  * ****************************************************************************
- * ユーザー情報
+ * マニュアル（HTMLタグについて・Chatダイスについて）
  * ****************************************************************************
  */
-/* 案内ページ・説明書の記載例 */
-.page .guide-table td { white-space: normal; }
-.page .guide-table { min-width: 36rem; }
-.tag-list th:not(:last-child) { width: 12.5%; }
-.tag-examples th:first-child { width: calc(100% / 6); }
 
-/* ユーザー検索 */
+/* 使用可能タグ一覧・タグ使用例・ダイスの説明表の列幅 */
+.page .guide-table td {
+  white-space: normal;
+}
+
+.page .guide-table {
+  min-width: 36rem;
+}
+
+.tag-list th:not(:last-child) {
+  width: 12.5%;
+}
+
+.tag-examples th:first-child {
+  width: calc(100% / 6);
+}
+
+/**
+ * ****************************************************************************
+ * ユーザー検索
+ * ****************************************************************************
+ */
+
 .page .user-search {
-  display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .4rem;
-  padding: .5rem; background: #c4c3c4; border-block: 1px solid #495062; font-size: .8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .2rem .4rem;
+  padding: .5rem;
+  background: #c4c3c4;
+  border-block: 1px solid #495062;
+  font-size: .8rem;
 }
+
 .page .user-search label {
-  display: flex; align-items: center; width: 17rem; max-width: 100%; margin: 0;
-  font-weight: normal; color: #d4d6d5; background: #495062;
+  display: flex;
+  align-items: center;
+  width: 17rem;
+  max-width: 100%;
+  margin: 0;
+  font-weight: normal;
+  color: #d4d6d5;
+  background: #495062;
 }
-.user-search .actions { flex-basis: 100%; margin: 0; }
-.user-search label span { width: 7rem; padding: .2rem .5rem; }
-.page .user-search input[type="text"] { flex: 1; min-width: 0; margin: 0; border-radius: 0; border: 1px solid #495062; }
+
+.user-search .actions {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.user-search label span {
+  width: 7rem;
+  padding: .2rem .5rem;
+}
+
+.page .user-search input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  border-radius: 0;
+  border: 1px solid #495062;
+}
 
 /**
  * ****************************************************************************
- * 一覧表
+ * 一覧表の共通設定
  * ****************************************************************************
  */
-.table-wrap { overflow-x: auto; }
-.page table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-block: 1rem; }
-.page th, .page td { padding: .5rem; text-align: left; }
-.page th { background: var(--bar); color: var(--bar-text); }
-.page td { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.page tbody tr:nth-child(odd) { background: #eeebec; }
-.page tbody tr:nth-child(even) { background: var(--tint); }
-.cell-action { width: 10rem; }
-.cell-id, .cell-status { width: 6rem; }
-.cell-date { width: 12rem; }
-.cell-letter { width: 4rem; }
-.cell-title { width: 40rem; }
 
-/* ログ倉庫 */
-.archive-list th { background: #bccc9c; color: #61694d; }
-.archive-list th:nth-last-child(3) { width: 20rem; }
-.archive-list th:last-child { width: 8rem; }
-.archive-names { display: flex; flex-wrap: wrap; gap: .5rem; }
-.archive-names .participant { max-width: 100%; padding: .2rem; border-radius: .2rem; }
-.page .archive-members { white-space: normal; overflow-wrap: anywhere; }
+.table-wrap {
+  overflow-x: auto;
+}
 
-/* ユーザー管理・ルーム管理 */
-.admin-table th { background: #dc995e; color: #e4dccc; }
-.admin-table { min-width: 52rem; }
-.account-list .cell-action { width: 20%; }
-.account-list .cell-id { width: 12%; }
-.account-list .cell-date { width: 24%; }
-.page .admin-table td:first-child { white-space: normal; }
+.page table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 1rem;
+}
+
+.page th, .page td {
+  padding: .5rem;
+  text-align: left;
+}
+
+.page th {
+  background: var(--bar);
+  color: var(--bar-text);
+}
+
+.page td {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.page tbody tr:nth-child(odd) {
+  background: #eeebec;
+}
+
+.page tbody tr:nth-child(even) {
+  background: var(--tint);
+}
+
+/* 一覧表の列幅 */
+.cell-action {
+  width: 10rem;
+}
+
+.cell-id, .cell-status {
+  width: 6rem;
+}
+
+.cell-date {
+  width: 12rem;
+}
+
+.cell-letter {
+  width: 4rem;
+}
+
+.cell-title {
+  width: 40rem;
+}
+
+/**
+ * ****************************************************************************
+ * ログ倉庫
+ * ****************************************************************************
+ */
+
+.archive-list th {
+  background: #bccc9c;
+  color: #61694d;
+}
+
+.archive-list th:nth-last-child(3) {
+  width: 20rem;
+}
+
+.archive-list th:last-child {
+  width: 8rem;
+}
+
+/* ログ倉庫の参加者名 */
+.archive-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.archive-names .participant {
+  max-width: 100%;
+  padding: .2rem;
+  border-radius: .2rem;
+}
+
+.page .archive-members {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/**
+ * ****************************************************************************
+ * ユーザー管理・ルーム管理の一覧表
+ * ****************************************************************************
+ */
+
+.admin-table th {
+  background: #dc995e;
+  color: #e4dccc;
+}
+
+.admin-table {
+  min-width: 52rem;
+}
+
+.account-list .cell-action {
+  width: 20%;
+}
+
+.account-list .cell-id {
+  width: 12%;
+}
+
+.account-list .cell-date {
+  width: 24%;
+}
+
+.page .admin-table td:first-child {
+  white-space: normal;
+}
 
 /**
  * ****************************************************************************
@@ -232,22 +647,72 @@ form .actions { margin-top: 2rem; }
  */
 
 /* 名簿一覧と個人名簿 */
-.roster th { background: #c9ced0; color: #495062; }
-.personal-roster th { background: #647c8c; color: #e3e3e4; }
-.roster th { width: 10rem; }
-.roster .cell-action { width: 10rem; }
-.roster .cell-letter, .roster .cell-url { width: 4rem; }
-.roster .cell-full-name, .roster .cell-comment { width: 20rem; }
-.roster .cell-id, .roster .cell-gender { width: 6rem; }
-.roster .cell-color, .roster .cell-background-color { width: 7rem; }
-.roster .cell-team, .roster .cell-job { width: 16rem; }
-.roster [class^="cell-free-"] { width: 14rem; }
-.roster .cell-date { width: 12rem; }
+.roster th {
+  background: #c9ced0;
+  color: #495062;
+}
+
+.personal-roster th {
+  background: #647c8c;
+  color: #e3e3e4;
+}
+
+.roster th {
+  width: 10rem;
+}
+
+.roster .cell-action {
+  width: 10rem;
+}
+
+.roster .cell-letter, .roster .cell-url {
+  width: 4rem;
+}
+
+.roster .cell-full-name, .roster .cell-comment {
+  width: 20rem;
+}
+
+.roster .cell-id, .roster .cell-gender {
+  width: 6rem;
+}
+
+.roster .cell-color, .roster .cell-background-color {
+  width: 7rem;
+}
+
+.roster .cell-team, .roster .cell-job {
+  width: 16rem;
+}
+
+.roster [class^="cell-free-"] {
+  width: 14rem;
+}
+
+.roster .cell-date {
+  width: 12rem;
+}
 
 /* 名簿一覧の私書送信ボタン */
-.letter-button { display: inline-block; padding: .25rem 0; line-height: 0; }
-.letter-button:hover { filter: invert(1); opacity: .8; }
-.letter-icon { display: inline-block; position: relative; width: 24px; height: 16px; background: #000; }
+.letter-button {
+  display: inline-block;
+  padding: .25rem 0;
+  line-height: 0;
+}
+
+.letter-button:hover {
+  filter: invert(1);
+  opacity: .8;
+}
+
+.letter-icon {
+  display: inline-block;
+  position: relative;
+  width: 24px;
+  height: 16px;
+  background: #000;
+}
+
 .letter-icon::before, .letter-icon::after {
   content: "";
   position: absolute;
@@ -256,45 +721,159 @@ form .actions { margin-top: 2rem; }
   border: 12px solid transparent;
   border-top-color: #fff;
 }
-.letter-icon::after { left: 2px; border-width: 10px; border-top-color: #000; }
 
-/* 検索条件 */
-.roster-search { margin-top: 1rem; font-size: .8rem; }
-.roster-search summary { text-align: left; cursor: pointer; color: var(--accent); }
-.roster-search form { background: #c4c3c4; border-block: 1px solid #495062; padding: .5rem; margin-top: 0; }
-.search-fields { display: flex; flex-wrap: wrap; }
+.letter-icon::after {
+  left: 2px;
+  border-width: 10px;
+  border-top-color: #000;
+}
+
+/* 名簿の検索条件 */
+.roster-search {
+  margin-top: 1rem;
+  font-size: .8rem;
+}
+
+.roster-search summary {
+  text-align: left;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.roster-search form {
+  background: #c4c3c4;
+  border-block: 1px solid #495062;
+  padding: .5rem;
+  margin-top: 0;
+}
+
+.search-fields {
+  display: flex;
+  flex-wrap: wrap;
+}
+
 .search-fields label {
-  display: grid; grid-template-columns: minmax(0, 7rem) minmax(5rem, 1fr);
-  align-items: center; width: 17rem; max-width: 100%; margin: .2rem;
-  background: #495062; color: white; font-weight: normal; text-indent: .5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(5rem, 1fr);
+  align-items: center;
+  width: 17rem;
+  max-width: 100%;
+  margin: .2rem;
+  background: #495062;
+  color: white;
+  font-weight: normal;
+  text-indent: .5rem;
 }
+
 .roster-search .search-fields label input {
-  border-radius: 0; border: 1px solid #495062; margin: 0; text-indent: 0;
+  border-radius: 0;
+  border: 1px solid #495062;
+  margin: 0;
+  text-indent: 0;
 }
-.roster-search .actions { margin: 0; }
+
+.roster-search .actions {
+  margin: 0;
+}
 
 /* プロフィールと画像 */
-.profile { display: grid; grid-template-columns: 10rem minmax(0, 1fr); margin: .5rem auto; }
-.profile dt, .profile dd { margin: 0; padding: .5rem; border-bottom: 1px solid #746c74; }
-.profile dt { background: #746c74; color: #e3e2dc; font-weight: bold; }
-.profile dd { background: #eaebec; border-right: 1px solid #746c74; }
-.profile dd:first-of-type { border-top: 1px solid #746c74; }
-.profile .long-label, .profile .long-label + dd { grid-column: 1 / -1; }
-.profile .long-label { margin-top: .5rem; }
-.profile .long-label + dd { padding: 1rem; border-left: 1px solid #746c74; }
-.portrait-wrap { display: flex; padding: 1rem; background: linear-gradient(170deg, #746c74 49.9%, #f0eceb 50%); }
-.portrait { max-width: 100%; max-height: 300px; width: auto; height: auto; object-fit: contain; border: 2px solid #746c74; }
-.character-form .portrait { width: 100px; height: 100px; object-fit: cover; }
-.character-form textarea[name="detail"] { height: 20rem; }
-
-/* 登録・編集フォーム */
-.choices { min-width: 0; padding: .4rem 1rem; margin: 1rem 0; border: 1px solid var(--line); }
-.choices legend { font-weight: 600; }
-.choices label { display: inline-flex; align-items: center; gap: .4rem; margin: .3rem 1rem .3rem 0; font-weight: 400; }
-.choices input[type="radio"], :where(.character-form) label input[type="checkbox"] {
-  display: inline; width: 1.1rem; height: 1.1rem; margin: 0 .25rem 0 0; accent-color: var(--accent);
+.profile {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  margin: .5rem auto;
 }
-:where(.character-form) textarea { resize: vertical; }
+
+.profile dt, .profile dd {
+  margin: 0;
+  padding: .5rem;
+  border-bottom: 1px solid #746c74;
+}
+
+.profile dt {
+  background: #746c74;
+  color: #e3e2dc;
+  font-weight: bold;
+}
+
+.profile dd {
+  background: #eaebec;
+  border-right: 1px solid #746c74;
+}
+
+.profile dd:first-of-type {
+  border-top: 1px solid #746c74;
+}
+
+.profile .long-label, .profile .long-label + dd {
+  grid-column: 1 / -1;
+}
+
+.profile .long-label {
+  margin-top: .5rem;
+}
+
+.profile .long-label + dd {
+  padding: 1rem;
+  border-left: 1px solid #746c74;
+}
+
+.portrait-wrap {
+  display: flex;
+  padding: 1rem;
+  background: linear-gradient(170deg, #746c74 49.9%, #f0eceb 50%);
+}
+
+.portrait {
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 2px solid #746c74;
+}
+
+/* 登録・編集フォームの画像と詳細欄 */
+.character-form .portrait {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.character-form textarea[name="detail"] {
+  height: 20rem;
+}
+
+/* 登録・編集フォームの選択肢 */
+.choices {
+  min-width: 0;
+  padding: .4rem 1rem;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+}
+
+.choices legend {
+  font-weight: 600;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .3rem 1rem .3rem 0;
+  font-weight: 400;
+}
+
+.choices input[type="radio"], :where(.character-form) label input[type="checkbox"] {
+  display: inline;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 .25rem 0 0;
+  accent-color: var(--accent);
+}
+
+:where(.character-form) textarea {
+  resize: vertical;
+}
 
 /**
  * ****************************************************************************
@@ -302,16 +881,50 @@ form .actions { margin-top: 2rem; }
  * ****************************************************************************
  */
 
-/* お知らせ一覧 */
-.information th { background: #dcdcd9; color: #647c8c; }
-.information textarea { resize: vertical; }
-.information-news { list-style: none; }
+/* お知らせ一覧・編集欄・新着一覧 */
+.information th {
+  background: #dcdcd9;
+  color: #647c8c;
+}
+
+.information textarea {
+  resize: vertical;
+}
+
+.information-news {
+  list-style: none;
+}
 
 /* お知らせ本文 */
-.information-view { margin: .5rem; }
-.information-view h2 { font-size: 1.5rem; padding: .3rem 0; border-bottom: 2px solid #3e463b; }
-.information-date { font-size: .8rem; padding: .3rem 0; }
-.information-message { padding: 1rem 0; }
+.information-view {
+  margin: .5rem;
+}
+
+.information-view h2 {
+  font-size: 1.5rem;
+  padding: .3rem 0;
+  border-bottom: 2px solid #3e463b;
+}
+
+.information-date {
+  font-size: .8rem;
+  padding: .3rem 0;
+}
+
+.information-message {
+  padding: 1rem 0;
+}
+
+/**
+ * ****************************************************************************
+ * シークレット部屋のキーワード入力画面
+ * ****************************************************************************
+ */
+
+.keyword-actions {
+  justify-content: space-around;
+  gap: .5rem 0;
+}
 
 /**
  * ****************************************************************************
@@ -319,138 +932,438 @@ form .actions { margin-top: 2rem; }
  * ****************************************************************************
  */
 
-.keyword-actions { justify-content: space-around; gap: .5rem 0; }
-.letters textarea { resize: vertical; }
-.letter-list { padding: 0; list-style: none; }
-table.letter-list { min-width: 48rem; }
-.letter-notice { margin: 1rem 0; }
+/* 公開私書箱・受信箱・送信箱と私書の入力欄 */
+.letters textarea {
+  resize: vertical;
+}
+
+.letter-list {
+  padding: 0;
+  list-style: none;
+}
+
+table.letter-list {
+  min-width: 48rem;
+}
+
+.letter-notice {
+  margin: 1rem 0;
+}
 
 /* 私書本文と出力HTML */
 .letter-message {
-  margin: 1.25rem auto 0; border: 1px solid #d7d3ce; border-radius: 5px; overflow: hidden;
-  background: #fffefd; color: #202821; font-family: Meiryo, sans-serif; line-height: 1.7;
+  margin: 1.25rem auto 0;
+  border: 1px solid #d7d3ce;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #fffefd;
+  color: #202821;
+  font-family: Meiryo, sans-serif;
+  line-height: 1.7;
 }
+
 .letter-heading {
-  display: grid; grid-template-columns: 1rem minmax(0, 1fr) auto; align-items: center; gap: .75rem;
-  padding: .6875rem 1.5rem; background: #e3e6dd; color: #354335; border-bottom: 1px solid #d5dace;
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .6875rem 1.5rem;
+  background: #e3e6dd;
+  color: #354335;
+  border-bottom: 1px solid #d5dace;
 }
-.letter-heading h2 { font-size: 1.125rem; line-height: 1.5; letter-spacing: .04em; }
+
+.letter-heading h2 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+
 .letter-heading time {
-  font: .8125rem/1.6 "Segoe UI", sans-serif; font-variant-numeric: tabular-nums;
-  letter-spacing: .045em; word-spacing: .5rem; color: #505c53;
+  font: .8125rem/1.6 "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+  word-spacing: .5rem;
+  color: #505c53;
 }
-.letter-content { display: flex; align-items: flex-end; gap: 1rem; padding: 1rem 1.5rem 1.25rem; }
-.letter-content > :first-child { flex: 1; min-width: 0; }
-.letter-details { display: flex; flex-wrap: wrap; gap: .375rem 1rem; margin: 0 0 .6875rem; font-size: .875rem; }
-.letter-details > div { display: flex; align-items: baseline; gap: .5625rem; }
-.letter-details > div + div { padding-left: 1rem; border-left: 1px solid #c5c7c3; }
-.letter-details dt { flex: none; font-size: .75rem; color: #627066; }
-.letter-details dd { margin: 0; font-weight: 600; color: #243647; }
-.letter-body { line-height: 1.85; overflow-wrap: anywhere; }
-.letter-actions { display: flex; justify-content: flex-end; gap: .75rem; }
+
+.letter-content {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+.letter-content > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.letter-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem 1rem;
+  margin: 0 0 .6875rem;
+  font-size: .875rem;
+}
+
+.letter-details > div {
+  display: flex;
+  align-items: baseline;
+  gap: .5625rem;
+}
+
+.letter-details > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid #c5c7c3;
+}
+
+.letter-details dt {
+  flex: none;
+  font-size: .75rem;
+  color: #627066;
+}
+
+.letter-details dd {
+  margin: 0;
+  font-weight: 600;
+  color: #243647;
+}
+
+.letter-body {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+/* 返信・削除などの操作ボタン */
+.letter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+}
+
 .letter-actions .button {
-  min-width: 4rem; padding: .4375rem .6875rem; font-size: .8125rem; line-height: 1;
-  color: #354335; border-color: #adb9a9; background: transparent; box-shadow: none;
+  min-width: 4rem;
+  padding: .4375rem .6875rem;
+  font-size: .8125rem;
+  line-height: 1;
+  color: #354335;
+  border-color: #adb9a9;
+  background: transparent;
+  box-shadow: none;
 }
-.letter-actions .button.warning { color: #893f38; border-color: #d9c1bb; }
-.letter-actions .button:hover { filter: none; opacity: 1; background: #e3e6dd; }
-.letter-actions .button.warning:hover { background: #f8e9e6; }
-.letter-message:target { outline: 2px solid var(--line); }
+
+.letter-actions .button.warning {
+  color: #893f38;
+  border-color: #d9c1bb;
+}
+
+.letter-actions .button:hover {
+  filter: none;
+  opacity: 1;
+  background: #e3e6dd;
+}
+
+.letter-actions .button.warning:hover {
+  background: #f8e9e6;
+}
+
+.letter-message:target {
+  outline: 2px solid var(--line);
+}
 
 /* 出力した私書の末尾には、索引で選んだ行に戻るリンクを1つだけ表示する。 */
-.letter-export:has(> .letter-message) { display: flex; flex-direction: column; }
-.letter-export > .letter-message { margin-inline: 0; }
-.letter-export > .page-back-wrap { display: none; order: 1; }
+.letter-export:has(> .letter-message) {
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-export > .letter-message {
+  margin-inline: 0;
+}
+
+.letter-export > .page-back-wrap {
+  display: none;
+  order: 1;
+}
+
 .letter-export > .letter-message:target + .page-back-wrap,
-.letter-export:not(:has(> .letter-message:target)) > .page-back-wrap:last-child { display: flex; }
+.letter-export:not(:has(> .letter-message:target)) > .page-back-wrap:last-child {
+  display: flex;
+}
 
 /* 公開一覧・受信箱・送信箱 */
-.letter-list th { background: #bccc9c; color: #61694d; }
+.letter-list th {
+  background: #bccc9c;
+  color: #61694d;
+}
+
 .letter-export:has(.letter-list[data-box="inbox"]) > h1,
-.letter-list[data-box="inbox"] th { background: #61694d; color: #e1ece1; }
+.letter-list[data-box="inbox"] th {
+  background: #61694d;
+  color: #e1ece1;
+}
+
 .letter-export:has(.letter-list[data-box="outbox"]) > h1,
-.letter-list[data-box="outbox"] th { background: #86854c; color: #e1ece1; }
+.letter-list[data-box="outbox"] th {
+  background: #86854c;
+  color: #e1ece1;
+}
 
 /**
  * ****************************************************************************
- * チャットルーム
+ * チャットルーム一覧・入退室履歴
  * ****************************************************************************
  */
 
-/* ルーム一覧と入室履歴 */
-.room-list { list-style: none; padding: 0; }
-.room-list li { margin-block: 1rem; }
-.history-list th { background: #fff4db; color: #392c1f; }
-.room-links { font-weight: bold; padding: .2rem; border-bottom: 1px solid; }
-.room-participants { margin: .2rem; }
+/* ルーム一覧と入退室履歴の見出し・参加者名 */
+.room-list {
+  list-style: none;
+  padding: 0;
+}
+
+.room-list li {
+  margin-block: 1rem;
+}
+
+.history-list th {
+  background: #fff4db;
+  color: #392c1f;
+}
+
+.room-links {
+  font-weight: bold;
+  padding: .2rem;
+  border-bottom: 1px solid;
+}
+
+.room-participants {
+  margin: .2rem;
+}
+
 .room-participants :is(.keyword-member, .participant) {
-  font-size: .8rem; padding: .2rem; border-radius: .2rem;
+  font-size: .8rem;
+  padding: .2rem;
+  border-radius: .2rem;
 }
-.history-list { min-width: 50rem; }
-.history-list .cell-action { width: calc(100% * 10 / 69); }
-.history-list .cell-date { width: calc(100% * 14 / 59); }
-.history-list th:nth-last-child(2) { width: calc(100% * 15 / 59); }
-.history-list .cell-action + .cell-date { width: calc(100% * 14 / 69); }
-.history-list .cell-action ~ th:nth-last-child(2) { width: calc(100% * 15 / 69); }
 
-/* ルーム管理 */
-.room-admin-table th:nth-last-child(-n+2) { width: 7rem; }
-.page .room-admin-table th { background: #e9dfe5; color: #392c1f; }
+/* 入退室履歴の列幅 */
+.history-list {
+  min-width: 50rem;
+}
 
-.room-create { margin: 1rem 0; text-align: right; }
-.room-create ~ h2 { margin-top: 1.5rem; }
+.history-list .cell-action {
+  width: calc(100% * 10 / 69);
+}
+
+.history-list .cell-date {
+  width: calc(100% * 14 / 59);
+}
+
+.history-list th:nth-last-child(2) {
+  width: calc(100% * 15 / 59);
+}
+
+.history-list .cell-action + .cell-date {
+  width: calc(100% * 14 / 69);
+}
+
+.history-list .cell-action ~ th:nth-last-child(2) {
+  width: calc(100% * 15 / 69);
+}
+
+/**
+ * ****************************************************************************
+ * チャットルーム管理
+ * ****************************************************************************
+ */
+
+/* ルーム管理一覧の見出しとトップ・管理画面へのリンク列 */
+.room-admin-table th:nth-last-child(-n+2) {
+  width: 7rem;
+}
+
+.page .room-admin-table th {
+  background: #e9dfe5;
+  color: #392c1f;
+}
+
+/* 新規チャットルーム追加ボタン */
+.room-create {
+  margin: 1rem 0;
+  text-align: right;
+}
+
+.room-create ~ h2 {
+  margin-top: 1.5rem;
+}
+
 .room-create .button {
-  padding: .5625rem 1.25rem; font-size: 1.0625rem; font-weight: bold;
-  background: #346d91; color: #fff; border-radius: .5rem;
+  padding: .5625rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: bold;
+  background: #346d91;
+  color: #fff;
+  border-radius: .5rem;
 }
-.room-create .button:hover { background: #285675; filter: none; opacity: 1; text-decoration: underline; }
-.room-create .button:focus-visible { outline-color: #285675; }
+
+.room-create .button:hover {
+  background: #285675;
+  filter: none;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.room-create .button:focus-visible {
+  outline-color: #285675;
+}
 
 /* ルーム設定一覧。基本設定と抽選ボタンの列を揃える。 */
 .room-summary {
-  margin-top: 1.5rem; border: 1px solid #d7d3ce; border-radius: .375rem;
-  background: #fff; color: #202821; line-height: 1.5;
+  margin-top: 1.5rem;
+  border: 1px solid #d7d3ce;
+  border-radius: .375rem;
+  background: #fff;
+  color: #202821;
+  line-height: 1.5;
 }
+
 .room-summary header {
-  display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem;
-  padding: .625rem 1rem; background: #2f3a46; color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .625rem 1rem;
+  background: #2f3a46;
+  color: #fff;
   border-radius: .375rem .375rem 0 0;
 }
-.room-summary h3 { margin: .25rem 0; min-width: 0; font-size: 1.125rem; }
-.room-summary h3 span { display: inline-block; max-width: 100%; font-size: .875rem; font-weight: normal; color: #d2dce6; }
-.room-summary-links { flex: none; display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .5rem; }
-.room-summary-links .button { font-size: .875rem; padding: .3125rem .75rem; }
-.room-summary > p { margin: 1rem; }
-.room-summary-fields {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 1rem .5rem .625rem; row-gap: .625rem; font-variant-numeric: tabular-nums;
+
+.room-summary h3 {
+  margin: .25rem 0;
+  min-width: 0;
+  font-size: 1.125rem;
 }
+
+.room-summary h3 span {
+  display: inline-block;
+  max-width: 100%;
+  font-size: .875rem;
+  font-weight: normal;
+  color: #d2dce6;
+}
+
+.room-summary-links {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.room-summary-links .button {
+  font-size: .875rem;
+  padding: .3125rem .75rem;
+}
+
+.room-summary > p {
+  margin: 1rem;
+}
+
+/* 基本設定とおみくじ・山札の項目名 */
+.room-summary-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem .5rem .625rem;
+  row-gap: .625rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .room-summary-fields dt, .room-summary-games thead th {
-  padding: .3125rem .5rem; font-size: .8125rem; font-weight: bold; background: #e6eee3; color: #354335;
+  padding: .3125rem .5rem;
+  font-size: .8125rem;
+  font-weight: bold;
+  background: #e6eee3;
+  color: #354335;
   box-shadow: inset 2px 0 #fff, inset -2px 0 #fff;
 }
-.room-summary-fields dd { margin: 0; padding: .4375rem .5rem; }
+
+.room-summary-fields dd {
+  margin: 0;
+  padding: .4375rem .5rem;
+}
+
+/* 無効な設定の表示と〇×記号 */
 .room-summary-state.is-disabled {
-  display: inline-block; max-width: 100%; padding: .0625rem .5rem;
-  border-radius: .25rem; line-height: 1.4; text-align: center;
-  color: #444b52; background: #e6e8eb;
+  display: inline-block;
+  max-width: 100%;
+  padding: .0625rem .5rem;
+  border-radius: .25rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #444b52;
+  background: #e6e8eb;
 }
-.room-summary-flag, .room-summary-games :is(th, td):nth-child(2) { text-align: left; }
+
+.room-summary-flag, .room-summary-games :is(th, td):nth-child(2) {
+  text-align: left;
+}
+
 .room-summary-mark {
-  display: inline-block; min-width: 1.5em; font-size: 1.125rem; font-weight: bold; line-height: 1.25;
+  display: inline-block;
+  min-width: 1.5em;
+  font-size: 1.125rem;
+  font-weight: bold;
+  line-height: 1.25;
 }
-.room-summary-mark.is-enabled { color: #215b39; }
-.room-summary-mark.is-disabled { color: #444b52; }
-.room-summary-extensions { grid-column: span 2; }
+
+.room-summary-mark.is-enabled {
+  color: #215b39;
+}
+
+.room-summary-mark.is-disabled {
+  color: #444b52;
+}
+
+.room-summary-extensions {
+  grid-column: span 2;
+}
+
+/* 文字色・背景色の見本 */
 .room-color-sample {
-  display: inline-block; width: 1em; height: 1em; vertical-align: -.125em;
-  border: 1px solid rgba(0, 0, 0, .3); border-radius: .125rem;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  border: 1px solid rgba(0, 0, 0, .3);
+  border-radius: .125rem;
 }
-.page .room-summary-games { margin: 0 .5rem .5rem; width: calc(100% - 1rem); font-size: .9375rem; }
-.room-summary-games :is(th, td) { padding: .3125rem .5rem; white-space: normal; overflow: visible; }
-.room-summary-games tbody th { color: inherit; background: transparent; }
-.room-summary-games tbody tr:nth-child(odd) { background: transparent; }
-.room-summary-games tbody tr:nth-child(even) { background: #f5f4f1; }
+
+/* おみくじ・山札の設定表 */
+.page .room-summary-games {
+  margin: 0 .5rem .5rem;
+  width: calc(100% - 1rem);
+  font-size: .9375rem;
+}
+
+.room-summary-games :is(th, td) {
+  padding: .3125rem .5rem;
+  white-space: normal;
+  overflow: visible;
+}
+
+.room-summary-games tbody th {
+  color: inherit;
+  background: transparent;
+}
+
+.room-summary-games tbody tr:nth-child(odd) {
+  background: transparent;
+}
+
+.room-summary-games tbody tr:nth-child(even) {
+  background: #f5f4f1;
+}
 
 /**
  * ****************************************************************************
@@ -458,10 +1371,21 @@ table.letter-list { min-width: 48rem; }
  * ****************************************************************************
  */
 
-.page.site-top { padding: 0; }
+.page.site-top {
+  padding: 0;
+}
+
 /* 一覧が空のときは見出しだけを並べる。通信エラーはそのまま表示する。 */
-.site-top [aria-live] > p:only-child { display: none; }
-.site-top :is(.information-news, .letter-list) { margin: 0; padding: 0; }
+.site-top [aria-live] > p:only-child {
+  display: none;
+}
+
+/* 新着一覧の行と区切り線 */
+.site-top :is(.information-news, .letter-list) {
+  margin: 0;
+  padding: 0;
+}
+
 .site-top :is(.news-row, .information-news li, .letter-list li) {
   display: flex;
   flex-wrap: nowrap;
@@ -472,35 +1396,87 @@ table.letter-list { min-width: 48rem; }
   font-size: .9rem;
   border: 0;
 }
+
 .site-top :is(.news-row, .information-news li, .letter-list li) > * {
   width: auto;
   padding: .3rem;
   margin: .2rem .5rem;
   border-bottom: 1px dotted var(--ink);
 }
-.site-top :is(.news-row, .information-news li, .letter-list li) > .news-id {
-  order: -2; min-width: 3rem; text-align: right;
-  background: var(--number); color: var(--number-text, var(--accent)); border: none;
-}
-.site-top time { order: -1; flex: 0 0 11rem; }
-.site-top .news-row > a:nth-of-type(2), .site-top .letter-list li > span { flex: 0 0 11rem; }
-.site-top .letter-title, .site-top .information-news a:last-child, .site-top .news-row a:nth-of-type(3) {
-  flex: 1; min-width: 0; margin-right: 2rem;
-}
-.page.site-top h2 a:hover { text-decoration: none; }
 
-/* 新着情報の番号の配色 */
-.news-id[data-digit="0"] { --number: #969283; }
-.news-id[data-digit="1"] { --number: #61694d; }
-.news-id[data-digit="2"] { --number: #86854c; }
-.news-id[data-digit="3"] { --number: #7e5c3e; }
-.news-id[data-digit="4"] { --number: #544737; }
-/* ID末尾5の背景はリンク色と同色なので、数字を白で表示する。 */
-.site-top .news-id[data-digit="5"] { --number: #293442; --number-text: white; }
-.news-id[data-digit="6"] { --number: #495062; }
-.news-id[data-digit="7"] { --number: #9aa0a8; }
-.news-id[data-digit="8"] { --number: #746c74; }
-.news-id[data-digit="9"] { --number: #647c8c; }
+/* 番号・日時・名前・件名の並びと列幅 */
+.site-top :is(.news-row, .information-news li, .letter-list li) > .news-id {
+  order: -2;
+  min-width: 3rem;
+  text-align: right;
+  background: var(--number);
+  color: var(--number-text, var(--accent));
+  border: none;
+}
+
+.site-top time {
+  order: -1;
+  flex: 0 0 11rem;
+}
+
+.site-top .news-row > a:nth-of-type(2), .site-top .letter-list li > span {
+  flex: 0 0 11rem;
+}
+
+.site-top .letter-title, .site-top .information-news a:last-child, .site-top .news-row a:nth-of-type(3) {
+  flex: 1;
+  min-width: 0;
+  margin-right: 2rem;
+}
+
+.page.site-top h2 a:hover {
+  text-decoration: none;
+}
+
+/* 新着情報の番号の配色。IDの末尾ごとに --number で背景色を指定します。 */
+.news-id[data-digit="0"] {
+  --number: #969283;
+}
+
+.news-id[data-digit="1"] {
+  --number: #61694d;
+}
+
+.news-id[data-digit="2"] {
+  --number: #86854c;
+}
+
+.news-id[data-digit="3"] {
+  --number: #7e5c3e;
+}
+
+.news-id[data-digit="4"] {
+  --number: #544737;
+}
+
+/* 末尾が5のときは背景色がリンク色と同じなので、--number-text で文字を白にする。 */
+.site-top .news-id[data-digit="5"] {
+  --number: #293442;
+  --number-text: white;
+}
+
+.news-id[data-digit="6"] {
+  --number: #495062;
+}
+
+.news-id[data-digit="7"] {
+  --number: #9aa0a8;
+}
+
+.news-id[data-digit="8"] {
+  --number: #746c74;
+}
+
+.news-id[data-digit="9"] {
+  --number: #647c8c;
+}
 
 /* サイトトップのルーム一覧 */
-.site-top .room-list { margin: 1rem; }
+.site-top .room-list {
+  margin: 1rem;
+}

@@ -1,0 +1,1698 @@
+@charset "utf-8";
+/* テンプレート3（Abitopia風） */
+
+/**
+ * ****************************************************************************
+ * サイト共通の配色・影・本文幅・書体
+ * ****************************************************************************
+ */
+
+:root {
+  /* base.css の共通色をこのテーマ用に上書きします。 */
+  --paper: #f5f7fa;            /* ページ全体の背景色 */
+  --surface: #fff;             /* カードとメニューの背景色 */
+  --ink: #606c76;              /* 本文の文字色 */
+  --muted: #637382;            /* 補足説明・日時・表の項目名の文字色 */
+  --line: #e1e1e1;             /* 区切り線と枠線の色 */
+  --accent: #2f85ae;           /* リンクとメニューの文字色 */
+  --tint: #eef3f8;             /* 検索欄・表の見出し・管理者向け案内などの背景色 */
+  --bar: #363637;              /* 見出しの文字色 */
+  --bar-text: #fff;            /* 戻るボタンの文字色（下の個別指定を優先） */
+
+  /* このテーマ専用のボタン色・影・本文幅 */
+  --button: #b0c4de;           /* 通常ボタンの背景色と私書の操作ボタンの枠線色 */
+
+  /* カードとメニューの影 */
+  --shadow: 0 7px 14px rgba(60, 66, 87, .1), 0 3px 6px rgba(0, 0, 0, .07);
+  --content-width: 71.625rem;  /* 本文の標準の最大幅 */
+
+  /* 本文の書体・行間・文字間隔 */
+  font-family: Verdana, "Helvetica Neue", Arial, "Meiryo", sans-serif;
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+
+/* リンクとキーボード操作時のフォーカス */
+a {
+  font-weight: normal;
+}
+
+a:hover, a:focus-visible {
+  color: #2a6496;
+}
+
+:focus-visible {
+  outline-color: #2a6496;
+}
+
+/**
+ * ****************************************************************************
+ * サイト全体の配置
+ * ****************************************************************************
+ */
+
+.site {
+  display: grid;
+  height: 100vh;
+  height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "header" "frame" "footer";
+}
+
+.workspace {
+  display: contents;
+}
+
+#id-index-top {
+  grid-area: frame;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+/* ヘッダーとログイン状態 */
+.masthead {
+  grid-area: header;
+  min-width: 0;
+  padding: .5rem 1rem;
+  gap: .5rem;
+}
+
+.masthead h1 {
+  font-size: 1.5rem;
+}
+
+.brand {
+  display: inline-block;
+  color: #5f9ea0;
+  font-weight: bold;
+}
+
+.brand::first-letter {
+  color: #2f4f4f;
+}
+
+.brand:hover {
+  color: #427e80;
+  text-decoration: none;
+}
+
+.account-status {
+  font-size: .875rem;
+}
+
+/* メニュー */
+.menu {
+  grid-area: menu;
+  min-height: 0;
+}
+
+.menu-button {
+  display: none;
+}
+
+.menu h2 {
+  font-size: 1rem;
+  font-weight: normal;
+}
+
+.menu h2 button {
+  width: 100%;
+  padding: .5rem;
+  font: inherit;
+  text-align: left;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+.menu h2 button::after {
+  content: "";
+  display: inline-block;
+  width: .35em;
+  height: .35em;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  margin: 0 .2em .2em .55em;
+  transform: rotate(45deg);
+}
+
+.menu h2 button[aria-expanded="true"]::after {
+  transform: rotate(225deg);
+  vertical-align: -.15em;
+}
+
+.menu h2 button:is(:hover, [aria-expanded="true"]) {
+  color: #2a6496;
+}
+
+.menu-items > * {
+  display: block;
+  padding: .5rem .875rem;
+}
+
+.menu-items a:hover {
+  background: var(--tint);
+  text-decoration: none;
+}
+
+.menu-nolink {
+  color: #788492;
+}
+
+.admin-notes {
+  font-size: .875rem;
+  margin: 1.25rem .75rem;
+}
+
+.admin-notes .admin-notice {
+  margin: .5rem 0;
+  font-size: inherit;
+}
+
+.admin-notes p {
+  margin: 0;
+}
+
+.admin-notes p + p {
+  margin-top: .75rem;
+}
+
+/* フッター */
+.site footer {
+  grid-area: footer;
+  padding: .625rem 1rem;
+  text-align: center;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: .2rem 1.25rem;
+  font-size: .75rem;
+}
+
+.copyright {
+  display: block;
+  margin-top: .625rem;
+  color: #788492;
+  font-size: .5625rem;
+  line-height: 1.45;
+}
+
+/* PCではロゴ・メニュー・ログイン状態を横に並べる。開閉は既存の menu.js を使う。 */
+@media (width > 46rem) {
+  .site:not(.admin-site) {
+    /* 本文の左右に合わせるヘッダーの余白 */
+    --gutter: max(2.5rem, (100% - var(--content-width)) / 2);
+    grid-template-columns: var(--gutter) auto minmax(0, 1fr) auto var(--gutter);
+    grid-template-areas: ". logo menu account ." "frame frame frame frame frame" "footer footer footer footer footer";
+  }
+
+  .site:not(.admin-site) .masthead {
+    display: contents;
+  }
+
+  .site:not(.admin-site) .masthead h1 {
+    grid-area: logo;
+    max-width: 20vw;
+    align-self: center;
+    padding-block: 1.25rem;
+  }
+
+  .site:not(.admin-site) .account-status {
+    grid-area: account;
+    align-self: center;
+    max-width: 16vw;
+    padding-left: 2vw;
+  }
+
+  .site:not(.admin-site) .menu {
+    /* 1 のとき、menu.js が上部メニューを開閉する。 */
+    --dropdown: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: clamp(1rem, 8vw, 10rem);
+  }
+
+  .menu-group {
+    min-width: 0;
+    position: relative;
+  }
+
+  .site:not(.admin-site) .menu h2 button {
+    padding-inline: .25rem;
+    white-space: nowrap;
+  }
+
+  .site:not(.admin-site).menu-ready .menu-items {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    width: 12rem;
+    max-height: 60vh;
+    overflow: auto;
+    background: var(--surface);
+    border-radius: .25rem;
+    box-shadow: var(--shadow);
+    padding-block: .375rem;
+  }
+
+  .site:not(.admin-site).menu-ready .menu-group:last-child .menu-items {
+    left: auto;
+    right: 0;
+    transform: none;
+  }
+
+  /* 管理画面では注意事項を含むメニューを左側に置く。 */
+  .admin-site {
+    grid-template-columns: clamp(13rem, 22vw, 18rem) minmax(0, 1fr);
+    grid-template-areas: "header frame" "menu frame" "footer frame";
+  }
+
+  .admin-site .masthead {
+    padding: 1.25rem 1rem .5rem 1.5rem;
+  }
+
+  .admin-site .menu {
+    padding: 0 .75rem;
+    overflow: auto;
+  }
+
+  .admin-site .menu h2 button {
+    font-weight: bold;
+    color: var(--bar);
+  }
+
+  .admin-site .menu-items {
+    margin-bottom: .75rem;
+    background: var(--surface);
+    border-radius: .25rem;
+    box-shadow: var(--shadow);
+  }
+}
+
+/* タブレット幅ではロゴと各メニューの間隔を詰める。 */
+@media (46rem < width <= 60rem) {
+  .site:not(.admin-site) .menu {
+    padding-left: .75rem;
+  }
+
+  .site:not(.admin-site) .menu h2 button {
+    font-size: .875rem;
+  }
+
+  .site:not(.admin-site) .account-status {
+    font-size: .75rem;
+  }
+
+  .site:not(.admin-site) .masthead h1 {
+    font-size: 1.25rem;
+  }
+}
+
+/* スマートフォン用のメニュー */
+@media (max-width: 46rem) {
+  .site .menu-group {
+    margin: .75rem 1rem;
+    padding: .25rem .5rem;
+    background: var(--surface);
+    border-radius: .25rem;
+    box-shadow: var(--shadow);
+  }
+
+  .site .menu h2 button {
+    font-size: 1rem;
+  }
+
+  .site .masthead h1 {
+    font-size: 1.25rem;
+  }
+
+  .site .account-status {
+    max-width: 36%;
+  }
+
+  .site .menu-button {
+    padding-inline: .875rem;
+  }
+}
+
+/* 画面が低いときはヘッダーとフッターの余白を縮める。 */
+@media (max-height: 32rem) {
+  .site:not(.admin-site) .masthead h1 {
+    padding-block: .25rem;
+  }
+
+  .site footer {
+    padding-block: .25rem;
+  }
+}
+
+/* 本文とカード。サイトトップは新着の種類ごとに分ける。 */
+.page {
+  width: min(100% - 5rem, var(--content-width));
+  margin: 0 auto;
+  padding-block: 1.25rem;
+}
+
+.page > .panel, .page.letter-export, .page > .errors, .page > .success {
+  background: var(--surface);
+  border-radius: .25rem;
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.page > .panel + .panel {
+  margin-top: 1.25rem;
+}
+
+.panel > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 46rem) {
+  .page {
+    width: 100%;
+    padding: .875rem;
+  }
+
+  .page > .panel {
+    padding: 1rem;
+  }
+
+  .page .panel form {
+    padding: 0;
+  }
+}
+
+/**
+ * ****************************************************************************
+ * 共通の見出し・フォーム・メッセージ
+ * ****************************************************************************
+ */
+
+/* 見出し */
+h1, h2, h3 {
+  color: var(--bar);
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+.masthead h1 {
+  line-height: 1.6;
+}
+
+.page h1, .page > .panel > h2 {
+  font-size: clamp(1.375rem, 3vw, 1.75rem);
+  letter-spacing: -.025em;
+}
+
+.page h2 {
+  font-size: 1.25rem;
+}
+
+/* マニュアルとルーム管理の小見出し・説明表 */
+.page .guide-menu ul, .page .guide-section :is(ul, ol) {
+  border-color: var(--line);
+}
+
+.page :is(.guide-section, .panel.reference-guide, .panel.room-management, .room-settings) > h2 {
+  padding: .375rem 0;
+  font-size: 1.375rem;
+  border: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.page .guide-table thead th {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+/* 管理ユーザー専用の案内 */
+.admin-notice {
+  border-color: #96adc5;
+  background: var(--tint);
+  color: #495c6b;
+}
+
+/* 入力フォームと操作ボタン */
+.page form {
+  margin: 1rem auto;
+}
+
+.page .panel > form:last-child {
+  margin-bottom: 0;
+}
+
+.page label {
+  display: block;
+  font-weight: bold;
+  margin: .625rem 0;
+  font-size: .9375rem;
+}
+
+.page :is(input:not([type="hidden"], [type="checkbox"], [type="radio"]), textarea, select) {
+  display: block;
+  width: 100%;
+  margin-block: .3125rem;
+  padding: .375rem .625rem;
+  min-height: 2.375rem;
+  font-size: 1rem;
+  color: #1e2833;
+  box-shadow: none;
+  border-color: #d1d1d1;
+}
+
+.page :is(input, textarea, select):focus {
+  border-color: #5f9ea0;
+  outline: 1px solid #5f9ea0;
+  outline-offset: 0;
+}
+
+/* 通常ボタンと一覧表内のボタン */
+button, .button, .room-button {
+  padding: .5625rem 1.75rem;
+  min-height: 2.375rem;
+  border: 1px solid transparent;
+  color: #14212e;
+  background: var(--button);
+  font-size: .75rem;
+  font-weight: bold;
+  text-align: center;
+  letter-spacing: .05em;
+  box-shadow: none;
+}
+
+button:hover, .button:hover, .room-button:hover {
+  filter: none;
+  opacity: 1;
+  color: white;
+  background: #526d87;
+}
+
+.page td .button, .page td button {
+  min-height: 2rem;
+  padding: .375rem .625rem;
+}
+
+/* 文字色・背景色の入力欄 */
+.page .color-fields {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.page .color-fields input[type="color"] {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  padding: 0;
+}
+
+.page .color-fields input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 送信ボタンと確認フォーム */
+.page form:not(.actions, .user-search) > button[type="submit"] {
+  display: block;
+  margin: 1rem auto;
+}
+
+.page form.confirmation {
+  padding: 0;
+  background: none;
+}
+
+.page label:has(+ small) {
+  margin-bottom: 0;
+}
+
+/* 注意書き・出力操作・読み上げ用の表示 */
+.page .point, .admin-notes .point {
+  color: #8b0000;
+}
+
+.page .export-wrap {
+  text-align: right;
+}
+
+.page .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* ページ送りと件数表示 */
+.page .pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.page .pagination, .page .page-summary {
+  font-size: .8rem;
+}
+
+.pagination [aria-current] {
+  color: #8b0000;
+}
+
+/* 補足説明と必須・任意・HTMLの表示 */
+.page small {
+  font-size: .8rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.page .note {
+  margin: 1rem 0;
+}
+
+.required, .optional, .html-mark {
+  display: inline-block;
+  margin-left: .5rem;
+  padding: 2px 4px;
+  line-height: 1;
+  font-size: .6875rem;
+  font-weight: normal;
+  color: var(--muted);
+  border-radius: .2rem;
+  background: var(--tint);
+}
+
+.required {
+  color: #984240;
+  background: #faeeee;
+}
+
+/* 操作ボタンの並び */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem 1rem;
+  margin: 1rem 0;
+}
+
+form .actions {
+  margin-top: 1.25rem;
+}
+
+/* エラーと完了メッセージ */
+.errors {
+  color: #8b0000;
+  margin: 2rem 0;
+  padding: 0;
+  list-style: none;
+  font-weight: bold;
+  text-align: center;
+}
+
+.success a {
+  color: inherit;
+}
+
+.success {
+  margin: 2rem 0;
+  text-align: center;
+  font-weight: bold;
+  color: #2a7068;
+}
+
+/* 削除・ログアウト、ダウンロード、一覧やトップに戻るボタン */
+.button, button.warning {
+  background-origin: border-box;
+  text-align: center;
+}
+
+.button.warning, button.warning, .delete-account, .information .delete {
+  background-color: #8b0000;
+  color: white;
+}
+
+.download-button {
+  font-size: .8rem;
+}
+
+.page .page-back-wrap {
+  margin-top: 1.5rem;
+}
+
+.page-back-wrap > .button {
+  background: var(--button);
+  border-radius: .25rem;
+  color: #14212e;
+  padding: .75rem 1.5rem;
+}
+
+/**
+ * ****************************************************************************
+ * ログイン・ユーザー登録などのパスワード入力画面
+ * ****************************************************************************
+ */
+
+.page form:has(input[name="password"]) .actions {
+  justify-content: space-between;
+  margin: 1.25rem 0 0;
+}
+
+.page form:has(input[name="password"]) .actions a.button {
+  color: var(--accent);
+  background: transparent;
+  padding-inline: 0;
+  font: inherit;
+  font-size: .9375rem;
+}
+
+.page form:has(input[name="password"]) .actions a.button:hover {
+  text-decoration: underline;
+}
+
+/**
+ * ****************************************************************************
+ * マニュアル（HTMLタグについて・Chatダイスについて）
+ * ****************************************************************************
+ */
+
+/* 使用可能タグ一覧・タグ使用例・ダイスの説明表の列幅 */
+.page .guide-table td {
+  white-space: normal;
+}
+
+.page .guide-table {
+  min-width: 36rem;
+}
+
+.tag-list th:not(:last-child) {
+  width: 12.5%;
+}
+
+.tag-examples th:first-child {
+  width: calc(100% / 6);
+}
+
+/**
+ * ****************************************************************************
+ * ユーザー検索・名簿検索の共通フォーム
+ * ****************************************************************************
+ */
+
+.page .user-search, .roster-search form {
+  padding: .75rem;
+  background: var(--tint);
+  border-radius: .25rem;
+}
+
+.page .user-search, .search-fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+
+.page .user-search label, .page .search-fields label {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  align-items: center;
+  width: 18rem;
+  max-width: 100%;
+  margin: 0;
+  font-size: .875rem;
+}
+
+.user-search .actions {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+/**
+ * ****************************************************************************
+ * 一覧表の共通設定
+ * ****************************************************************************
+ */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.page table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-block: 1rem;
+}
+
+.page th, .page td {
+  padding: .75rem .625rem;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.page th {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+.page td {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.page :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.page :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.page tr:has(td):hover {
+  background: #f8fbfd;
+}
+
+/* 一覧表の列幅 */
+.cell-action {
+  width: 10rem;
+}
+
+.cell-id, .cell-status {
+  width: 6rem;
+}
+
+.cell-date {
+  width: 12rem;
+}
+
+.cell-letter {
+  width: 4rem;
+}
+
+.cell-title {
+  width: 40rem;
+}
+
+/**
+ * ****************************************************************************
+ * ログ倉庫
+ * ****************************************************************************
+ */
+
+.archive-list th:nth-last-child(3) {
+  width: 20rem;
+}
+
+.archive-list th:last-child {
+  width: 8rem;
+}
+
+.archive-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.archive-names .participant {
+  max-width: 100%;
+  padding: .2rem;
+  border-radius: .2rem;
+}
+
+.page .archive-members {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/**
+ * ****************************************************************************
+ * ユーザー管理・ルーム管理の一覧表
+ * ****************************************************************************
+ */
+
+.admin-table {
+  min-width: 52rem;
+}
+
+.account-list .cell-action {
+  width: 20%;
+}
+
+.account-list .cell-id {
+  width: 12%;
+}
+
+.account-list .cell-date {
+  width: 24%;
+}
+
+.page .admin-table td:first-child {
+  white-space: normal;
+}
+
+/**
+ * ****************************************************************************
+ * 名簿
+ * ****************************************************************************
+ */
+
+/* 名簿一覧と個人名簿 */
+.roster th {
+  width: 10rem;
+}
+
+.roster .cell-action {
+  width: 10rem;
+}
+
+.roster .cell-letter, .roster .cell-url {
+  width: 4rem;
+}
+
+.roster .cell-full-name, .roster .cell-comment {
+  width: 20rem;
+}
+
+.roster .cell-id, .roster .cell-gender {
+  width: 6rem;
+}
+
+.roster .cell-color, .roster .cell-background-color {
+  width: 7rem;
+}
+
+.roster .cell-team, .roster .cell-job {
+  width: 16rem;
+}
+
+.roster [class^="cell-free-"] {
+  width: 14rem;
+}
+
+.roster .cell-date {
+  width: 12rem;
+}
+
+/* 名簿一覧の私書送信ボタン */
+.letter-button {
+  display: inline-block;
+  padding: .25rem 0;
+  line-height: 0;
+}
+
+.letter-button:hover {
+  opacity: .75;
+}
+
+.letter-icon {
+  display: inline-block;
+  position: relative;
+  width: 24px;
+  height: 16px;
+  background: var(--accent);
+}
+
+.letter-icon::before, .letter-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 12px solid transparent;
+  border-top-color: #fff;
+}
+
+.letter-icon::after {
+  left: 2px;
+  border-width: 10px;
+  border-top-color: var(--accent);
+}
+
+/* 検索条件 */
+.roster-search {
+  margin-top: 1rem;
+  font-size: .8rem;
+}
+
+.roster-search summary {
+  text-align: left;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.roster-search .actions {
+  margin: .5rem 0 0;
+}
+
+/* プロフィールと画像 */
+.profile {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  margin: .5rem auto;
+}
+
+.profile dt, .profile dd {
+  margin: 0;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile dt {
+  font-weight: bold;
+}
+
+.profile .long-label, .profile .long-label + dd {
+  grid-column: 1 / -1;
+}
+
+.profile .long-label {
+  border: 0;
+}
+
+.profile .long-label + dd {
+  padding: 0 1rem;
+  border-left: .3125rem solid var(--line);
+  border-bottom: 0;
+}
+
+.portrait-wrap {
+  display: flex;
+  padding-block: 1rem;
+}
+
+.portrait {
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: .25rem;
+}
+
+@media (max-width: 480px) {
+  .page .profile dt {
+    padding-bottom: .125rem;
+    border: 0;
+  }
+
+  .page .profile dd {
+    border-left: 0;
+    padding-top: .125rem;
+  }
+}
+
+/* 登録・編集フォームの画像と詳細欄 */
+.character-form .portrait {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+.character-form textarea[name="detail"] {
+  height: 20rem;
+}
+
+/* 登録・編集フォームの選択肢 */
+.choices {
+  min-width: 0;
+  padding: .4rem 1rem;
+  margin: 1rem 0;
+  border: 1px solid var(--line);
+}
+
+.choices legend {
+  font-weight: 600;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .3rem 1rem .3rem 0;
+  font-weight: 400;
+}
+
+.choices input[type="radio"], :where(.character-form) label input[type="checkbox"] {
+  display: inline;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0 .25rem 0 0;
+  accent-color: var(--accent);
+}
+
+:where(.character-form) textarea {
+  resize: vertical;
+}
+
+/**
+ * ****************************************************************************
+ * お知らせ
+ * ****************************************************************************
+ */
+
+/* お知らせの編集欄と新着一覧 */
+.information textarea {
+  resize: vertical;
+}
+
+.information-news {
+  list-style: none;
+}
+
+/* お知らせ本文 */
+.information-view {
+  margin-block: 1rem;
+}
+
+.information-view h2 {
+  font-size: 1.5rem;
+}
+
+.information-date::before {
+  content: "作成日";
+  display: inline-block;
+  width: min(10rem, 30%);
+  font-weight: bold;
+}
+
+.information-date {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.information-message {
+  padding-left: .9375rem;
+  margin: 1rem 0;
+  border-left: .3125rem solid var(--line);
+}
+
+.information-message > :first-child {
+  margin-top: 0;
+}
+
+.information-message > :last-child {
+  margin-bottom: 0;
+}
+
+/* PCでは一覧に戻るリンクを本文の左に置く。 */
+@media (width > 46rem) {
+  .page:has(> .information .information-view) {
+    width: min(100% - 3rem, 77rem);
+  }
+
+  .page > .information:has(.information-view) {
+    position: relative;
+    margin-left: 21.5%;
+  }
+
+  .information:has(.information-view) > :is(h1, .page-back-wrap) {
+    position: absolute;
+    top: 0;
+    right: 104%;
+    width: 24%;
+    margin: 0;
+    font-size: 1.375rem;
+  }
+
+  .information:has(.information-view) .page-back-wrap {
+    top: 2.1rem;
+    justify-content: flex-start;
+    font-size: 1rem;
+  }
+
+  .information .information-view {
+    margin: 0;
+  }
+
+  .information .information-view h2 {
+    font-size: 1.75rem;
+    letter-spacing: -.025em;
+  }
+
+  .information:has(.information-view) .page-back-wrap .button {
+    padding: .5rem 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+  }
+
+  .information:has(.information-view) .page-back-wrap .button:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+}
+
+/**
+ * ****************************************************************************
+ * シークレット部屋のキーワード入力画面
+ * ****************************************************************************
+ */
+
+.keyword-actions {
+  justify-content: space-around;
+  gap: .5rem 0;
+}
+
+/**
+ * ****************************************************************************
+ * 私書
+ * ****************************************************************************
+ */
+
+/* 公開私書箱・受信箱・送信箱と私書の入力欄 */
+.letters textarea {
+  resize: vertical;
+}
+
+.letter-list {
+  padding: 0;
+  list-style: none;
+}
+
+table.letter-list {
+  min-width: 48rem;
+}
+
+.letter-notice {
+  margin: 1rem 0;
+}
+
+/* 私書本文と出力HTML */
+.letter-message {
+  margin: 1.25rem auto 0;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Meiryo, sans-serif;
+  line-height: 1.7;
+}
+
+.letter-heading {
+  display: grid;
+  grid-template-columns: 1rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
+  padding: .6875rem 1.5rem;
+  background: var(--tint);
+  color: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+
+.letter-heading h2 {
+  font-size: 1.125rem;
+  line-height: 1.5;
+  letter-spacing: .04em;
+}
+
+.letter-heading time {
+  font: .8125rem/1.6 "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .045em;
+  word-spacing: .5rem;
+  color: var(--muted);
+}
+
+.letter-content {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.5rem 1.25rem;
+}
+
+.letter-content > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.letter-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem 1rem;
+  margin: 0 0 .6875rem;
+  font-size: .875rem;
+}
+
+.letter-details > div {
+  display: flex;
+  align-items: baseline;
+  gap: .5625rem;
+}
+
+.letter-details > div + div {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+}
+
+.letter-details dt {
+  flex: none;
+  font-size: .75rem;
+  color: var(--muted);
+}
+
+.letter-details dd {
+  margin: 0;
+  font-weight: 600;
+  color: #243647;
+}
+
+.letter-body {
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+/* 返信・削除などの操作ボタン */
+.letter-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+}
+
+.letter-actions .button {
+  min-width: 4rem;
+  padding: .4375rem .6875rem;
+  font-size: .8125rem;
+  line-height: 1;
+  color: var(--bar);
+  border-color: var(--button);
+  background: transparent;
+  box-shadow: none;
+}
+
+.letter-actions .button.warning {
+  color: #893f38;
+  border-color: #d9c1bb;
+}
+
+.letter-actions .button:hover {
+  filter: none;
+  opacity: 1;
+  background: var(--tint);
+}
+
+.letter-actions .button.warning:hover {
+  background: #f8e9e6;
+}
+
+.letter-message:target {
+  outline: 2px solid var(--line);
+}
+
+/* 出力した私書の末尾には、索引で選んだ行に戻るリンクを1つだけ表示する。 */
+.letter-export:has(> .letter-message) {
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-export > .letter-message {
+  margin-inline: 0;
+}
+
+.letter-export > .page-back-wrap {
+  display: none;
+  order: 1;
+}
+
+.letter-export > .letter-message:target + .page-back-wrap,
+.letter-export:not(:has(> .letter-message:target)) > .page-back-wrap:last-child {
+  display: flex;
+}
+
+/**
+ * ****************************************************************************
+ * チャットルーム一覧・入退室履歴
+ * ****************************************************************************
+ */
+
+/* ルーム名と参加者の表示 */
+.room-list {
+  list-style: none;
+  padding: 0;
+}
+
+.room-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: .75rem;
+}
+
+.room-links {
+  flex: 1 1 16rem;
+}
+
+.room-links a[target="_blank"] {
+  font-size: .8125rem;
+}
+
+.room-participants {
+  flex: 1 1 50%;
+  font-size: .875rem;
+}
+
+.room-participants :is(.keyword-member, .participant) {
+  font-size: .8rem;
+  padding: .2rem;
+  border-radius: .2rem;
+}
+
+/* 入退室履歴の列幅 */
+.history-list {
+  min-width: 50rem;
+}
+
+.history-list .cell-action {
+  width: calc(100% * 10 / 69);
+}
+
+.history-list .cell-date {
+  width: calc(100% * 14 / 59);
+}
+
+.history-list th:nth-last-child(2) {
+  width: calc(100% * 15 / 59);
+}
+
+.history-list .cell-action + .cell-date {
+  width: calc(100% * 14 / 69);
+}
+
+.history-list .cell-action ~ th:nth-last-child(2) {
+  width: calc(100% * 15 / 69);
+}
+
+/**
+ * ****************************************************************************
+ * チャットルーム管理
+ * ****************************************************************************
+ */
+
+/* ルーム一覧のトップ・管理画面へのリンク列 */
+.room-admin-table th:nth-last-child(-n+2) {
+  width: 7rem;
+}
+
+/* 新規チャットルーム追加ボタン */
+.room-create {
+  margin: 1rem 0;
+  text-align: right;
+}
+
+.room-create ~ h2 {
+  margin-top: 1.5rem;
+}
+
+.room-create .button {
+  padding: .5625rem 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: bold;
+  background: #346d91;
+  color: #fff;
+  border-radius: .5rem;
+}
+
+.room-create .button:hover {
+  background: #285675;
+  filter: none;
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.room-create .button:focus-visible {
+  outline-color: #285675;
+}
+
+/* ルーム設定一覧。基本設定と抽選ボタンの列を揃える。 */
+.room-summary {
+  margin-top: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: .375rem;
+  background: #fff;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.room-summary header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding: .625rem 1rem;
+  background: #2f3a46;
+  color: #fff;
+  border-radius: .375rem .375rem 0 0;
+}
+
+.room-summary h3 {
+  margin: .25rem 0;
+  min-width: 0;
+  font-size: 1.125rem;
+}
+
+.room-summary h3 span {
+  display: inline-block;
+  max-width: 100%;
+  font-size: .875rem;
+  font-weight: normal;
+  color: #d2dce6;
+}
+
+.room-summary-links {
+  flex: none;
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.room-summary-links .button {
+  font-size: .875rem;
+  padding: .3125rem .75rem;
+}
+
+.room-summary > p {
+  margin: 1rem;
+}
+
+/* 基本設定とおみくじ・山札の項目名 */
+.room-summary-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem .5rem .625rem;
+  row-gap: .625rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.room-summary-fields dt, .room-summary-games thead th {
+  padding: .3125rem .5rem;
+  font-size: .8125rem;
+  font-weight: bold;
+  background: var(--tint);
+  color: var(--bar);
+  box-shadow: inset 2px 0 #fff, inset -2px 0 #fff;
+}
+
+.room-summary-fields dd {
+  margin: 0;
+  padding: .4375rem .5rem;
+}
+
+/* 無効な設定の表示と〇×記号 */
+.room-summary-state.is-disabled {
+  display: inline-block;
+  max-width: 100%;
+  padding: .0625rem .5rem;
+  border-radius: .25rem;
+  line-height: 1.4;
+  text-align: center;
+  color: #444b52;
+  background: #e6e8eb;
+}
+
+.room-summary-flag, .room-summary-games :is(th, td):nth-child(2) {
+  text-align: left;
+}
+
+.room-summary-mark {
+  display: inline-block;
+  min-width: 1.5em;
+  font-size: 1.125rem;
+  font-weight: bold;
+  line-height: 1.25;
+}
+
+.room-summary-mark.is-enabled {
+  color: #215b39;
+}
+
+.room-summary-mark.is-disabled {
+  color: #444b52;
+}
+
+.room-summary-extensions {
+  grid-column: span 2;
+}
+
+/* 文字色・背景色の見本 */
+.room-color-sample {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -.125em;
+  border: 1px solid rgba(0, 0, 0, .3);
+  border-radius: .125rem;
+}
+
+/* おみくじ・山札の設定表 */
+.page .room-summary-games {
+  margin: 0 .5rem .5rem;
+  width: calc(100% - 1rem);
+  font-size: .9375rem;
+}
+
+.room-summary-games :is(th, td) {
+  padding: .3125rem .5rem;
+  white-space: normal;
+  overflow: visible;
+}
+
+.room-summary-games tbody th {
+  color: inherit;
+  background: transparent;
+}
+
+.room-summary-games tbody tr:nth-child(odd) {
+  background: transparent;
+}
+
+.room-summary-games tbody tr:nth-child(even) {
+  background: #f7f9fb;
+}
+
+/**
+ * ****************************************************************************
+ * サイトトップ・新着情報
+ * ****************************************************************************
+ */
+
+/* 新着の見出しは、項目名と一覧へのリンクをまとめて押せる。 */
+.site-top h2 a {
+  display: inline-block;
+  color: var(--bar);
+}
+
+.site-top h2 a::after {
+  content: "» More";
+  margin-left: 1.25rem;
+  font-size: .9375rem;
+  color: var(--accent);
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+
+.site-top h2 a:hover {
+  text-decoration: none;
+}
+
+.site-top h2 a:hover::after {
+  text-decoration: underline;
+}
+
+/* 新着一覧の行と区切り線 */
+.site-top [aria-live] > p:only-child {
+  display: none;
+}
+
+.site-top :is(.information-news, .letter-list) {
+  margin: 0;
+  padding: 0;
+}
+
+.site-top :is(.news-row, .information-news li, .letter-list li) {
+  display: flex;
+  align-items: baseline;
+  gap: .375rem 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-top :is(.news-row, .information-news li, .letter-list li) > * {
+  min-width: 0;
+}
+
+.site-top time {
+  order: -1;
+  flex: 0 0 12.5rem;
+}
+
+.site-top .news-id {
+  order: 1;
+  flex: none;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .8125rem;
+  margin-left: auto;
+}
+
+.site-top .news-id::before {
+  content: "#";
+}
+
+.site-top .news-row > a:nth-of-type(2), .site-top .letter-list li > span {
+  flex: 0 0 20%;
+}
+
+.site-top .news-row > a:nth-of-type(3) {
+  color: var(--ink);
+}
+
+.site-top .letter-title {
+  flex: 1;
+}
+
+/* 日付と番号を上段に移し、長い名前や件名は折り返す。 */
+@media (max-width: 46rem) {
+  .page.site-top :is(.news-row, .information-news li, .letter-list li) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .25rem .5rem;
+  }
+
+  .site-top time {
+    font-size: .8125rem;
+  }
+
+  .site-top .news-id {
+    grid-area: 1 / 2;
+  }
+
+  .site-top :is(.news-row, .information-news li, .letter-list li) > :not(time, .news-id) {
+    grid-column: 1 / -1;
+  }
+
+  .site-top .letter-list span::before {
+    content: attr(aria-label) "　";
+    font-size: .8125rem;
+  }
+}
+
+/* サイトトップのルーム一覧 */
+.site-top .room-list {
+  margin: 0;
+}
