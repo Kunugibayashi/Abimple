@@ -77,6 +77,10 @@ final class ExtensionStorage
       } else {
         foreach ($details['types'] as $column => $type) {
           $stored = strtolower(explode(' ', $actual[$column] ?? '')[0]);
+          // MySQL 5.7 が BIGINT に付ける表示幅は、型の比較から除く。
+          if ($mysql && $type === 'bigint' && preg_match('/^bigint[(][0-9]+[)]$/D', $stored)) {
+            $stored = 'bigint';
+          }
           if ($stored !== ($mysql && $type === 'integer' ? 'int' : $type)) {
             throw new RuntimeException('既存の拡張テーブルを使用できません。');
           }
